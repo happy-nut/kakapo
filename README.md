@@ -22,6 +22,7 @@ Coding agents are fast. Reading their output is not. Kakapo is built for that ha
 2. `kakapo` in that repository opens its diff — `F7` between hunks, `Space` to mark a file reviewed.
 3. `?` on a line to ask a question or request a change.
 4. `⌘⇧/` gathers every open comment into one document; copy it and paste it wherever the agent is.
+5. The agent appends its answers to the same file. Each one is drawn under the comment it answers, and a **Why** note it leaves stands on the line it explains.
 
 ## Install
 
@@ -737,13 +738,44 @@ A packaged build always prefers its own bundle and never searches your shell `PA
 
 Semantic quality still depends on project metadata: Maven/Gradle for Java and Kotlin, `Cargo.toml` for Rust, `go.mod` for Go, `compile_commands.json` for large C/C++, Composer autoload for PHP. Analysis caches and the JDT/Kotlin workspaces are kept in temp/app-data, never inside your repository.
 
+## What the agent writes back
+
+The review thread is a file the agent appends to, and it carries its own instructions in the lines that
+begin `#`: the next free id, how to reply, how to leave a note, and that the lines already there are never
+rewritten. Nothing has to be taught the format — the file states it.
+
+```jsonl
+{"id":4,"re":3,"by":"agent","text":"Because nothing calls `renderNote` with another suffix yet."}
+{"id":5,"by":"agent","kind":"note","path":"src/render.ts","line":8,"text":"Two callers wanted a different suffix."}
+{"id":6,"by":"agent","kind":"note","role":"key","group":1,"title":"Why the suffix moved","path":"src/render.ts","line":8,"text":"..."}
+```
+
+A record with `re` is an **Answer** and is drawn under the comment it answers, so a question asked with `?`
+is answered where it was asked instead of in a chat window somewhere else. A note of the agent's own is a
+**Why** card: the paragraph that would otherwise be in a commit message nobody opens, standing on the line
+it is about. `title` is its headline, `"role":"key"` marks it **Key**, and `group` is a reading order —
+grouped notes are walked first, in the order they were appended, ahead of comments that sit higher up the
+file.
+
+The body is Markdown. A fenced `mermaid` block is drawn as a diagram inside the card, and a bare file name
+in the prose — `util.ts` — becomes a chip that opens that file.
+
+Answers arrive while you are reading: a desktop notification names the first line of what the agent wrote,
+and clicking it reveals that comment.
+
 ## Where state lives
 
 Review threads sit in the repository's own Git directory:
 
 ```text
 .git/worktrees/<name>/kakapo/comments.jsonl   # this worktree's review conversation
+.git/kakapo/knowledge.jsonl                   # the agent's own notes, shared by every worktree
 ```
+
+The split is what each one is for. A conversation about a change belongs to the branch that change is on;
+what the agent worked out about the code outlasts it, so a standalone note is moved to the shared file on
+the next write and a sibling worktree opens with it already there. A note whose file does not exist in
+that worktree is left out rather than shown against nothing.
 
 Everything else is mirrored per absolute workspace path under the OS app-data directory — for `/Users/me/repos/acme/turtle` on macOS:
 
