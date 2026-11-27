@@ -20,19 +20,12 @@ const SURFACES = [
     shown: "!document.getElementById('quick-open').classList.contains('hidden')",
   },
   {
-    name: "usages \u00b7 call graph",
-    open: "openSemanticPeek('formatBytesForDisplay', [{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, text: '  return formatBytesForDisplay(response.size);' }], { ok: true, engine: 'lsp', confidence: 'semantic' }, 'references');"
-      + "semanticPeekRoot = { name: 'formatBytesForDisplay', loc: { path: 'src/render-http-response.ts', lineIndex: 118, column: 9 } };"
-      + "semanticPeekTrail = [{ name: 'formatBytesForDisplay', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, name: 'renderHttpResponseFileRow', text: '  return formatBytesForDisplay(response.size) + name;', callSites: [{ lineIndex: 118, column: 9 }, { lineIndex: 119, column: 9 }] },"
-      + "{ path: 'src/render-http-response.ts', lineIndex: 247, column: 16, name: 'renderImageCapabilityNote', text: '  return formatBytesForDisplay(capability.size);', callSites: [{ lineIndex: 274, column: 9 }] }] },"
-      + "{ name: 'renderHttpResponseFileRow', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 12, column: 16, name: 'renderHttpResponseBody', text: '  rows.push(renderHttpResponseFileRow(part));', callSites: [{ lineIndex: 44, column: 11 }] }] },"
-      + "{ name: 'renderHttpResponseBody', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 12, column: 16, name: 'renderHttpResponseBody', text: '    renderHttpResponseBody(nested);', callSites: [{ lineIndex: 61, column: 11 }] },"
-      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, name: 'formatBytesForDisplay', text: '  return formatBytesForDisplay(part.size);', callSites: [{ lineIndex: 70, column: 9 }] }] }];"
-      + "renderSemanticPeekResults();",
-    shown: "!document.getElementById('semantic-peek').classList.contains('hidden') && document.querySelector('.semantic-peek-spine .semantic-peek-node')",
+    name: "usages",
+    open: "openSemanticPeek('formatBytesForDisplay', ["
+      + "{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, text: '  return formatBytesForDisplay(response.size);' },"
+      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, text: '  return formatBytesForDisplay(response.size) + name;' }"
+      + "], { ok: true, engine: 'lsp', confidence: 'semantic', server: 'typescript-language-server', durationMs: 12.3 }, 'references');",
+    shown: "!document.getElementById('semantic-peek').classList.contains('hidden') && document.querySelector('.semantic-peek-item')",
   },
   {
     name: "diff \u00b7 media",
