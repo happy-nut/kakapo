@@ -196,6 +196,7 @@ branches you already have and names what is missing.
 | `F1` | Quick documentation for the symbol under the caret |
 | `⌘⇧P` | The type of the expression under the caret |
 | `⌘F1` | The full message of the problem on this line |
+| `⌘5` | Reading order — the changed files ranked by how far this change reaches out of itself |
 | `⌘7` | Endpoints — every HTTP route this project declares |
 | `⌘⇧S` | Analyze Stack Trace — paste one, and every frame in this project becomes a link |
 | `⌘6` | Problems — everything the language servers found in this project, the review's own files first |
@@ -589,6 +590,38 @@ glyphs. The unified view is not a setting in kakapo's diff but a second shape fo
 row alignment, the comment anchoring and the gutter layers all read the two-column markup — so it is a
 change to the review surface itself rather than an option on it, and it is not worth destabilising that for
 a second way to look at the same hunk.
+
+## Where to read first (`⌘5`)
+
+Every other list in this window is ordered by something the change did not choose: the alphabet, the tree,
+the order git printed the files in. That was the right default while a person wrote the change, because the
+author had already decided what mattered and the reviewer could follow them. When an agent wrote it, nobody
+decided. `⌘5` ranks the changed production files by how far the change reaches out of itself, and says why
+for each one:
+
+| Signal | What the row says, and what it is asking |
+| --- | --- |
+| Reach | `formatBytes: 3 of 4 callers outside this change` — the declaration that changed inside this file, how many places call it, and how many of those this review leaves untouched. The leading number on the row is that count. |
+| Contained | `all 4 callers changed with it` — the same question with the opposite answer: the change took its own callers along, so this is not a place to start. |
+| Unguarded | `no changed test names this file` — no test file this review touched carries this file's name, the same relationship `⌘⇧T` walks, asked the other way round. A changed test elsewhere in the tree is not a guard for this file. |
+| Removal | `2 lines removed with nothing put back` — a gap this change left where no line was added. Editing a line deletes one too, so each deletion is paired against an addition at the same gap and only the unpaired ones count. |
+
+Every row is a claim the tree can refute, which is the point: put the caret on the symbol and `⌘B`, `⌥F7`
+or `⌘⇧Y` either agrees with the row or does not. Nothing here summarises the change for you — what you read
+is still the code. Where a language is served by a language server the caller counts are the server's; where
+it is not, the declaration index answers and the panel says so in its header rather than passing a name
+match off as a semantic one.
+
+This is kakapo's own panel rather than a port: IntelliJ has no such list, because it never had to review
+a change nobody chose the order of. `⌘5` is free to take because IntelliJ spends it on the Debug tool
+window (`ActivateDebugToolWindow` in `test/fixtures/intellij-mac-keymap.json`) and a reader does not run
+or debug anything.
+
+Test files and generated files are not rows: they are what the rows are measured against. Neither is
+prose, because a README has no callers and no test, so every reason this panel could give about one would
+be true of all prose and tell you nothing. The claim worth making about a changed document — that it
+cites a path, a line or a default the tree does not have — is a different question, and today it is asked
+by `npm test`'s own `doc-citations` gate rather than by the app.
 
 ## HTTP requests (`.http` files)
 

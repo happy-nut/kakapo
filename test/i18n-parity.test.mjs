@@ -97,6 +97,7 @@ const COUNT_NEEDS_NO_PLURAL = {
   "http.collection": "a collection of 1: the noun is the collection",
   "diff.skippedViewed": "a sibling key, diff.skippedViewedOne, carries the singular sentence",
   "problems.scanning": "1 of 272: a progress ratio",
+  "reading.scanning": "1 of 40: a progress ratio",
 };
 
 test("every counting sentence either writes both forms or says why it needs one", () => {

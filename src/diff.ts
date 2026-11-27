@@ -261,20 +261,44 @@ function statusPathRelativeToPrefix(prefix: string, gitPath: string): string {
   return normalized === prefix ? "" : normalized.startsWith(prefix + "/") ? normalized.slice(prefix.length + 1) : "";
 }
 
-export function computeChangeSet(diffFiles: DiffFile[]): { changed: Set<string>; changedLinesByPath: Map<string, number[]> } {
+export function computeChangeSet(diffFiles: DiffFile[]): {
+  changed: Set<string>;
+  changedLinesByPath: Map<string, number[]>;
+  deletedLinesByPath: Map<string, number[]>;
+} {
   const changed = new Set<string>();
   const changedLinesByPath = new Map<string, number[]>();
+  const deletedLinesByPath = new Map<string, number[]>();
   for (const file of diffFiles) {
     if (!file.displayPath || file.displayPath === "/dev/null") continue;
     if (!isContainedRelativePath(file.displayPath)) continue;
     changed.add(file.displayPath);
     const nums: number[] = [];
-    for (const hunk of file.hunks) for (const line of hunk.lines) {
-      if (line.kind === "add" && typeof line.newLine === "number") nums.push(line.newLine);
+    const gone: number[] = [];
+    for (const hunk of file.hunks) {
+      // A deleted line has no number on the new side, so the only coordinate that can point at it is the
+      // last new-side line before the gap. Without it a deletion-only change has no line to land on, which
+      // is how "the agent removed a behaviour" became the one kind of change nothing here could name.
+      let anchor = Math.max(1, hunk.newStart);
+      for (const line of hunk.lines) {
+        if (line.kind === "add" && typeof line.newLine === "number") { nums.push(line.newLine); anchor = line.newLine; }
+        else if (line.kind === "delete") gone.push(anchor);
+        else if (typeof line.newLine === "number") anchor = line.newLine;
+      }
     }
     changedLinesByPath.set(file.displayPath, nums);
+    deletedLinesByPath.set(file.displayPath, gone);
   }
-  return { changed, changedLinesByPath };
+  return { changed, changedLinesByPath, deletedLinesByPath };
+}
+
+export function changeSetIsland(diffFiles: DiffFile[]): { added: Record<string, number[]>; deleted: Record<string, number[]> } {
+  const { changedLinesByPath, deletedLinesByPath } = computeChangeSet(diffFiles);
+  const added: Record<string, number[]> = {};
+  const deleted: Record<string, number[]> = {};
+  for (const [path, lines] of changedLinesByPath) added[path] = lines;
+  for (const [path, lines] of deletedLinesByPath) deleted[path] = lines;
+  return { added, deleted };
 }
 
 const UNWALKED_DIRECTORIES = new Set([".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", "target", ".next", ".cache", ".gradle", ".idea", "vendor"]);

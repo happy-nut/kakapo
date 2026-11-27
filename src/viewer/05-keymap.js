@@ -265,6 +265,10 @@ var SHORTCUT_ACTIONS = {
     if (treeFocusIndex >= 0) return false;
     return openEndpoints() ? undefined : false;
   },
+  readingOrder: function () {
+    if (treeFocusIndex >= 0) return false;
+    return openReadingOrder() ? undefined : false;
+  },
   analyzeStackTrace: function () { return openStackTracePanel() ? undefined : false; },
   recentLocations: function () { return openRecentLocations() ? undefined : false; },
   searchFiles: function () { openQuickOpen('all'); },

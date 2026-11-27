@@ -180,6 +180,7 @@ export type DiffReviewUpdate = {
   fileStates: ReviewFileState[];
   sourceFilesMeta: SourceFile[];
   httpEnvironments: Record<string, Record<string, string>>;
+  changeSet?: { added: Record<string, number[]>; deleted: Record<string, number[]> };
 };
 
 export type ProjectIndexPayload = {
