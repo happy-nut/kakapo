@@ -3,7 +3,7 @@ import { basename, dirname, resolve } from "node:path";
 import type { AutomaticReviewBase } from "./git.js";
 import type { CompareState, DiffReviewBuild, WhitespaceMode } from "./types.js";
 import { isGitRepository, git, resolveAutomaticReviewBase } from "./git.js";
-import { collectHttpEnvironments, collectReviewFileStates, collectSourceFiles, parseUnifiedDiff, readUnifiedDiff } from "./diff.js";
+import { changeSetIsland, collectHttpEnvironments, collectReviewFileStates, collectSourceFiles, parseUnifiedDiff, readUnifiedDiff } from "./diff.js";
 import { reviewDiffSignature } from "./review-bodies.js";
 import { readProjectLayout } from "./project-layout.js";
 import { detectBaseDivergence } from "./git-conflicts.js";
@@ -91,6 +91,7 @@ export function buildDiffReview(input: {
   });
   const fileStates = collectReviewFileStates(files, sourceFiles);
   const projectLayout = readProjectLayout(root);
+  const changeSet = changeSetIsland(files);
   const divergence = reviewBase
     ? detectBaseDivergence(root, reviewBase, files.map((file) => file.displayPath))
     : undefined;
@@ -142,6 +143,7 @@ export function buildDiffReview(input: {
     fileStates,
     httpEnvironments,
     projectLayout,
+    changeSet,
     title: input.title,
     subtitle: diffSubtitle({ ...input, base: reviewBase, baseLabel: automaticBase?.label }),
     projectName,
@@ -169,6 +171,7 @@ export function buildDiffReview(input: {
     sourceFilesMeta: lazyLoad ? sourceFiles.map((file) => ({ ...file, content: "", image: "" })) : sourceFiles,
     httpEnvironments,
     projectLayout,
+    changeSet,
   };
 
   return {

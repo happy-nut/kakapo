@@ -130,6 +130,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A served index equals a scanned one, and an edited worktree is never served stale text | `npm run index:bench` |
 | A shared cache still answers from the text in front of it | `npm run cache:bench` |
 | A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-popup.test.mjs` |
+| The reading order ranks a changed file by a reach the tree can refute, counts a deletion only where nothing replaced it, and measures against test files rather than listing them | `test/reading-order.test.mjs`, `.claude/skills/verify-kakapo/reading-order.mjs` |
 | A guess is withdrawn once a language server has a real answer | `test/guessed-peek-refresh.test.mjs` |
 | Two engines answering a usage list agree about the declaration | `test/find-usages.test.mjs` |
 | A stack trace resolves against the whole project, not against the review's changed files | `test/stack-trace.test.mjs`, `npm run ui:text` |

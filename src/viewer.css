@@ -4520,3 +4520,23 @@ html[data-inlay-hints="off"] .inlay-hint { display: none; }
 .endpoint-result.endpoint-deprecated .quick-open-name { text-decoration: line-through; opacity: .75; }
 .quick-open-item.active .endpoint-method,
 .quick-open-item.active .endpoint-framework { color: var(--chrome-selected-text); }
+.reading-reach {
+  flex: none;
+  min-width: 20px;
+  font: 10px/1.6 Monaco, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700; text-align: center; letter-spacing: .02em;
+  border: 1px solid var(--border); border-radius: 3px; padding: 1px 4px;
+  color: var(--chrome-muted);
+}
+.reading-result[data-reach="wide"] .reading-reach { color: var(--del-strong); border-color: var(--del-strong); }
+.reading-result[data-reach="contained"] .reading-reach { color: var(--add-strong); }
+.reading-why {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--chrome-text);
+}
+.quick-open-main > .reading-why { flex: 1 1 auto; min-width: 0; }
+.quick-open-item.active .reading-reach,
+.quick-open-item.active .reading-why { color: var(--chrome-selected-text); }

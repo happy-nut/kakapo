@@ -201,7 +201,10 @@ test("the README's shortcut table has not drifted from the real keymap", () => {
     const rows = [...text.matchAll(/^\| ((?:`[^`]+`(?: *[\/·] *)?)+) \|/gm)];
     const cells = rows.flatMap((m) => [...m[1].matchAll(/`([^`]+)`/g)].map((c) => c[1]));
     const unknown = cells.filter((c) => c && !known.has(c));
-    assert.deepEqual(unknown, [], `${readme} documents only shortcuts that exist`);
+    assert.deepEqual(unknown, [],
+      `${readme} documents only shortcuts that exist. A table cell made up entirely of backticked text in the`
+      + ` FIRST column is read here as a chord, so prose that happens to be in code voice belongs in the`
+      + ` second column — this fired on a reasons table whose first column was the sentence the row shows.`);
     assert.ok(cells.length >= 60, `${readme}: the guard only looked at ${cells.length} chords`);
   }
 });

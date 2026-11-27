@@ -15,7 +15,7 @@ const VIEWER_SLICES = [
   "11-http-run.js", "11-render-http.js", "12-history.js",
   "13-goto.js", "14-project-layout.js", "15-analysis-status.js", "15-semantic-navigation.js", "16-semantic-peek.js",
   "16-structure.js", "16-reading-modes.js", "17-file-find.js", "17-find-usages.js", "18-diagnostics.js", "18-code-insight.js", "19-find-action.js", "19-diff-stripe.js", "20-mermaid.js", "21-compare-menu.js",
-  "22-patchset.js", "23-agent-cards.js", "24-search-everywhere.js", "25-media-preview.js", "26-endpoints.js", "27-stack-trace.js", "28-shortcut-coach.js", "29-shortcut-rebind.js",
+  "22-patchset.js", "23-agent-cards.js", "24-search-everywhere.js", "25-media-preview.js", "26-endpoints.js", "27-stack-trace.js", "28-shortcut-coach.js", "29-shortcut-rebind.js", "30-reading-order.js",
 ];
 const onDisk = readdirSync(viewerDir).filter((f) => f.endsWith(".js")).sort();
 const listed = [...VIEWER_SLICES].sort();
@@ -51,8 +51,13 @@ const heuristicsPrelude = `var DECLARATION_HEURISTICS = ${JSON.stringify(declara
 const { markWhitespaceRuns, moduleEntryFor } = createRequire(import.meta.url)(join(distDir, "util.js"));
 if (typeof markWhitespaceRuns !== "function") throw new Error("dist/util.js exported no markWhitespaceRuns — did tsc run?");
 if (typeof moduleEntryFor !== "function") throw new Error("dist/util.js exported no moduleEntryFor — did tsc run?");
+// "Is this file prose?" is asked by the index that refuses to read it and by the reading order that refuses
+// to rank it. Carried across as the one spelling rather than written again, the way the two above are.
+const { documentPath } = createRequire(import.meta.url)(join(distDir, "analysis-index.js"));
+if (typeof documentPath !== "function") throw new Error("dist/analysis-index.js exported no documentPath — did tsc run?");
 const whitespacePrelude = `var markWhitespaceRuns = ${markWhitespaceRuns.toString()};\n`
-  + `var moduleEntryFor = ${moduleEntryFor.toString()};\n`;
+  + `var moduleEntryFor = ${moduleEntryFor.toString()};\n`
+  + `var documentPath = ${documentPath.toString()};\n`;
 const bundle = vendorBundle + shortcutPrelude + previewPrelude + heuristicsPrelude + whitespacePrelude + parts.map((f) => readFileSync(join(viewerDir, f), "utf8")).join("");
 writeFileSync(join(distDir, "viewer.client.js"), bundle);
 

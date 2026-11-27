@@ -62,6 +62,7 @@ node .claude/skills/verify-kakapo/blame-layout.mjs                      # the au
 node .claude/skills/verify-kakapo/statement-keywords.mjs                # synchronized/lock/foreach are not declarations
 node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B is a flat list; ⌘⇧Y owns the callers question
 node .claude/skills/verify-kakapo/agent-notes.mjs                       # the Why card, the Answer, and where each one lands
+node .claude/skills/verify-kakapo/reading-order.mjs                     # ⌘5 ranks by reach, with a real server answering callers
 ```
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script

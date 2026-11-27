@@ -339,6 +339,7 @@ export function renderDiffHtml(input: {
   fileStates: ReviewFileState[];
   httpEnvironments: Record<string, Record<string, string>>;
   projectLayout?: ProjectLayout;
+  changeSet?: { added: Record<string, number[]>; deleted: Record<string, number[]> };
   title: string;
   subtitle: string;
   projectName: string;
@@ -659,6 +660,7 @@ export function renderDiffHtml(input: {
     `<script type="application/json" id="${REVIEW_ISLAND.fileStates}">${jsonForScript(initialFileStates)}</script>`,
     `<script type="application/json" id="${REVIEW_ISLAND.httpEnv}">${jsonForScript(input.httpEnvironments)}</script>`,
     `<script type="application/json" id="${REVIEW_ISLAND.projectLayout}">${jsonForScript(input.projectLayout ?? EMPTY_PROJECT_LAYOUT)}</script>`,
+    `<script type="application/json" id="${REVIEW_ISLAND.changeSet}">${jsonForScript(input.changeSet ?? { added: {}, deleted: {} })}</script>`,
     `<script>window.__KAKAPO_VERSION__=${JSON.stringify(packageVersion)};</script>`,
     input.app
       ? `<script src="kakapo-asset://app/${diffClientAsset().file}?v=${diffClientAsset().version}"></script>`
