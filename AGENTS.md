@@ -131,6 +131,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A shared cache still answers from the text in front of it | `npm run cache:bench` |
 | A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-popup.test.mjs` |
 | The reading order ranks a changed file by a reach the tree can refute, counts a deletion only where nothing replaced it, and measures against test files rather than listing them | `test/reading-order.test.mjs`, `.claude/skills/verify-kakapo/reading-order.mjs` |
+| A caret handed in beside a symbol name lands on that name, so a question asked at a declaration's start column is still answered | `test/call-graph.test.mjs` |
 | A guess is withdrawn once a language server has a real answer | `test/guessed-peek-refresh.test.mjs` |
 | Two engines answering a usage list agree about the declaration | `test/find-usages.test.mjs` |
 | A stack trace resolves against the whole project, not against the review's changed files | `test/stack-trace.test.mjs`, `npm run ui:text` |
@@ -179,6 +180,11 @@ a toolbar measured only in English was not measured.
   or `number`, which is why a view that treats semantic tokens as the whole answer paints `const` and every
   string literal plain.
 - jdtls needs `classFileContentsSupport` declared or a class-file target comes back as an empty array.
+- A server may answer `documentSymbol` in the legacy `SymbolInformation` shape, which has no
+  `selectionRange`: the column it reports is where the declaration starts, not where the name is.
+  typescript-language-server does. A position request made at that column answers nothing, and nothing
+  reads as "no callers" rather than as a question nobody could place, so `symbolContext` moves a caret
+  handed in beside a symbol name onto that name.
 - The diff's left side is the base revision and no server can be pointed at it, so it is painted only where
   its text equals its twin on the right.
 

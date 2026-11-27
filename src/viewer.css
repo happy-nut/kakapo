@@ -4520,6 +4520,10 @@ html[data-inlay-hints="off"] .inlay-hint { display: none; }
 .endpoint-result.endpoint-deprecated .quick-open-name { text-decoration: line-through; opacity: .75; }
 .quick-open-item.active .endpoint-method,
 .quick-open-item.active .endpoint-framework { color: var(--chrome-selected-text); }
+/* The row is a grid and every variant states its own columns; without this one the 20px badge inherits the
+   base template's 1fr and takes half the row, which no test here can see because jsdom lays nothing out and
+   the text audit measures overflow rather than placement. */
+.quick-open-item.reading-result { grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
 .reading-reach {
   flex: none;
   min-width: 20px;

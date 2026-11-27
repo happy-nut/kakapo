@@ -80,6 +80,7 @@ function refreshAnalysisPaints() {
   paintSourceDecorations();
   refreshDiagnosticsFilter();
   refreshGuessedSemanticPeek();
+  refreshReadingOrder();
 }
 
 (function setupAnalysisStatus() {

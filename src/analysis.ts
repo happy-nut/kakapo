@@ -168,6 +168,20 @@ function uniqueLocations<T extends AnalysisLocation>(items: T[], limit = MAX_LOC
   return out;
 }
 
+// Where `name` sits on `line` as a whole word. indexOf alone would match `format` inside `formatBytes` and
+// move the caret into the middle of another identifier, which answers about the wrong symbol rather than
+// about none — a quieter failure than the one this is here to fix.
+function identifierColumn(line: string, name: string): number {
+  if (!name) return -1;
+  const word = /[A-Za-z0-9_$]/;
+  for (let at = line.indexOf(name); at >= 0; at = line.indexOf(name, at + 1)) {
+    const before = at > 0 ? line[at - 1] : "";
+    const after = line[at + name.length] ?? "";
+    if ((!before || !word.test(before)) && (!after || !word.test(after))) return at;
+  }
+  return -1;
+}
+
 function serverFields(server: LanguageServerCommand): { family: string; server: string; serverSource: LanguageServerCommand["source"] } {
   return { family: server.family, server: server.name, serverSource: server.source };
 }
@@ -511,7 +525,18 @@ export class ProjectAnalysis {
   private async symbolContext(path: string, line = 0, column = 0, explicit?: string): Promise<{ symbol?: string; lineIndex: number; column: number }> {
     const lineIndex = Math.max(0, Number(line) || 0);
     const col = Math.max(0, Number(column) || 0);
-    if (explicit) return { symbol: explicit, lineIndex, column: col };
+    if (explicit) {
+      // A column handed in beside a symbol name is not guaranteed to sit on that name. A server that answers
+      // documentSymbol with the legacy SymbolInformation shape sends no selectionRange, so the column is
+      // where the DECLARATION starts — the `e` of `export`, not the function. Every position request made
+      // at that column comes back empty, and an empty answer reads as "nothing calls this" rather than as a
+      // question nobody could place, which is the worst shape a wrong answer can take.
+      const text = ((await this.readSource(path)) ?? "").split(/\r?\n/)[lineIndex] ?? "";
+      const at = identifierSpanAt(text, col);
+      if (at && at.name === explicit) return { symbol: explicit, lineIndex, column: at.start };
+      const found = identifierColumn(text, explicit);
+      return { symbol: explicit, lineIndex, column: found >= 0 ? found : col };
+    }
     const content = (await this.readSource(path)) ?? "";
     const lines = content.split(/\r?\n/);
     const direct = identifierSpanAt(lines[lineIndex] ?? "", col);

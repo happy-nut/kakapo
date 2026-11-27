@@ -72,7 +72,9 @@ test("⌘5 ranks the changed production files by how far the change reaches out 
 
   assert.deepEqual(paths(v), [HOT, GONE, COLD],
     "the file whose caller list leaves three callers untouched is read first; the guarded one is read last");
-  assert.deepEqual(reach(v), ["3", "0", "0"], "the leading number is how many callers this change does not touch");
+  assert.deepEqual(reach(v), ["3", "\u00b7", "0"],
+    "the leading number is how many callers this change does not touch; the deletion-only file has no changed "
+    + "declaration to ask about, so it shows a dot rather than a zero it never earned");
 
   assert.match(why(v)[0], /formatBytes: 3 of 3 callers outside this change/,
     "the top row says which symbol reaches out and how far");
@@ -161,6 +163,99 @@ test("the filter narrows to a file or a symbol, and the order survives it", asyn
   v.close();
 });
 
+test("a question nobody answered is not an answer of none", async () => {
+  // Found in the real app, not here: a callers query asked while the index is still building comes back
+  // null, and the first version of this panel wrote that down as zero callers — a badge reading 0 and a row
+  // whose reason said nothing at all about the symbol it had just found.
+  const v = await loadViewer(html, {
+    analysisBridge: (request) => request.kind === "documentSymbol"
+      ? { ok: true, engine: "lsp", server: "stub", symbols: SYMBOLS[request.path] || [] }
+      : null,
+  });
+  await openPanel(v);
+
+  const hot = rows(v).findIndex((row) => row.getAttribute("title").startsWith(HOT));
+  assert.ok(hot >= 0, "presence first: the file with a changed declaration is still a row");
+  assert.match(why(v)[hot], /formatBytes: nobody has answered who calls it yet/,
+    "the row names the symbol it found and says the question is unanswered");
+  assert.equal(reach(v)[hot], "\u00b7", "and shows a dot rather than a zero it did not earn");
+  assert.equal(rows(v)[hot].dataset.reach, "unknown", "the row is marked unknown, not contained");
+
+  // The same shape with an answer of none is a different sentence, which is the whole point of the pair.
+  const w = await loadViewer(html, {
+    analysisBridge: (request) => request.kind === "documentSymbol"
+      ? { ok: true, engine: "lsp", server: "stub", symbols: SYMBOLS[request.path] || [] }
+      : { ok: true, engine: "lsp", server: "stub", symbol: request.symbol, locations: [] },
+  });
+  await openPanel(w);
+  const hotw = rows(w).findIndex((row) => row.getAttribute("title").startsWith(HOT));
+  assert.match(why(w)[hotw], /formatBytes: nothing in this project calls it/,
+    "answered with none says nothing calls it");
+  assert.equal(reach(w)[hotw], "0", "and that zero is one the panel was told");
+  v.close();
+  w.close();
+});
+
+test("the question is asked again when the analysis says it can answer", async () => {
+  let answering = false;
+  const v = await loadViewer(html, {
+    analysisBridge: (request) => {
+      if (request.kind === "documentSymbol") {
+        return { ok: true, engine: "lsp", server: "stub", symbols: SYMBOLS[request.path] || [] };
+      }
+      if (request.kind !== "callers") return null;
+      if (!answering) return null;
+      return bridge(request);
+    },
+    analysisStatus: { generation: 0, phase: "indexing", updatedAt: new Date(0).toISOString() },
+  });
+  await openPanel(v);
+
+  const hot = () => rows(v).findIndex((row) => row.getAttribute("title").startsWith(HOT));
+  assert.match(why(v)[hot()], /nobody has answered/, "while the index is building the row says so");
+
+  // What the window already does for its other guesses: the server can answer now, so ask again.
+  answering = true;
+  v.window.refreshReadingOrder();
+  const deadline = Date.now() + 4000;
+  while (v.window.readingBusy && Date.now() < deadline) await v.settle(10);
+  await v.settle(20);
+
+  assert.match(why(v)[hot()], /formatBytes: 3 of 3 callers outside this change/,
+    "and the guess is withdrawn for the real answer rather than waiting for the reader to reopen the panel");
+  assert.equal(reach(v)[hot()], "3", "the badge carries the answer it was finally given");
+  v.close();
+});
+
+test("a file whose structure the server could not give yet is asked again too", async () => {
+  // The other half of a cold server: documentSymbol comes back empty, so the row has no symbol at all
+  // rather than an unanswered one. Asked only about rows that already found a symbol, this row would keep
+  // its silence for the life of the window.
+  let structured = false;
+  const v = await loadViewer(html, {
+    analysisBridge: (request) => {
+      if (request.kind === "documentSymbol") {
+        return { ok: true, engine: "lsp", server: "stub", symbols: structured ? (SYMBOLS[request.path] || []) : [] };
+      }
+      return request.kind === "callers" ? bridge(request) : null;
+    },
+  });
+  await openPanel(v);
+
+  const hot = () => rows(v).findIndex((row) => row.getAttribute("title").startsWith(HOT));
+  assert.doesNotMatch(why(v)[hot()], /formatBytes/, "presence first: with no structure the row names no symbol");
+
+  structured = true;
+  v.window.refreshReadingOrder();
+  const deadline = Date.now() + 4000;
+  while (v.window.readingBusy && Date.now() < deadline) await v.settle(10);
+  await v.settle(20);
+
+  assert.match(why(v)[hot()], /formatBytes: 3 of 3 callers outside this change/,
+    "once the server can describe the file, the row gets the reach it was always owed");
+  v.close();
+});
+
 test("with no answer about callers the panel still ranks what it can, and says the index answered", async () => {
   const v = await loadViewer(html, {
     analysisBridge: (request) => request.kind === "documentSymbol"
@@ -172,7 +267,8 @@ test("with no answer about callers the panel still ranks what it can, and says t
   await openPanel(v);
 
   assert.equal(rows(v).length, 3, "every changed production file is still a row");
-  assert.deepEqual(reach(v), ["0", "0", "0"], "nothing claims a reach it was not told about");
+  assert.deepEqual(reach(v), ["\u00b7", "0", "0"],
+    "the two files with a changed declaration were answered with none; the third had nothing to ask about");
   assert.match(v.$("#quick-open-filter").textContent, /name index, not a language server/,
     "and the chip says the counts are a guess, because a heuristic count read as semantic is worse than none");
   v.close();
