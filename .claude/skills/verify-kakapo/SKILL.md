@@ -60,6 +60,7 @@ node .claude/skills/verify-kakapo/clangd-index-hidden.mjs               # a serv
 node .claude/skills/verify-kakapo/dock-paste.mjs                        # an open dock still lets ⌘V reach a field
 node .claude/skills/verify-kakapo/blame-layout.mjs                      # the author column widens the gutter, nothing else
 node .claude/skills/verify-kakapo/statement-keywords.mjs                # synchronized/lock/foreach are not declarations
+node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B is a flat list; ⌘⇧Y owns the callers question
 ```
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script

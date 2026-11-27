@@ -251,20 +251,6 @@ site has no usage type in IntelliJ either; it shows under *Unclassified*.
 
 The comment and string hits are kept, under a *Non-code usages* divider, which is a change: the caret
 popup drops them silently, and "no usages" when there are four mentions in comments is a wrong answer.
-
-**The caller graph** (`→` in the `⌘B` popup) — the flat list of usages branches into columns. A spine
-down the left holds the whole path, from the symbol the question started on to the step the newest column
-came from, and the two newest columns stand beside it: the functions calling the picked one, and theirs.
-`→` keeps going, a step in the spine jumps back to it, and `←` walks back out one column at a time until
-the last step gives back the list it came from. A row names the caller, the lines inside it where the
-call is — `render.ts:4, 8`, not the line the caller is declared on — and that line's own code, so `Enter`
-lands on the call rather than on a function header. A caller that is the symbol its own column asked about is
-marked `recursive`, and one already standing on the path `cycle`: that is the step after which the columns
-repeat forever, and it is the one thing a reader cannot see by looking at one column. The popup hangs off the
-caret it was opened at, so scrolling the code under it closes it rather than leaving it pinned over a line it
-is no longer about. The answer is the language server's own `callHierarchy`, the same
-one `⌘⇧Y` asks in a tree; this is the shape for reading outward from a symbol with one hand on the
-arrows, and it is where the question starts.
 `⌥P` — the same chord and the same toggle Find in Files has — takes them and the test files out again.
 
 **Pictures, video and sound** — a change to a `.png` is the two pictures side by side, the base revision's

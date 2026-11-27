@@ -117,7 +117,6 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | `VIEWER_SLICES` names every file in `src/viewer`, and that array is the load order | `scripts/copy-viewer-assets.mjs` throws during the build |
 | A sandboxed preload imports only what a sandboxed preload is given | `test/app-boundaries.test.mjs` |
 | What may be previewed is one table the bundler injects, and a picture git found a text diff for keeps it | `test/media-preview.test.mjs` |
-| A caller graph marks a recursion and a cycle, and a chain of distinct callers carries no mark | `test/peek-call-graph.test.mjs` |
 | A language-server cache declares a scope per family with the measurement that chose it | `test/server-cache.test.mjs` |
 | The sweep can actually fire, survives Go's read-only modules, and spends its bound across families | `test/server-cache.test.mjs` |
 | An analysis survives a worktree switch because the symbol index is keyed by content | `test/symbol-cache-worktrees.test.mjs` |
@@ -130,7 +129,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A column that grows widens its own pane's gutter and moves nothing else — measured as geometry, because jsdom lays nothing out | `.claude/skills/verify-kakapo/blame-layout.mjs` |
 | A served index equals a scanned one, and an edited worktree is never served stale text | `npm run index:bench` |
 | A shared cache still answers from the text in front of it | `npm run cache:bench` |
-| A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-call-graph.test.mjs` |
+| A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-popup.test.mjs` |
 | A guess is withdrawn once a language server has a real answer | `test/guessed-peek-refresh.test.mjs` |
 | Two engines answering a usage list agree about the declaration | `test/find-usages.test.mjs` |
 | A stack trace resolves against the whole project, not against the review's changed files | `test/stack-trace.test.mjs`, `npm run ui:text` |
