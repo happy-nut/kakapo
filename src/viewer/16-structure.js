@@ -24,6 +24,14 @@ function fileStructureSymbols(path) {
     }, function () { return { symbols: [], engine: '' }; });
 }
 
+// The cache is keyed by analysis generation, and a server going from cold to ready does not have to bump
+// one: an empty structure cached while nothing could read the file would otherwise be the answer for the
+// life of the window. Its owner forgets it; nobody reaches into the map from outside.
+function forgetFileStructure(path) {
+  if (path) structureCache.delete(path);
+  else structureCache.clear();
+}
+
 function analysisGeneration() {
   var status = document.getElementById('analysis-status');
   return status ? Number(status.dataset.generation) || 0 : 0;

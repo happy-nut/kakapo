@@ -28,6 +28,21 @@ const SURFACES = [
     shown: "!document.getElementById('semantic-peek').classList.contains('hidden') && document.querySelector('.semantic-peek-item')",
   },
   {
+    // The worst row this panel can draw: a reach clause with a long symbol in it, an unguarded clause and a
+    // removal clause, all three at once. A Korean reason is a different length from its English twin and the
+    // row ellipsises, so a panel left out of this list is a panel whose width was never measured at all.
+    name: "reading order",
+    open: "openQuickOpen('reading');"
+      + "readingRows = ["
+      + "{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, symbol: 'formatBytesForDisplay',"
+      + " callers: 14, outside: 11, heuristic: false, guard: '', removed: 23, scanned: true },"
+      + "{ path: 'src/analysis-index.ts', lineIndex: 204, column: 6, symbol: 'declarationFromLine',"
+      + " callers: 4, outside: 0, heuristic: true, guard: 'test/analysis-index.test.mjs', removed: 0, scanned: true }"
+      + "]; readingBusy = false; readingTotal = 2; readingScanned = 2; renderReadingResults('');",
+    shown: "!document.getElementById('quick-open').classList.contains('hidden')"
+      + " && document.querySelector('.reading-result .reading-why')",
+  },
+  {
     name: "diff \u00b7 media",
     open: "var c = document.getElementById('diff2html-container');"
       + "var w = document.createElement('div'); w.className = 'd2h-file-wrapper'; w.dataset.path = 'assets/banner.png';"

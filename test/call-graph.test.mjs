@@ -51,6 +51,26 @@ after(async () => {
   project = null;
 });
 
+test("a name asked at its declaration's start column still finds its callers", async (t) => {
+  if (!project) { t.skip("no TypeScript language server installed"); return; }
+  // documentSymbol answered in the legacy SymbolInformation shape carries no selectionRange, so the column
+  // it reports is where the declaration begins and not where the name is. Column 2 on `  bump(): number {`
+  // is the `b`; column 0 is the indentation. Both have to answer, or a panel that feeds a symbol list back
+  // into this question gets an empty list and reports it as "nothing calls this". Placing the caret costs one
+  // read of the file per question — 0.20 ms for a 56 KiB source, 0.59 ms for 179 KiB, 3.2 ms for 1 MiB on
+  // this machine — against a server round trip of tens to hundreds of milliseconds, so it is paid always
+  // rather than guessed at.
+  const onName = await project.analysis.query({ kind: "callers", path: "src/store.ts", line: 8, column: 2, symbol: "bump" });
+  const names = (onName.locations ?? []).map((l) => l.name);
+  assert.ok(names.some((name) => String(name).startsWith("run")),
+    `presence first: asked on the name, the server answers ${JSON.stringify(names)}`);
+
+  const atDeclarationStart = await project.analysis.query({ kind: "callers", path: "src/store.ts", line: 8, column: 0, symbol: "bump" });
+  assert.deepEqual((atDeclarationStart.locations ?? []).map((l) => l.name), names,
+    "and asked at the column a document symbol would have reported, it answers exactly the same");
+  assert.equal(atDeclarationStart.engine, onName.engine, "with the same engine, not by falling back to the index");
+});
+
 test("a caller carries the call sites inside it, which are not its declaration line", async (t) => {
   if (!project) { t.skip("no TypeScript language server installed"); return; }
   const callers = await project.analysis.query({ kind: "callers", path: "src/store.ts", line: 8, column: 2, symbol: "bump" });

@@ -151,6 +151,7 @@ function readingRowFor(path, testPaths) {
     symbol: '',
     callers: 0,
     outside: 0,
+    answered: false,
     heuristic: false,
     guard: readingGuardedBy(path, testPaths),
     removed: readingRemovedWithoutReplacement(path),
@@ -191,6 +192,7 @@ async function scanReadingCallers(seq) {
   for (var i = 0; i < readingRows.length; i++) {
     if (seq !== readingSeq) return;
     var row = readingRows[i];
+    if (row.scanned) { readingScanned = i + 1; continue; }
     if (budget <= 0 || i >= READING_FILE_BUDGET) break;
     budget -= await scanReadingRow(row, changed, budget);
     row.scanned = true;
@@ -215,16 +217,22 @@ async function scanReadingRow(row, changed, budget) {
     var answer = await queryProjectAnalysis('callers', symbol.name, {
       path: row.path, lineIndex: symbol.lineIndex, column: symbol.column || 0,
     }).catch(function () { return null; });
-    var locations = answer && Array.isArray(answer.locations) ? answer.locations : [];
+    // A question asked while the index is still being built comes back null — queryProjectAnalysis drops a
+    // response whose generation has moved on. Counting that as "no callers" is this panel claiming an
+    // absence nobody established, which is the one thing it exists not to do, so answered is tracked apart
+    // from the count and an unanswered row is asked again when the analysis goes ready.
+    var answered = !!(answer && Array.isArray(answer.locations));
+    var locations = answered ? answer.locations : [];
     var outside = locations.filter(function (loc) {
       return loc && loc.path && !changed[loc.path] && loc.path !== row.path;
     });
-    if (!row.symbol || outside.length > row.outside) {
+    if (!row.symbol || (answered && !row.answered) || outside.length > row.outside) {
       row.symbol = symbol.name;
       row.lineIndex = symbol.lineIndex;
       row.column = symbol.column || 0;
       row.callers = locations.length;
       row.outside = outside.length;
+      row.answered = answered;
       row.heuristic = !!(answer && answer.engine === 'index');
     }
   }
@@ -233,10 +241,14 @@ async function scanReadingRow(row, changed, budget) {
 
 function readingReason(row) {
   var parts = [];
-  if (row.symbol && row.outside) {
+  if (row.symbol && !row.answered) {
+    parts.push(t('reading.unanswered', { name: row.symbol }));
+  } else if (row.symbol && row.outside) {
     parts.push(t('reading.outside', { name: row.symbol, m: row.outside, n: row.callers }));
   } else if (row.symbol && row.callers) {
     parts.push(t('reading.contained', { name: row.symbol, n: row.callers }));
+  } else if (row.symbol) {
+    parts.push(t('reading.noCallers', { name: row.symbol }));
   }
   if (!row.guard) parts.push(t('reading.unguarded'));
   else parts.push(t('reading.guarded', { name: baseName(row.guard) }));
@@ -291,9 +303,11 @@ function renderReadingResults(query) {
   }
   quickResults.innerHTML = rows.map(function (row, index) {
     return '<button type="button" class="quick-open-item reading-result' + (index === quickActive ? ' active' : '')
-      + '" data-index="' + index + '" data-reach="' + (row.outside ? 'wide' : row.scanned ? 'contained' : 'unknown') + '"'
+      + '" data-index="' + index
+      + '" data-reach="' + (row.outside ? 'wide' : (row.scanned && row.answered) ? 'contained' : 'unknown') + '"'
       + ' title="' + escapeHtml(row.path + ':' + (row.lineIndex + 1)) + '">'
-      + '<span class="reading-reach">' + escapeHtml(row.outside ? String(row.outside) : row.scanned ? '0' : '\u00b7') + '</span>'
+      + '<span class="reading-reach">'
+      + escapeHtml(row.outside ? String(row.outside) : (row.scanned && row.answered) ? '0' : '\u00b7') + '</span>'
       + '<span class="quick-open-main">'
       + '<span class="reading-why">' + escapeHtml(readingReason(row)) + '</span>'
       + '<span class="quick-open-path">' + escapeHtml(semanticFileLabel(row.path, row.lineIndex)) + '</span>'
@@ -301,6 +315,26 @@ function renderReadingResults(query) {
       + '</button>';
   }).join('');
   renderQuickPreview(quickItems[quickActive]);
+}
+
+// Called when the analysis reports ready, beside the other guesses this window withdraws at that moment.
+function refreshReadingOrder() {
+  if (!readingAsked) return;
+  // A row with no answered symbol is one the servers could not answer yet: either the callers question came
+  // back null, or documentSymbol gave nothing because the server had not read the file. Both are worth
+  // asking again now; a row that was answered is left alone so the budget goes where there is still no answer.
+  var unanswered = function (row) { return !row.symbol || !row.answered; };
+  if (!readingRows.some(unanswered)) return;
+  var seq = ++readingSeq;
+  readingBusy = true;
+  readingRows.forEach(function (row) {
+    if (!unanswered(row)) return;
+    row.scanned = false;
+    forgetFileStructure(row.path);
+  });
+  readingScanned = 0;
+  if (quickMode === 'reading') renderReadingResults(String(quickInput && quickInput.value || ''));
+  scanReadingCallers(seq).catch(function () { readingBusy = false; });
 }
 
 function handleReadingOrderKey(event) {

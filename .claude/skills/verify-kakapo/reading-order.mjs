@@ -99,6 +99,10 @@ await drive("reading-order", repo, async (page, h) => {
   await h.until(`sourceOpenPath() === 'src/util.ts'`);
   await h.until(`document.querySelectorAll('#source-body .source-row').length > 0`);
 
+  // Asked once the analysis can answer. Asked earlier the rows say "nobody has answered who calls it yet",
+  // which is the honest answer and is checked in test/reading-order.test.mjs where the clock is not a bet.
+  await h.until(`document.getElementById('analysis-status').dataset.phase === 'ready'`, 90000);
+
   await page.key("5", "Digit5", 53, 4);
   const opened = await h.until(`!document.getElementById('quick-open').classList.contains('hidden')
     && quickMode === 'reading'`, 20000);
@@ -140,11 +144,23 @@ await drive("reading-order", repo, async (page, h) => {
     "a test file is what the rows are measured against, not a row");
   await h.shot("2-why-each-row");
 
-  // The row is a way into the code, not a summary of it.
+  // The same rows in Korean. A reason is composed from several keys and a count, so a key that never got a
+  // Korean twin shows up here as an English clause in a Korean row rather than as a failing test.
+  await page.evaluate(`(() => { locale = 'ko'; applyI18n(); renderReadingResults(''); })()`);
+  await h.until(`document.getElementById('quick-open-mode').textContent.indexOf('\uc77d\uae30') >= 0`, 5000);
+  const korean = await page.evaluate(rowWhy);
+  h.check(korean.every((line) => !/callers|changed test|removed with/.test(line)),
+    "every clause of every reason has a Korean twin", JSON.stringify(korean));
+  await h.shot("4-korean");
+  await page.evaluate(`(() => { locale = 'en'; applyI18n(); renderReadingResults(''); })()`);
+
+  // The row is a way into the code, not a summary of it. The first row is whatever the ranking chose, so
+  // this reads the path off the row rather than assuming which file won.
+  const first = paths[0];
   await page.evaluate(`quickActive = 0; renderQuickOpenResults()`);
   await page.key("Enter", "Enter", 13, 0);
-  const landed = await h.until(`sourceOpenPath() === 'src/util.ts'
+  const landed = await h.until(`sourceOpenPath() === ${JSON.stringify(first)}
     && document.getElementById('quick-open').classList.contains('hidden')`, 20000);
-  h.check(Boolean(landed), "Enter closes the panel and lands in the file the row named");
+  h.check(Boolean(landed), "Enter closes the panel and lands in the file the first row named", first);
   await h.shot("3-landed-in-the-code");
 });
