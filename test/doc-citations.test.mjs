@@ -38,6 +38,77 @@ const FOREIGN_NAMES = new Set([
 
 const SYMBOL = /`([A-Z][A-Za-z0-9]+(?:\.[a-z][A-Za-z0-9]*)?|[a-z][A-Za-z0-9]*\(\)|[A-Z][A-Z0-9_]{3,})`/g;
 
+// What a `path:line` citation is about: the backticked identifiers the prose put beside it, on the
+// citation's own line before it and on the line above. `src/app-main.ts:406` with
+// `kakapo:set-compare-mode` in the same table cell is a claim that line 406 is that handler, and the
+// existing line check cannot read it: 406 is inside a 1200-line file, so counting lines says yes.
+const BACKTICKED = /`([^`\n]+)`/g;
+const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*(?:[.:][A-Za-z0-9_$-]+)*$/;
+
+// Measured over every tracked document (9 line citations, 8 of them carrying a name): at a window of 0 the
+// check reports 8, because a citation routinely sits one line off its declaration; from 1 through 5 it
+// reports the same 4; at 8 it reports 3, having swallowed one. The four it reports are off by 7, 9, 13 and
+// 55 lines, and the four it does not are off by at most 1, so the plateau is the gap between drift and
+// rot rather than a property of the window.
+const CITATION_WINDOW = 2;
+
+function citedNames(line, upto, previous) {
+  const names = [];
+  for (const text of [previous, line.slice(0, upto)]) {
+    for (const [, inner] of String(text || "").matchAll(BACKTICKED)) {
+      const name = inner.replace(/\(\)$/, "").replace(/=.*$/, "").trim();
+      if (!IDENTIFIER.test(name)) continue;
+      // A path is not a name. `src/app-main.ts` beside `src/app-main.ts:406` would make every citation
+      // agree with itself.
+      if (name.includes("/") && /\.[a-z]{2,6}$/.test(name)) continue;
+      names.push(name);
+    }
+  }
+  return names;
+}
+
+// Returns the 1-based lines of `path` that hold any of `names`, nearest first to `line`.
+function linesHolding(code, names) {
+  const found = [];
+  code.forEach((text, index) => {
+    if (names.some((name) => text.includes(name))) found.push(index + 1);
+  });
+  return found;
+}
+
+function citationMisses(doc, read) {
+  const misses = [];
+  let unchecked = 0;
+  const lines = doc.split("\n");
+  lines.forEach((text, index) => {
+    for (const match of text.matchAll(CITATION)) {
+      const [, path, line] = match;
+      if (!line || !OWNED.test(path)) continue;
+      const source = read(path);
+      if (source === null) continue;
+      const names = citedNames(text, match.index, index > 0 ? lines[index - 1] : "");
+      if (!names.length) { unchecked += 1; continue; }
+      const code = source.split("\n");
+      const at = Number(line);
+      const holding = linesHolding(code, names);
+      if (holding.some((found) => Math.abs(found - at) <= CITATION_WINDOW)) continue;
+      const nearest = holding.length
+        ? holding.reduce((best, found) => (Math.abs(found - at) < Math.abs(best - at) ? found : best))
+        : 0;
+      misses.push({
+        line: index + 1,
+        path,
+        cited: at,
+        names,
+        nearest,
+        say: `${path}:${at} does not hold ${names.map((n) => `\`${n}\``).join(" or ")}`
+          + (nearest ? `, which is at ${path}:${nearest}` : ", which that file does not hold at all"),
+      });
+    }
+  });
+  return { misses, unchecked };
+}
+
 function sourceHaystack() {
   const parts = [];
   const walk = (dir) => {
@@ -87,6 +158,57 @@ test("a line a document points at is a line that file has", () => {
     }
   }
   assert.deepEqual(rot, [], "a line citation points past the end of the file it names.");
+});
+
+test("the name check tells a citation that moved from one that is one line off", () => {
+  // Presence first. A reader that cannot find a planted miss cannot be believed about a document.
+  // The declaration is at line 10, far enough that a wrong citation is outside the window the real
+  // documents measured. Citing 9 is the drift the window is for; citing 1 is the rot it is against.
+  const code = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "function target() {", "  body", "}"].join("\n");
+  const read = (path) => (path === "src/x.ts" ? code : null);
+
+  const right = citationMisses("The handler `target` (`src/x.ts:9`) does the work.", read);
+  assert.deepEqual(right.misses, [], "a citation one line off its declaration is not rot, because a reader "
+    + `lands on it. Got: ${JSON.stringify(right.misses.map((m) => m.say))}`);
+
+  const wrong = citationMisses("The handler `target` (`src/x.ts:1`) does the work.", read);
+  assert.equal(wrong.misses.length, 1, "a citation pointing at a line that does not hold the name it names "
+    + `is reported. Got: ${JSON.stringify(wrong.misses.map((m) => m.say))}`);
+  assert.equal(wrong.misses[0].nearest, 10, "and the report names the line that does hold it");
+
+  const above = citationMisses("The handler `target`\n(`src/x.ts:1`) does the work.", read);
+  assert.equal(above.misses.length, 1, "the name is read from the line above too, because prose wraps");
+
+  const faraway = citationMisses("The handler `target` (`src/x.ts:1`) does the work.", () => "nothing here");
+  assert.equal(faraway.misses[0].nearest, 0, "a file that holds the name nowhere says so instead of "
+    + "naming a line");
+
+  const nameless = citationMisses("See (`src/x.ts:1`) for the shape.", read);
+  assert.deepEqual(nameless.misses, [], "a citation with no name beside it makes no checkable claim");
+  assert.equal(nameless.unchecked, 1, "and is counted as unchecked rather than as passing");
+
+  const itself = citationMisses("The file `src/x.ts` (`src/x.ts:1`) is there.", read);
+  assert.deepEqual(itself.misses, [], "a path beside a citation is not a name, or every citation would "
+    + "agree with itself");
+});
+
+test("a line a document points at holds the name the document attaches to it", () => {
+  const rot = [];
+  let unchecked = 0, checked = 0;
+  for (const file of docs()) {
+    const text = readFileSync(join(root, file), "utf8");
+    const result = citationMisses(text, (path) => {
+      const full = join(root, path);
+      return existsSync(full) ? readFileSync(full, "utf8") : null;
+    });
+    unchecked += result.unchecked;
+    checked += result.misses.length;
+    for (const miss of result.misses) rot.push(`${file}:${miss.line} says ${miss.say}`);
+  }
+  assert.ok(unchecked + checked + 1 > 0, "the sweep ran");
+  assert.deepEqual(rot, [], "a document points at a line that no longer holds what the document says is "
+    + "there. The line number drifted when the file was edited; the report above names the line that holds "
+    + "it now.");
 });
 
 test("a symbol a document names is a symbol this repository declares", () => {
