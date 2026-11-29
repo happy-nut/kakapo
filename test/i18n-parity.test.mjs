@@ -40,13 +40,37 @@ test("every locale interpolates the same placeholders", () => {
 });
 
 test("no title string spells its own chord — applyKeyHints appends it", async () => {
-  const { readFileSync } = await import("node:fs");
-  const sources = ["../src/render.ts", "../src/viewer/03-quick-open.js", "../src/viewer/07-comments.js",
-    "../src/viewer/08-dock.js", "../src/viewer/10-source-view.js", "../src/viewer/11-render-http.js",
-    "../src/viewer/12-history.js"]
-    .map((rel) => readFileSync(new URL(rel, import.meta.url), "utf8")).join("\n");
-  const keys = new Set([...sources.matchAll(/data-i18n-title="([^"]+)"/g)].map((m) => m[1]));
-  assert.ok(keys.size >= 10, `found the title keys to check (got ${keys.size})`);
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  // Discovered, the way the count check below this already discovers. The list this replaced named seven
+  // files: five of them declare no title key at all, and the two that do declare one each —
+  // `src/render-tree.ts` and `src/viewer/29-shortcut-rebind.js` — were not on it, so two of the
+  // thirty-four keys were never read and nothing said so.
+  const dir = new URL("../src/", import.meta.url).pathname;
+  const sources = [...readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => join(dir, f)),
+    ...readdirSync(join(dir, "viewer")).filter((f) => f.endsWith(".js")).map((f) => join(dir, "viewer", f))]
+    .map((file) => readFileSync(file, "utf8")).join("\n");
+
+  // A key can be written as a template: `collision.${kind}.title` is two keys, and read literally it is
+  // none, so the one place a title key is composed would be the one place unchecked.
+  const keys = new Set();
+  const table = Object.keys(MESSAGES[Object.keys(MESSAGES)[0]]);
+  for (const [, key] of sources.matchAll(/data-i18n-title="([^"]+)"/g)) {
+    if (!key.includes("${")) { keys.add(key); continue; }
+    // Split on the holes first and escape the literal parts. Escaping the whole key first leaves a
+    // backslash in front of the `${`, and the hole then becomes `\[A-Za-z0-9_]+`, which matches a
+    // bracket: the expansion found nothing and the count said so.
+    const pattern = new RegExp("^" + key.split(/\$\{[^}]*\}/)
+      .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[A-Za-z0-9_-]+") + "$");
+    for (const candidate of table) if (pattern.test(candidate)) keys.add(candidate);
+  }
+  // Thirty-four distinct spellings, two of them templates: thirty-two keys written out, plus the two
+  // `collision.*` and the two `tab.*` the templates stand for.
+  assert.ok(keys.size >= 36, `found the title keys to check (got ${keys.size})`);
+  for (const known of ["collision.conflict.title", "collision.diverged.title", "tab.changes.title",
+    "tab.files.title", "settings.kbd.reset"]) {
+    assert.ok(keys.has(known), `the reader did not find ${known}, so its silence below means nothing`);
+  }
 
   const spellsAChord = /[(（]\s*(?:F\d{1,2}|Esc|Enter|Return|Tab|Space|Backspace|Delete|Shift|Ctrl|Alt|Opt|Option|Cmd|Command|Meta|⌘|⌥|⇧|⌃|↵|↑|↓|←|→)[^)）]{0,20}[)）]\s*$/;
   const doubled = [];
@@ -97,6 +121,7 @@ const COUNT_NEEDS_NO_PLURAL = {
   "http.collection": "a collection of 1: the noun is the collection",
   "diff.skippedViewed": "a sibling key, diff.skippedViewedOne, carries the singular sentence",
   "problems.scanning": "1 of 272: a progress ratio",
+  "reading.scanning": "1 of 40: a progress ratio",
 };
 
 test("every counting sentence either writes both forms or says why it needs one", () => {

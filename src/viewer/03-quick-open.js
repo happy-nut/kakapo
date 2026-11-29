@@ -35,6 +35,8 @@ function paintQuickOpenMode() {
                     ? t('problems.title')
                     : quickMode === 'endpoints'
                       ? t('endpoints.title')
+                    : quickMode === 'reading'
+                      ? t('reading.title')
                       : quickMode === 'actions'
                         ? t('actions.title')
                         : t('quickopen.searchFiles');
@@ -58,6 +60,8 @@ function paintQuickOpenMode() {
                   ? t('problems.placeholder')
                   : quickMode === 'endpoints'
                     ? t('endpoints.placeholder')
+                  : quickMode === 'reading'
+                    ? t('reading.placeholder')
                     : quickMode === 'actions'
                       ? t('actions.placeholder')
                       : t('quickopen.searchFiles');
@@ -156,6 +160,7 @@ function handleQuickOpenKey(event) {
   if (handleUsageViewKey(event)) return true;
   if (handleProblemsKey(event)) return true;
   if (handleEndpointsKey(event)) return true;
+  if (handleReadingOrderKey(event)) return true;
   if (handleQuickLauncherTabKey(event)) return true;
   var railItems = quickSideItems();
   for (var ri = 0; ri < railItems.length; ri += 1) {
@@ -322,6 +327,7 @@ function renderQuickOpenResults() {
   if (quickMode === 'usages') { renderFindUsagesResults(rawQuery); return; }
   if (quickMode === 'problems') { renderProblemsResults(rawQuery); return; }
   if (quickMode === 'endpoints') { renderEndpointResults(rawQuery); return; }
+  if (quickMode === 'reading') { renderReadingResults(rawQuery); return; }
   if (quickMode === 'actions') { renderFindActionResults(rawQuery); return; }
   if (!isRecent && !rawQuery) {
     quickItems = [];

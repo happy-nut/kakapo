@@ -21,11 +21,11 @@ models and the lines it was read from.
 
 | Written by | File | Fields |
 | --- | --- | --- |
-| `kakapo:set-compare-mode` (⌥A ⌥U ⌥T ⌥N) | `src/app-main.ts:406` | base, baseLabel, target, staged, compareScope, compareTip |
+| `kakapo:set-compare-mode` (⌥A ⌥U ⌥T ⌥N) | `src/app-main.ts:419` | base, baseLabel, target, staged, compareScope, compareTip |
 | `kakapo:set-review-base` (the bar's numbers, ⌥] ⌥[) | `src/app-main.ts:285` | base, baseLabel, staged |
 | `kakapo:set-review-target` (the bar's right group) | `src/app-main.ts:306` | target, staged |
 | `kakapo:set-review-compare` (⌘9 range, the bar's reset) | `src/app-main.ts:342` | base, baseLabel, target, compareScope, staged |
-| `openPullRequestIn` (⌥L, and the `<pr link>` argument) | `src/app-main.ts:363` | base, baseLabel, target, compareScope, staged, compareTip |
+| `openPullRequestIn` (⌥L, and the `<pr link>` argument) | `src/app-main.ts:370` | base, baseLabel, target, compareScope, staged, compareTip |
 | `restoreCompareRef` (on open) | `src/app-main.ts:235` | compareRef, compareTip |
 
 | Read by | File |

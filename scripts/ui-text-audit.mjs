@@ -20,19 +20,27 @@ const SURFACES = [
     shown: "!document.getElementById('quick-open').classList.contains('hidden')",
   },
   {
-    name: "usages \u00b7 call graph",
-    open: "openSemanticPeek('formatBytesForDisplay', [{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, text: '  return formatBytesForDisplay(response.size);' }], { ok: true, engine: 'lsp', confidence: 'semantic' }, 'references');"
-      + "semanticPeekRoot = { name: 'formatBytesForDisplay', loc: { path: 'src/render-http-response.ts', lineIndex: 118, column: 9 } };"
-      + "semanticPeekTrail = [{ name: 'formatBytesForDisplay', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, name: 'renderHttpResponseFileRow', text: '  return formatBytesForDisplay(response.size) + name;', callSites: [{ lineIndex: 118, column: 9 }, { lineIndex: 119, column: 9 }] },"
-      + "{ path: 'src/render-http-response.ts', lineIndex: 247, column: 16, name: 'renderImageCapabilityNote', text: '  return formatBytesForDisplay(capability.size);', callSites: [{ lineIndex: 274, column: 9 }] }] },"
-      + "{ name: 'renderHttpResponseFileRow', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 12, column: 16, name: 'renderHttpResponseBody', text: '  rows.push(renderHttpResponseFileRow(part));', callSites: [{ lineIndex: 44, column: 11 }] }] },"
-      + "{ name: 'renderHttpResponseBody', loc: {}, active: 0, loading: false, items: ["
-      + "{ path: 'src/render-http-response.ts', lineIndex: 12, column: 16, name: 'renderHttpResponseBody', text: '    renderHttpResponseBody(nested);', callSites: [{ lineIndex: 61, column: 11 }] },"
-      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, name: 'formatBytesForDisplay', text: '  return formatBytesForDisplay(part.size);', callSites: [{ lineIndex: 70, column: 9 }] }] }];"
-      + "renderSemanticPeekResults();",
-    shown: "!document.getElementById('semantic-peek').classList.contains('hidden') && document.querySelector('.semantic-peek-spine .semantic-peek-node')",
+    name: "usages",
+    open: "openSemanticPeek('formatBytesForDisplay', ["
+      + "{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, text: '  return formatBytesForDisplay(response.size);' },"
+      + "{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, text: '  return formatBytesForDisplay(response.size) + name;' }"
+      + "], { ok: true, engine: 'lsp', confidence: 'semantic', server: 'typescript-language-server', durationMs: 12.3 }, 'references');",
+    shown: "!document.getElementById('semantic-peek').classList.contains('hidden') && document.querySelector('.semantic-peek-item')",
+  },
+  {
+    // The worst row this panel can draw: a reach clause with a long symbol in it, an unguarded clause and a
+    // removal clause, all three at once. A Korean reason is a different length from its English twin and the
+    // row ellipsises, so a panel left out of this list is a panel whose width was never measured at all.
+    name: "reading order",
+    open: "openQuickOpen('reading');"
+      + "readingRows = ["
+      + "{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, symbol: 'formatBytesForDisplay',"
+      + " callers: 14, outside: 11, heuristic: false, guard: '', removed: 23, scanned: true },"
+      + "{ path: 'src/analysis-index.ts', lineIndex: 204, column: 6, symbol: 'declarationFromLine',"
+      + " callers: 4, outside: 0, heuristic: true, guard: 'test/analysis-index.test.mjs', removed: 0, scanned: true }"
+      + "]; readingBusy = false; readingTotal = 2; readingScanned = 2; renderReadingResults('');",
+    shown: "!document.getElementById('quick-open').classList.contains('hidden')"
+      + " && document.querySelector('.reading-result .reading-why')",
   },
   {
     name: "diff \u00b7 media",

@@ -60,6 +60,9 @@ node .claude/skills/verify-kakapo/clangd-index-hidden.mjs               # a serv
 node .claude/skills/verify-kakapo/dock-paste.mjs                        # an open dock still lets ⌘V reach a field
 node .claude/skills/verify-kakapo/blame-layout.mjs                      # the author column widens the gutter, nothing else
 node .claude/skills/verify-kakapo/statement-keywords.mjs                # synchronized/lock/foreach are not declarations
+node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B is a flat list; ⌘⇧Y owns the callers question
+node .claude/skills/verify-kakapo/agent-notes.mjs                       # the Why card, the Answer, and where each one lands
+node .claude/skills/verify-kakapo/reading-order.mjs                     # ⌘5 ranks by reach, with a real server answering callers
 ```
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script
@@ -74,13 +77,13 @@ every launch, so passing it changes nothing and untracked files always count as 
 `drive()` does, in order:
 
 1. **Refuses if a Kakapo from this checkout is already up.** `app.requestSingleInstanceLock`
-   (`src/app-main.ts:187`) hands a second launch to the first instance, so a run that did not refuse would
+   (`src/app-main.ts:178`) hands a second launch to the first instance, so a run that did not refuse would
    silently drive someone else's window. It names the pids.
 2. **Refuses if port 9333 is taken**, naming the holder. It is a popular debugger port; a Chrome started
    with `--remote-debugging-port` holds it, and the symptom without this check is "the review page never
    became ready" with the real reason buried in Electron's stderr. Override with `KAKAPO_SMOKE_PORT`.
 3. **Launches with `KAKAPO_DEV=1` and `KAKAPO_REMOTE_DEBUG=9333`.** `KAKAPO_DEV=1` moves the user-data
-   directory to `<userData>/dev` (`src/app-main.ts:155`). This is the isolation, and it matters: the
+   directory to `<userData>/dev` (`DEV_BUILD`, `src/app-main.ts:158`). This is the isolation, and it matters: the
    repository's own `launchApp()` does not set it, so a bare `npm run nav:smoke` writes into the
    operator's **real** Kakapo state — read marks, renderer settings, restored tabs, the per-workspace
    review and symbol mirrors. Prefix those scripts with `KAKAPO_DEV=1` too. It does **not** cover review
@@ -171,7 +174,7 @@ Prefer stable handles to coordinates. The ones every feature file builds on:
 Three more things it costs a run to learn:
 
 - **`.mc-composer .mc-input` matches twice.** The diff view and the source view each have one, and the
-  hidden one comes first in document order. Pick the one in the visible view (`07-comments.js:1343`).
+  hidden one comes first in document order. Pick the one in the visible view (`activeComposerInput`, `07-comments.js:964`).
 - **The physical `code` is what matches, not the character.** `shortcutChords()`
   (`src/viewer/00-shortcuts.js`) reads `event.code` first, so a letter chord is driven by its code and a
   `key` that spells nothing: `⌥N` is `page.key("Dead", "KeyN", 78, 1)`, never `key: "n"` (on macOS ⌥N is

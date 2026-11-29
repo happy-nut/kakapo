@@ -22,6 +22,7 @@ Coding agents are fast. Reading their output is not. Kakapo is built for that ha
 2. `kakapo` in that repository opens its diff — `F7` between hunks, `Space` to mark a file reviewed.
 3. `?` on a line to ask a question or request a change.
 4. `⌘⇧/` gathers every open comment into one document; copy it and paste it wherever the agent is.
+5. The agent appends its answers to the same file. Each one is drawn under the comment it answers, and a **Why** note it leaves stands on the line it explains.
 
 ## Install
 
@@ -195,6 +196,7 @@ branches you already have and names what is missing.
 | `F1` | Quick documentation for the symbol under the caret |
 | `⌘⇧P` | The type of the expression under the caret |
 | `⌘F1` | The full message of the problem on this line |
+| `⌘5` | Reading order — the changed files ranked by how far this change reaches out of itself |
 | `⌘7` | Endpoints — every HTTP route this project declares |
 | `⌘⇧S` | Analyze Stack Trace — paste one, and every frame in this project becomes a link |
 | `⌘6` | Problems — everything the language servers found in this project, the review's own files first |
@@ -251,20 +253,6 @@ site has no usage type in IntelliJ either; it shows under *Unclassified*.
 
 The comment and string hits are kept, under a *Non-code usages* divider, which is a change: the caret
 popup drops them silently, and "no usages" when there are four mentions in comments is a wrong answer.
-
-**The caller graph** (`→` in the `⌘B` popup) — the flat list of usages branches into columns. A spine
-down the left holds the whole path, from the symbol the question started on to the step the newest column
-came from, and the two newest columns stand beside it: the functions calling the picked one, and theirs.
-`→` keeps going, a step in the spine jumps back to it, and `←` walks back out one column at a time until
-the last step gives back the list it came from. A row names the caller, the lines inside it where the
-call is — `render.ts:4, 8`, not the line the caller is declared on — and that line's own code, so `Enter`
-lands on the call rather than on a function header. A caller that is the symbol its own column asked about is
-marked `recursive`, and one already standing on the path `cycle`: that is the step after which the columns
-repeat forever, and it is the one thing a reader cannot see by looking at one column. The popup hangs off the
-caret it was opened at, so scrolling the code under it closes it rather than leaving it pinned over a line it
-is no longer about. The answer is the language server's own `callHierarchy`, the same
-one `⌘⇧Y` asks in a tree; this is the shape for reading outward from a symbol with one hand on the
-arrows, and it is where the question starts.
 `⌥P` — the same chord and the same toggle Find in Files has — takes them and the test files out again.
 
 **Pictures, video and sound** — a change to a `.png` is the two pictures side by side, the base revision's
@@ -603,6 +591,43 @@ row alignment, the comment anchoring and the gutter layers all read the two-colu
 change to the review surface itself rather than an option on it, and it is not worth destabilising that for
 a second way to look at the same hunk.
 
+## Where to read first (`⌘5`)
+
+Every other list in this window is ordered by something the change did not choose: the alphabet, the tree,
+the order git printed the files in. That was the right default while a person wrote the change, because the
+author had already decided what mattered and the reviewer could follow them. When an agent wrote it, nobody
+decided. `⌘5` ranks the changed production files by how far the change reaches out of itself, and says why
+for each one:
+
+| Signal | What the row says, and what it is asking |
+| --- | --- |
+| Reach | `formatBytes: 3 of 4 callers outside this change` — the declaration that changed inside this file, how many places call it, and how many of those this review leaves untouched. The leading number on the row is that count. |
+| Contained | `all 4 callers changed with it` — the same question with the opposite answer: the change took its own callers along, so this is not a place to start. |
+| Unguarded | `no changed test names this file` — no test file this review touched carries this file's name, the same relationship `⌘⇧T` walks, asked the other way round. A changed test elsewhere in the tree is not a guard for this file. |
+| Removal | `2 lines removed with nothing put back` — a gap this change left where no line was added. Editing a line deletes one too, so each deletion is paired against an addition at the same gap and only the unpaired ones count. |
+
+Every row is a claim the tree can refute, which is the point: put the caret on the symbol and `⌘B`, `⌥F7`
+or `⌘⇧Y` either agrees with the row or does not. Nothing here summarises the change for you — what you read
+is still the code. Where a language is served by a language server the caller counts are the server's; where
+it is not, the declaration index answers and the panel says so in its header rather than passing a name
+match off as a semantic one.
+
+This is kakapo's own panel rather than a port: IntelliJ has no such list, because it never had to review
+a change nobody chose the order of. `⌘5` is free to take because IntelliJ spends it on the Debug tool
+window (`ActivateDebugToolWindow` in `test/fixtures/intellij-mac-keymap.json`) and a reader does not run
+or debug anything.
+
+Test files and generated files are not rows: they are what the rows are measured against. Neither is
+prose, because a README has no callers and no test, so every reason this panel could give about one would
+be true of all prose and tell you nothing. The claim worth making about a changed document is a different
+question, and it is asked by `npm test`'s own `doc-citations` gate rather than by the app: every document
+the repository tracks is read, and a `path:line` citation has to land on the thing the prose named beside
+it, so a declaration that moved out from under a sentence is reported with the line it moved to. A
+citation that leaves the directory off is read the same way, by resolving a file name the repository
+tracks exactly once. A claim
+about a default or about behaviour is not asked, by that gate or by any other, and nothing in this
+repository can ask it.
+
 ## HTTP requests (`.http` files)
 
 A `.http` or `.rest` file in the repository is runnable where you read it: every request gets a `▶` in the
@@ -751,13 +776,44 @@ A packaged build always prefers its own bundle and never searches your shell `PA
 
 Semantic quality still depends on project metadata: Maven/Gradle for Java and Kotlin, `Cargo.toml` for Rust, `go.mod` for Go, `compile_commands.json` for large C/C++, Composer autoload for PHP. Analysis caches and the JDT/Kotlin workspaces are kept in temp/app-data, never inside your repository.
 
+## What the agent writes back
+
+The review thread is a file the agent appends to, and it carries its own instructions in the lines that
+begin `#`: the next free id, how to reply, how to leave a note, and that the lines already there are never
+rewritten. Nothing has to be taught the format — the file states it.
+
+```jsonl
+{"id":4,"re":3,"by":"agent","text":"Because nothing calls `renderNote` with another suffix yet."}
+{"id":5,"by":"agent","kind":"note","path":"src/render.ts","line":8,"text":"Two callers wanted a different suffix."}
+{"id":6,"by":"agent","kind":"note","role":"key","group":1,"title":"Why the suffix moved","path":"src/render.ts","line":8,"text":"..."}
+```
+
+A record with `re` is an **Answer** and is drawn under the comment it answers, so a question asked with `?`
+is answered where it was asked instead of in a chat window somewhere else. A note of the agent's own is a
+**Why** card: the paragraph that would otherwise be in a commit message nobody opens, standing on the line
+it is about. `title` is its headline, `"role":"key"` marks it **Key**, and `group` is a reading order —
+grouped notes are walked first, in the order they were appended, ahead of comments that sit higher up the
+file.
+
+The body is Markdown. A fenced `mermaid` block is drawn as a diagram inside the card, and a bare file name
+in the prose — `util.ts` — becomes a chip that opens that file.
+
+Answers arrive while you are reading: a desktop notification names the first line of what the agent wrote,
+and clicking it reveals that comment.
+
 ## Where state lives
 
 Review threads sit in the repository's own Git directory:
 
 ```text
 .git/worktrees/<name>/kakapo/comments.jsonl   # this worktree's review conversation
+.git/kakapo/knowledge.jsonl                   # the agent's own notes, shared by every worktree
 ```
+
+The split is what each one is for. A conversation about a change belongs to the branch that change is on;
+what the agent worked out about the code outlasts it, so a standalone note is moved to the shared file on
+the next write and a sibling worktree opens with it already there. A note whose file does not exist in
+that worktree is left out rather than shown against nothing.
 
 Everything else is mirrored per absolute workspace path under the OS app-data directory — for `/Users/me/repos/acme/turtle` on macOS:
 

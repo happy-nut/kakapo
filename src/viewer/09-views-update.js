@@ -526,6 +526,7 @@ function applyDiffUpdate(u) {
   httpEnvironments = u.httpEnvironments || {};
   httpEnvNames = Object.keys(httpEnvironments);
   setProjectLayout(u.projectLayout);
+  setChangeSet(u.changeSet);
   currentSignature = u.signature;
   links = Array.from(document.querySelectorAll('#changes-panel .file-link'));
   sourceLinks = Array.from(document.querySelectorAll('.source-link'));

@@ -65,8 +65,8 @@ A revert is a behaviour change too, and the READMEs are where it gets forgotten.
 was flipped to `false`, both READMEs were taught to say "imports start hidden", the default was put back to
 `true` when it broke twelve usage tests, and the sentences shipped anyway — describing, for a release, a
 default the code does not have. Whatever a change taught the docs to say, the revert unteaches in the same
-commit. A claim about a default is prose; `test/doc-citations.test.mjs` can tell you a name has rotted but
-not that a sentence about behaviour has.
+commit. A claim about a default is prose; `test/doc-citations.test.mjs` can tell you a name has rotted, and
+that a cited line no longer holds the name beside it, but not that a sentence about behaviour has.
 
 ## A probe that reports an absence has to show a presence first
 
@@ -117,20 +117,21 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | `VIEWER_SLICES` names every file in `src/viewer`, and that array is the load order | `scripts/copy-viewer-assets.mjs` throws during the build |
 | A sandboxed preload imports only what a sandboxed preload is given | `test/app-boundaries.test.mjs` |
 | What may be previewed is one table the bundler injects, and a picture git found a text diff for keeps it | `test/media-preview.test.mjs` |
-| A caller graph marks a recursion and a cycle, and a chain of distinct callers carries no mark | `test/peek-call-graph.test.mjs` |
 | A language-server cache declares a scope per family with the measurement that chose it | `test/server-cache.test.mjs` |
 | The sweep can actually fire, survives Go's read-only modules, and spends its bound across families | `test/server-cache.test.mjs` |
 | An analysis survives a worktree switch because the symbol index is keyed by content | `test/symbol-cache-worktrees.test.mjs` |
 | A server's own index never lands inside the repository being read | `test/server-cache.test.mjs`, `.claude/skills/verify-kakapo/clangd-index-hidden.mjs` |
 | The installer's download cache keeps exactly the archives the pins name | `test/install-cache-prune.test.mjs` |
 | A stack frame is read by the pinned reader order, against the real IntelliJ parser and real crashes | `test/stack-trace.test.mjs` |
-| A path, line or symbol a document names is one the tree has | `test/doc-citations.test.mjs` |
+| Every document the repository tracks names paths and symbols the tree has, and a cited line still holds the name the prose put beside it | `test/doc-citations.test.mjs` |
 | The compare menu always ticks the row describing the diff the window is built from | `.claude/skills/formal-compare-mode` |
 | Chrome text never breaks inside a word and never overflows its box, at 1440 and at 900, in both locales | `npm run ui:text` |
 | A column that grows widens its own pane's gutter and moves nothing else — measured as geometry, because jsdom lays nothing out | `.claude/skills/verify-kakapo/blame-layout.mjs` |
 | A served index equals a scanned one, and an edited worktree is never served stale text | `npm run index:bench` |
 | A shared cache still answers from the text in front of it | `npm run cache:bench` |
-| A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-call-graph.test.mjs` |
+| A caret-anchored popup closes when the code under it scrolls, and not when its own list does | `test/peek-popup.test.mjs` |
+| The reading order ranks a changed file by a reach the tree can refute, counts a deletion only where nothing replaced it, and measures against test files rather than listing them | `test/reading-order.test.mjs`, `.claude/skills/verify-kakapo/reading-order.mjs` |
+| A caret handed in beside a symbol name lands on that name, so a question asked at a declaration's start column is still answered | `test/call-graph.test.mjs` |
 | A guess is withdrawn once a language server has a real answer | `test/guessed-peek-refresh.test.mjs` |
 | Two engines answering a usage list agree about the declaration | `test/find-usages.test.mjs` |
 | A stack trace resolves against the whole project, not against the review's changed files | `test/stack-trace.test.mjs`, `npm run ui:text` |
@@ -179,6 +180,11 @@ a toolbar measured only in English was not measured.
   or `number`, which is why a view that treats semantic tokens as the whole answer paints `const` and every
   string literal plain.
 - jdtls needs `classFileContentsSupport` declared or a class-file target comes back as an empty array.
+- A server may answer `documentSymbol` in the legacy `SymbolInformation` shape, which has no
+  `selectionRange`: the column it reports is where the declaration starts, not where the name is.
+  typescript-language-server does. A position request made at that column answers nothing, and nothing
+  reads as "no callers" rather than as a question nobody could place, so `symbolContext` moves a caret
+  handed in beside a symbol name onto that name.
 - The diff's left side is the base revision and no server can be pointed at it, so it is painted only where
   its text equals its twin on the right.
 
