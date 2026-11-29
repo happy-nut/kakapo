@@ -88,7 +88,7 @@ why the run still needs `KAKAPO_DEV=1`. Never write a comment into a repository 
 ## Gotchas
 
 - **`.mc-composer .mc-input` matches twice.** The diff view and the source view each own one, and the
-  hidden one comes first in document order (`07-comments.js:1343`). `document.querySelector` returns the
+  hidden one comes first in document order (`activeComposerInput`, `07-comments.js:964`). `document.querySelector` returns the
   wrong textarea. Waiting for `document.activeElement` to be an `.mc-input` picks the right one *and*
   solves the focus race below in the same step.
 - **The composer does not have the keyboard when it appears.** Electron restores focus to `<body>` after

@@ -174,7 +174,7 @@ Prefer stable handles to coordinates. The ones every feature file builds on:
 Three more things it costs a run to learn:
 
 - **`.mc-composer .mc-input` matches twice.** The diff view and the source view each have one, and the
-  hidden one comes first in document order. Pick the one in the visible view (`07-comments.js:1343`).
+  hidden one comes first in document order. Pick the one in the visible view (`activeComposerInput`, `07-comments.js:964`).
 - **The physical `code` is what matches, not the character.** `shortcutChords()`
   (`src/viewer/00-shortcuts.js`) reads `event.code` first, so a letter chord is driven by its code and a
   `key` that spells nothing: `⌥N` is `page.key("Dead", "KeyN", 78, 1)`, never `key: "n"` (on macOS ⌥N is
