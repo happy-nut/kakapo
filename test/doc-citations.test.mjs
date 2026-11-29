@@ -1,25 +1,46 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
 
+// Every document this repository tracks, not a list of the ones somebody remembered. The list it replaced
+// held six of the twenty-two: `docs/intellij/README.md`, `CONTRIBUTING.md`, `test/USER_FLOWS.md` and the
+// skills' own feature pages were outside every check here and nothing said so, which is the same shape of
+// hole `test/viewer-contract.test.mjs` had when its hand-kept island list had already lost an entry. git
+// is the declaration of what the repository owns, so it is what decides, and a document added tomorrow is
+// covered the day it is staged.
 function docs() {
-  const found = ["AGENTS.md", "README.md", "README_KR.md"];
-  const skills = join(root, ".claude", "skills");
-  if (existsSync(skills)) {
-    for (const name of readdirSync(skills)) {
-      const file = join(".claude", "skills", name, "SKILL.md");
-      if (existsSync(join(root, file))) found.push(file);
-    }
-  }
-  return found.filter((file) => existsSync(join(root, file)));
+  return execFileSync("git", ["ls-files", "*.md"], { cwd: root, encoding: "utf8" })
+    .split("\n").filter((file) => file && existsSync(join(root, file)));
 }
 
 // A path is only read where the prose spells a directory this repository owns. A bare word in backticks is
 // usually a symbol, and a slash alone may be another program's path.
 const OWNED = /^(?:src|test|scripts|docs|\.github|\.claude|dist)\//;
+
+// A skill's documents describe a repository the skill's own harness builds, so the paths they cite are
+// that scenario's and not this tree's: `src/main/java/com/foo/Bar.java` is written by
+// `.claude/skills/verify-kakapo/stack-trace.mjs` three directories from the page that names it. The way
+// to tell is mechanical and needs no list: the scenario's paths are the ones its own scripts write.
+function scenarioPaths(file) {
+  const parts = file.split("/");
+  if (parts[0] !== ".claude" || parts[1] !== "skills" || parts.length < 3) return "";
+  const skill = join(root, ".claude", "skills", parts[2]);
+  if (!existsSync(skill)) return "";
+  const texts = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) { walk(full); continue; }
+      if (/\.(?:mjs|cjs|js|ts)$/.test(entry)) texts.push(readFileSync(full, "utf8"));
+    }
+  };
+  walk(skill);
+  return texts.join("\n");
+}
 const CITATION = /`([A-Za-z0-9_.\-/]+\/[A-Za-z0-9_.\-/]+?\.[a-z]{2,5})(?::(\d+))?`/g;
 
 // Names that belong to other programs, quoted as theirs. A reader wide enough to demand these exist in
@@ -34,9 +55,20 @@ const FOREIGN_NAMES = new Set([
   // how many of them a point is. The harness reads it through `NSScreen.mainScreen`, so the name as the
   // document spells it is not a string this repository contains.
   "NSScreen.backingScaleFactor",
+  // Read out of the IDE installed on the machine that widened this reader, rather than remembered:
+  // ExceptionWorker declares parseStackTraceLine as well as parseExceptionLine
+  // (plugins/java/lib/java-impl.jar), JavaHighlightingColors declares STATIC_FIELD_ATTRIBUTES
+  // (plugins/java/lib/java-impl-frontend.jar), and RangeMarker is com.intellij.openapi.editor.RangeMarker
+  // (lib/util-8.jar). The method name was the one this nearly called rot on a correct document.
+  "ExceptionWorker.parseStackTraceLine", "STATIC_FIELD_ATTRIBUTES", "RangeMarker",
 ]);
 
 const SYMBOL = /`([A-Z][A-Za-z0-9]+(?:\.[a-z][A-Za-z0-9]*)?|[a-z][A-Za-z0-9]*\(\)|[A-Z][A-Z0-9_]{3,})`/g;
+
+// `CLAUDE.md` is a file, and the symbol reader's dotted form matched it as a class with a method. A name
+// whose last dotted part is a file extension is a file name, and a file name is the path reader's
+// question: it either carries a directory, in which case CITATION has it, or it is prose.
+const FILE_SUFFIX = /\.(?:md|txt|json|ya?ml|html?|css|ts|cts|mts|js|mjs|cjs|kt|kts|sh|cfg|tla|xml|properties)$/;
 
 // What a `path:line` citation is about: the backticked identifiers the prose put beside it, on the
 // citation's own line before it and on the line above. `src/app-main.ts:406` with
@@ -109,19 +141,32 @@ function citationMisses(doc, read) {
   return { misses, unchecked };
 }
 
+// This file is not part of the haystack. It walks test/, which holds this file, so every name spelled
+// here counted as a name the repository declares: FOREIGN_NAMES alone would have cleared fourteen symbols
+// for no reason but being listed as foreign, and the first control written for the Kotlin roots below
+// passed off its own string literal as the plugin's declaration.
+const SELF = "doc-citations.test.mjs";
+
+// Spelled nowhere else in this repository, so an assertion that the haystack does not hold it is a check
+// on the skip above and not on a word that happens to be rare.
+const SELF_MARK = "haystack-must-not-hold-this-marker";
+
 function sourceHaystack() {
   const parts = [];
   const walk = (dir) => {
     for (const entry of readdirSync(join(root, dir))) {
+      if (entry === SELF) continue;
       const relative = `${dir}/${entry}`;
       parts.push(entry);
       if (statSync(join(root, relative)).isDirectory()) { walk(relative); continue; }
-      if (/\.(?:ts|cts|js|mjs|json|tla|cfg|sh|txt)$/.test(entry)) parts.push(readFileSync(join(root, relative), "utf8"));
+      if (/\.(?:ts|cts|js|mjs|json|tla|cfg|sh|txt|kt|kts|xml)$/.test(entry)) parts.push(readFileSync(join(root, relative), "utf8"));
     }
   };
   // The skills are part of the haystack: a TLA+ action and a fixture's own file name are declared there and
-  // nowhere else, and a reader that cannot see them calls every one of them rot.
-  for (const dir of ["src", "test", "scripts", ".claude/skills"]) walk(dir);
+  // nowhere else, and a reader that cannot see them calls every one of them rot. The plugin's source is
+  // there because this reader asks whether the repository declares a name and the plugin is the
+  // repository, not because a document is waiting on it.
+  for (const dir of ["src", "test", "scripts", ".claude/skills", "intellij-plugin/src"]) walk(dir);
   return parts.join("\n");
 }
 
@@ -133,15 +178,50 @@ test("the readers find what these documents are known to cite", () => {
   const haystack = sourceHaystack();
   assert.ok(haystack.includes("printHelp") && haystack.includes("SHORTCUTS"),
     "the source haystack is missing names this repository certainly declares");
+  // The plugin's Kotlin is in the haystack, so a name only it declares is not rot. Without this the
+  // symbol test is green because `intellij-plugin/README.md` happens to say nothing it owns.
+  // A name only the plugin's Kotlin declares, spelled in no other file this walks. No document names one
+  // of those thirteen today, so the plugin root below fixes nothing that is broken; it is there because
+  // the reader's question is whether this repository declares a name, and the only reason leaving 61
+  // Kotlin declarations out of the answer has not been wrong yet is that the plugin's own gates in test/
+  // happen to name the same classes.
+  assert.ok(haystack.includes("refreshOpenEditors"), "the haystack cannot see the plugin's Kotlin");
+  assert.ok(!haystack.includes(SELF_MARK), "this file is in the haystack, so every name it spells reads "
+    + "as one the repository declares");
+
+  // The document list is discovered, so this names pages the list it replaced did not reach. If discovery
+  // breaks, every sweep below goes quiet and this is what says so.
+  const list = docs();
+  assert.ok(list.length >= 20, `the document list found ${list.length} pages, so the sweeps below are not `
+    + "reading this repository's documents");
+  for (const page of ["docs/intellij/README.md", "test/USER_FLOWS.md", "CONTRIBUTING.md",
+    ".claude/skills/verify-kakapo/features/06-analyze-stack-trace.md"]) {
+    assert.ok(list.includes(page), `the document list is missing ${page}`);
+  }
+
+  // A file name is not a symbol, and a dotted method name is.
+  assert.ok(FILE_SUFFIX.test("CLAUDE.md"), "a file name reads as a file name");
+  assert.ok(!FILE_SUFFIX.test("ExceptionWorker.parseStackTraceLine"), "a dotted method name does not");
+
+  // The scenario rule covers what a skill's own harness writes, and nothing else.
+  const scenario = scenarioPaths(".claude/skills/verify-kakapo/features/06-analyze-stack-trace.md");
+  assert.ok(scenario.includes("src/main/java/com/foo/Bar.java"),
+    "the scenario reader cannot see the paths the skill's own scripts write");
+  assert.ok(!scenario.includes("src/does-not-exist-anywhere.ts"),
+    "and it is a text search over those scripts, not a blanket pass for skill pages");
+  assert.equal(scenarioPaths("README.md"), "", "a page outside the skills has no scenario");
 });
 
 test("every file a document points at is there", () => {
   const rot = [];
   for (const file of docs()) {
     const text = readFileSync(join(root, file), "utf8");
+    const scenario = scenarioPaths(file);
     for (const [, path] of text.matchAll(CITATION)) {
       if (!OWNED.test(path)) continue;
-      if (!existsSync(join(root, path))) rot.push(`${file} cites ${path}, which does not exist`);
+      if (existsSync(join(root, path))) continue;
+      if (scenario.includes(path)) continue;
+      rot.push(`${file} cites ${path}, which does not exist`);
     }
   }
   assert.deepEqual(rot, [], "a document points at a file that has been moved, renamed or deleted.");
@@ -218,7 +298,7 @@ test("a symbol a document names is a symbol this repository declares", () => {
     const text = readFileSync(join(root, file), "utf8");
     for (const [, symbol] of text.matchAll(SYMBOL)) {
       const name = symbol.replace(/\(\)$/, "");
-      if (FOREIGN_NAMES.has(name) || name.length < 4) continue;
+      if (FOREIGN_NAMES.has(name) || name.length < 4 || FILE_SUFFIX.test(name)) continue;
       if (!haystack.includes(name)) rot.push(`${file} names ${symbol}`);
     }
   }
