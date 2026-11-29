@@ -622,7 +622,9 @@ prose, because a README has no callers and no test, so every reason this panel c
 be true of all prose and tell you nothing. The claim worth making about a changed document is a different
 question, and it is asked by `npm test`'s own `doc-citations` gate rather than by the app: every document
 the repository tracks is read, and a `path:line` citation has to land on the thing the prose named beside
-it, so a declaration that moved out from under a sentence is reported with the line it moved to. A claim
+it, so a declaration that moved out from under a sentence is reported with the line it moved to. A
+citation that leaves the directory off is read the same way, by resolving a file name the repository
+tracks exactly once. A claim
 about a default or about behaviour is not asked, by that gate or by any other, and nothing in this
 repository can ask it.
 

@@ -41,7 +41,53 @@ function scenarioPaths(file) {
   walk(skill);
   return texts.join("\n");
 }
-const CITATION = /`([A-Za-z0-9_.\-/]+\/[A-Za-z0-9_.\-/]+?\.[a-z]{2,5})(?::(\d+))?`/g;
+const CITATION = /`([A-Za-z0-9_.\-/]+\/[A-Za-z0-9_.\-/]+?\.[a-z]{2,5})(?::(\d+))?[-:\d]*`/g;
+
+// A citation can leave the directory off. `07-comments.js:1343` and `01-core.js:1339` both did, and both
+// pointed past the end of the file they named: the file has 1328 lines and 1133. The test below that
+// exists for exactly that failure could not see either, because the reader above demands a directory.
+// A basename this repository tracks exactly once is that file; one it tracks twice or not at all is not
+// a claim about this tree, which is what `store.ts:42` (the README's example of the ⌘P syntax) and
+// `Bar.java:0` (a scenario's file) are.
+const BARE_CITATION = /`([A-Za-z0-9_][A-Za-z0-9_.-]*\.[a-z]{2,5}):(\d+)[-:\d]*`/g;
+
+let basenamesOnce;
+function pathForBasename(name) {
+  if (!basenamesOnce) {
+    basenamesOnce = new Map();
+    for (const file of docsAndSources()) {
+      const base = file.slice(file.lastIndexOf("/") + 1);
+      basenamesOnce.set(base, basenamesOnce.has(base) ? null : file);
+    }
+  }
+  return basenamesOnce.get(name) || "";
+}
+
+function docsAndSources() {
+  return execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+}
+
+// Every citation one document makes, in both spellings, resolved to a path in this tree. `checked` is
+// false for a citation this repository cannot have an opinion about, and the sweeps count those rather
+// than passing them.
+function citations(text) {
+  const out = [];
+  const lines = text.split("\n");
+  lines.forEach((line, index) => {
+    for (const match of line.matchAll(CITATION)) {
+      const [, path, at] = match;
+      out.push({ line: index + 1, column: match.index, path, at: at ? Number(at) : 0,
+        checked: OWNED.test(path), spelled: path });
+    }
+    for (const match of line.matchAll(BARE_CITATION)) {
+      const [, name, at] = match;
+      const path = pathForBasename(name);
+      out.push({ line: index + 1, column: match.index, path: path || name, at: Number(at),
+        checked: Boolean(path), spelled: name });
+    }
+  });
+  return out;
+}
 
 // Names that belong to other programs, quoted as theirs. A reader wide enough to demand these exist in
 // src/ calls every one of them rot — the same mistake the README chord reader was narrowed to avoid.
@@ -108,16 +154,16 @@ function citationMisses(doc, read) {
   const misses = [];
   let unchecked = 0;
   const lines = doc.split("\n");
+  const all = citations(doc);
   lines.forEach((text, index) => {
-    for (const match of text.matchAll(CITATION)) {
-      const [, path, line] = match;
-      if (!line || !OWNED.test(path)) continue;
+    for (const cited of all.filter((one) => one.line === index + 1)) {
+      const { path, at } = cited;
+      if (!at || !cited.checked) continue;
       const source = read(path);
       if (source === null) continue;
-      const names = citedNames(text, match.index, index > 0 ? lines[index - 1] : "");
+      const names = citedNames(text, cited.column, index > 0 ? lines[index - 1] : "");
       if (!names.length) { unchecked += 1; continue; }
       const code = source.split("\n");
-      const at = Number(line);
       const holding = linesHolding(code, names);
       if (holding.some((found) => Math.abs(found - at) <= CITATION_WINDOW)) continue;
       const nearest = holding.length
@@ -206,6 +252,24 @@ test("the readers find what these documents are known to cite", () => {
   assert.ok(!scenario.includes("src/does-not-exist-anywhere.ts"),
     "and it is a text search over those scripts, not a blanket pass for skill pages");
   assert.equal(scenarioPaths("README.md"), "", "a page outside the skills has no scenario");
+
+  // A citation that left its directory off resolves when the tree holds that name once, and is unchecked
+  // when it holds it twice or not at all. Without the first the two past-the-end citations this found
+  // stay invisible; without the second the README's `store.ts:42` example of the ⌘P syntax reads as rot.
+  assert.equal(pathForBasename("07-comments.js"), "src/viewer/07-comments.js",
+    "a basename the tree holds once resolves to it");
+  assert.equal(pathForBasename("README.md"), "", "a basename the tree holds twice resolves to nothing");
+  assert.equal(pathForBasename("store.ts"), "", "and so does one the tree does not hold");
+
+  const range = citations("The flag exists (`src/app-main.ts:229-233`) because the menu cannot tell.");
+  assert.equal(range.length, 1, `a line range is one citation (got ${JSON.stringify(range)})`);
+  assert.equal(range[0].at, 229, "read at its first line, which the trailing backtick used to hide");
+
+  const bare = citations("Pick the visible one (`07-comments.js:964`).");
+  assert.equal(bare[0].path, "src/viewer/07-comments.js", "a bare name is resolved before it is checked");
+  assert.ok(bare[0].checked, "and is checked");
+  assert.ok(!citations("Type `store.ts:42` to land on a line.")[0].checked,
+    "an example that names no file of this tree is not checked");
 });
 
 test("every file a document points at is there", () => {
@@ -213,11 +277,11 @@ test("every file a document points at is there", () => {
   for (const file of docs()) {
     const text = readFileSync(join(root, file), "utf8");
     const scenario = scenarioPaths(file);
-    for (const [, path] of text.matchAll(CITATION)) {
-      if (!OWNED.test(path)) continue;
-      if (existsSync(join(root, path))) continue;
-      if (scenario.includes(path)) continue;
-      rot.push(`${file} cites ${path}, which does not exist`);
+    for (const cited of citations(text)) {
+      if (!cited.checked) continue;
+      if (existsSync(join(root, cited.path))) continue;
+      if (scenario.includes(cited.path)) continue;
+      rot.push(`${file} cites ${cited.path}, which does not exist`);
     }
   }
   assert.deepEqual(rot, [], "a document points at a file that has been moved, renamed or deleted.");
@@ -227,10 +291,12 @@ test("a line a document points at is a line that file has", () => {
   const rot = [];
   for (const file of docs()) {
     const text = readFileSync(join(root, file), "utf8");
-    for (const [, path, line] of text.matchAll(CITATION)) {
-      if (!line || !OWNED.test(path) || !existsSync(join(root, path))) continue;
-      const lines = readFileSync(join(root, path), "utf8").split("\n").length;
-      if (Number(line) > lines) rot.push(`${file} cites ${path}:${line}, which has ${lines} lines`);
+    for (const cited of citations(text)) {
+      if (!cited.at || !cited.checked || !existsSync(join(root, cited.path))) continue;
+      const lines = readFileSync(join(root, cited.path), "utf8").split("\n").length;
+      if (cited.at > lines) {
+        rot.push(`${file} cites ${cited.spelled}:${cited.at}, and ${cited.path} has ${lines} lines`);
+      }
     }
   }
   assert.deepEqual(rot, [], "a line citation points past the end of the file it names.");
