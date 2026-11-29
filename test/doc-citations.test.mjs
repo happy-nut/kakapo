@@ -119,6 +119,22 @@ const FILE_SUFFIX = /\.(?:md|txt|json|ya?ml|html?|css|ts|cts|mts|js|mjs|cjs|kt|k
 const BACKTICKED = /`([^`\n]+)`/g;
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*(?:[.:][A-Za-z0-9_$-]+)*$/;
 
+// Measured against the breakage this repository actually shipped, which no file in test/ can hold because
+// it needs two revisions of the tree. The comment sweep `f6fd69d` shoved 18,575 lines of source and left
+// the documents pointing where the code used to be:
+//
+//   git worktree add --detach <tmp> f6fd69d
+//   git -C <tmp> checkout 2f64fd9 -- .claude/skills docs     # the documents as they were before the fix
+//   git -C <tmp> checkout <this branch> -- test/doc-citations.test.mjs
+//   cd <tmp> && node --test test/doc-citations.test.mjs
+//
+// The readers here report 15 on that tree: 10 citations whose declaration had moved (reported with the
+// line it moved to) and 5 pointing past the end of the file, two of which — `07-comments.js:1343` twice
+// and `01-core.js:1339` — are the bare spelling and were invisible to every reader until one resolved a
+// file name. Main's own checks found 2 of the 15 before this: `src/app-review-ipc.ts:433` and
+// `src/build.ts:222` carry their directory and ran off the end, which is the one thing the line count
+// could see.
+//
 // Measured over every tracked document (9 line citations, 8 of them carrying a name): at a window of 0 the
 // check reports 8, because a citation routinely sits one line off its declaration; from 1 through 5 it
 // reports the same 4; at 8 it reports 3, having swallowed one. The four it reports are off by 7, 9, 13 and
