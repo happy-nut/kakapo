@@ -64,7 +64,37 @@ node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B i
 node .claude/skills/verify-kakapo/agent-notes.mjs                       # the Why card, the Answer, and where each one lands
 node .claude/skills/verify-kakapo/reading-order.mjs                     # ⌘5 ranks by reach, with a real server answering callers
 node .claude/skills/verify-kakapo/viewed-mark.mjs                       # what one viewed tick takes off the screen and out of F7
+node .claude/skills/verify-kakapo/pr-keyboard-review.mjs                # a real pull request, read with nothing but the keyboard
+node .claude/skills/verify-kakapo/pr-compare-back.mjs                   # ⌥U moves the window, ⌥L brings the pull request back
+node .claude/skills/verify-kakapo/pr-first-screen.mjs                   # what is in front when the window finishes opening
+node .claude/skills/verify-kakapo/pr-navigation.mjs                     # F7, ⌘B and ⌥F7 on a real pull request
 ```
+
+The four `pr-*` scripts read their fixture out of GitHub rather than building one. `pullRequestClone` in
+[`drive.mjs`](drive.mjs) clones this checkout, stands it on the remote's default branch and points `origin`
+at GitHub; `pullRequestBase` asks `gh` what the pull request is based on, and `pullRequestSize` reads out of
+git how many files the window should show. So they need the network, `gh`, and a pull request that is still
+there, and no file count is written into a check. The link is the first argument. **There is a default**,
+`happy-nut/kakapo/pull/197`, which is convenient and is also the one thing in them tied to a particular pull
+request: when it is gone, pass another link. `KAKAPO_PR_BASE` names the base when `gh` cannot.
+The reading keys were built for an agent-sized change, and six fixture files cannot ask whether they still
+work on a hundred and sixty-six.
+
+`pr-first-screen.mjs` in its `plain` mode is the exception that needs none of this: it clones locally and
+edits one file, so the cheap control stays available when the expensive run is not.
+
+`pr-first-screen.mjs` records what a window puts in front of its reader. Its `plain` and `big` runs assert
+it — a launch whose review is on the command line opens on that review — and its pull-request run records a
+`NOTE` line instead of asserting, because the app leaves the reader in the source view there and a list
+of scripts where one is always red teaches people to read past red. It shows only when the checkout's own
+review is empty, which is the state of anyone who has just pulled and runs `kakapo <pr link>`; a clone whose
+default branch is behind its remote has a diff of its own to open on and hides it, which is why
+`pullRequestClone` resets to the remote's default branch.
+
+Two things are worth knowing before reading any of their transcripts, because a check that reads either one
+at the earlier moment reports a defect that is not there: the window paints `HEAD→Working tree` before the
+pull request's own diff replaces it, and `⌘5` lists every changed file at once with its reach still unknown
+(`·`), becoming an order only when `.quick-open-filter` drops `is-loading`.
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script
 that asks it about a file nobody opened gets `null` for every name, including ones that plainly exist.
