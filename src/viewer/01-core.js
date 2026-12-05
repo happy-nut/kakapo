@@ -495,7 +495,12 @@ function setupLazyDiff() {
   if (!container) return;
   ensureFileReady(container.querySelector('.d2h-file-wrapper'));
 }
-if (REVIEW_LAZY) { setupLazyDiff(); setTimeout(function () { diffBootDone = true; }, 0); }
+// Deferred, both halves. Materialising the first file reaches a painter hoisted out of a later slice which
+// reads `sourceByPath`, a `let` declared 289 lines below this one — and `sourceFiles`, declared on the very
+// next line. At this point in the script both are in their temporal dead zone, so calling this here throws
+// and every slice after this one never runs: the page comes up with no keymap, no quick open and no reading
+// order. Only `lazy` without `lazyLoad` reaches it, which nothing ships and every harness asks for.
+if (REVIEW_LAZY) setTimeout(function () { setupLazyDiff(); diffBootDone = true; }, 0);
 let links = Array.from(document.querySelectorAll('#changes-panel .file-link'));
 let sourceLinks = Array.from(document.querySelectorAll('.source-link'));
 let sourceFiles = JSON.parse(document.getElementById('source-files-data')?.textContent || '[]');

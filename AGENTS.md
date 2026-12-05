@@ -119,6 +119,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | Every IntelliJ platform colour key is mapped to a class or refused in writing | `test/intellij-parity.test.mjs` |
 | A fact the whole viewer asks about has exactly one reader, and a column maps through one walker | `test/viewer-slices.test.mjs` |
 | No slice reads a `let`/`const` a later slice declares | `test/viewer-slices.test.mjs` |
+| Nothing the bundle runs while loading reaches a binding declared below it, inside a slice or across them | `test/viewer-slices.test.mjs` |
 | `VIEWER_SLICES` names every file in `src/viewer`, and that array is the load order | `scripts/copy-viewer-assets.mjs` throws during the build |
 | A sandboxed preload imports only what a sandboxed preload is given | `test/app-boundaries.test.mjs` |
 | What may be previewed is one table the bundler injects, and a picture git found a text diff for keeps it | `test/media-preview.test.mjs` |
