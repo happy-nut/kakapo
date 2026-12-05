@@ -9,6 +9,12 @@ vendor/language-servers/
 
 # Verification evidence: screenshots and transcripts from .claude/skills/verify-kakapo.
 .kakapo-verify/
+# Per-run measurement output: a screen transcript per case and the window's own ranking, both rewritten by
+# every `npm run review:bench`. The summaries beside them (perf/*.json) are the baselines worth keeping,
+# and so are the blind readers' answers under perf/blind-reads, which are a study's raw data and cost
+# twenty cold reads to produce.
+perf/review-bench/
+perf/reading-order-*.json
 
 # The IntelliJ plugin's Gradle output.
 intellij-plugin/build/
