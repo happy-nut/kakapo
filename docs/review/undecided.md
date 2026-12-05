@@ -18,8 +18,7 @@ real. The same 37 cases, scored by the same device, answer differently depending
 files a later fix came back to — a human's "show me the production code" — the alphabet beats the reading
 order at a 150-line budget, 16% against 41%. Shown as the introducing commit actually was, which is what an
 agent hands over and averages 34 files, that ordering flips and then collapses into noise: ⌘5 62% against
-the alphabet's 70%, from both instruments independently, and paired case by case the two tie exactly at 17
-and 17. The narrowing was handing every competing policy the filtering ⌘5 performs for itself, and then
+the alphabet's 70% in both instruments, and paired case by case the two tie exactly at 17 and 17. The narrowing was handing every competing policy the filtering ⌘5 performs for itself, and then
 reporting that the filtering bought nothing; shown whole, what the filtering buys is 8 points that 37 cases
 cannot tell from zero. Which frame is real decides whether that is a finding or a non-finding.
 

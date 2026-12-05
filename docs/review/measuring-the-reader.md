@@ -124,8 +124,10 @@ alphabet 70%, reversed alphabet 78% — and one hunk per file in ⌘5's order be
 a reader cannot read any file deeply.
 
 **The second instrument lands on the same two numbers.** The reading-protocol study scores by lines to the
-needle rather than by driving the window, and on the wide corpus it puts ⌘5 at 62% and the alphabet at 70%
-— the same pair, measured a different way, which is the strongest thing either of them says.
+needle rather than by driving the window, and on the wide corpus it puts ⌘5 at 62% and the alphabet at 70%.
+The ⌘5 half of that is one order scored two ways — both read the window's rows out of the same per-case
+file — but the alphabet's 70% is arrived at twice with nothing shared, and the two methods landing on the
+same pair is the strongest thing either of them says.
 
 **And paired case by case, ⌘5 and the alphabet are indistinguishable.** 17 cases where the alphabet reaches
 the defect for fewer lines, 17 where ⌘5 does, 3 ties: p = 1.000. Against git's order 15 to 19, against the
@@ -213,8 +215,13 @@ do not produce the same four numbers.
 The fix is structural rather than careful: `foldInAppOrders` now reads which corpus it is from the numbers
 file itself, which already records it, so there is no argument left to forget.
 `test/reading-protocol.test.mjs` holds that both files declare their corpus and that the wide build really
-does show more files, and `npm run review:bench` — a second instrument that drives the window for every
-policy and never reads those files at all — independently produces the same 62% and 70%.
+does show more files.
+
+What the agreement with `npm run review:bench` is worth, said exactly: the two instruments share one input
+and not the other. ⌘5's order comes from the same per-case file in both, because review-bench is what wrote
+it, so 62% appearing twice is one measurement scored two ways rather than two measurements. The alphabet's
+70% is independent — nothing about it is read from a file — and it is the same in both. That is the part
+that makes the pair worth reporting.
 
 Counted over the whole round, the devices were wrong more often than the thing they were measuring: three
 defects found in `src/`, against nine in the instruments. That ratio is the argument for the controls this
