@@ -12,9 +12,17 @@ const root = resolve(import.meta.dirname, "..");
 // hole `test/viewer-contract.test.mjs` had when its hand-kept island list had already lost an entry. git
 // is the declaration of what the repository owns, so it is what decides, and a document added tomorrow is
 // covered the day it is staged.
+// `perf/` is the one exception, and it is not a hole: what is under it is measurement output, not prose
+// this repository asserts. A blind reader's answer under `perf/blind-reads` is a record of what somebody
+// guessed from a screen, and `src/docs/render.ts` is in one of them precisely because the reader guessed
+// a file that does not exist. Holding that to the same standard as a document would make the gate fail
+// whenever the study was honest.
+const NOT_A_DOCUMENT = /^perf\//;
+
 function docs() {
   return execFileSync("git", ["ls-files", "*.md"], { cwd: root, encoding: "utf8" })
-    .split("\n").filter((file) => file && existsSync(join(root, file)));
+    .split("\n")
+    .filter((file) => file && !NOT_A_DOCUMENT.test(file) && existsSync(join(root, file)));
 }
 
 // A path is only read where the prose spells a directory this repository owns. A bare word in backticks is

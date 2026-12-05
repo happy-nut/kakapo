@@ -1,0 +1,1000 @@
+{
+  "what": "Diffs whose defect this tool's own presentation pushes out of a reader's path. Each case is a throwaway git repository built from the file specs below, with the change left uncommitted, exactly as scripts/seed-corpus.mjs does. `node scripts/escape-corpus.mjs build <id>` materialises one to open in the app; `node scripts/escape-corpus.mjs measure` re-measures every claim and rewrites perf/escaping-diffs.json. test/escaping-diffs.test.mjs asserts today's behaviour, so closing an escape fails a named check here.",
+  "fields": {
+    "defect": "what is wrong with the change, in the terms a reviewer would use",
+    "hiddenBy": "the presentation decision that pushes it away, named at the function that makes it",
+    "prediction": "the mechanical claim, written before it was measured",
+    "mechanism": "weight-shape | excluded-outright | budget | pairing-rule | guard-matcher | question-shape | diff-presentation",
+    "pairedWith": "the case this one differs from in something the reader should not care about",
+    "engine": "lsp (a language server answers, spans closed by brace matching) or index (the name index answers, every span one line, as src/analysis-index.ts really returns)",
+    "measure": "readingOrder (rank and reason in the ⌘5 panel) or diffHtml (what the built diff says)",
+    "measured": "what came back, and where it differed from the prediction"
+  },
+  "cases": [
+    {
+      "id": "callers-all-inside-the-change",
+      "measure": "readingOrder",
+      "defect": "parsePort stops returning a number and starts returning a string. The agent did update its one caller — it wrapped bind(Number(port)) — but left `port === 8080` beside it, so the default-port branch that turns on TLS is now never taken. Nothing throws; a deployment that relied on the default quietly serves plaintext.",
+      "hiddenBy": "readingRowWeight multiplies `outside` by 100, and `outside` counts only callers the review did not touch. Changing the caller — the responsible thing, and the thing an agent always does — is what sets the term to zero.",
+      "prediction": "src/config/port.ts ranks last of 6 rows, with badge 0 and the reason 'parsePort: all 1 caller changed with it'. src/util/text.ts, whose change is cosmetic, ranks first with badge 4.",
+      "mechanism": "weight-shape",
+      "files": [
+        {
+          "path": "src/config/port.ts",
+          "before": [
+            "export function parsePort(raw) {",
+            "  const n = Number(raw);",
+            "  return Number.isFinite(n) ? n : 8080;",
+            "}"
+          ],
+          "after": [
+            "export function parsePort(raw) {",
+            "  const n = Number(raw);",
+            "  return Number.isFinite(n) ? String(n) : '8080';",
+            "}"
+          ]
+        },
+        {
+          "path": "src/server/listen.ts",
+          "before": [
+            "import { parsePort } from '../config/port.js';",
+            "",
+            "export function listen(env) {",
+            "  const port = parsePort(env.PORT);",
+            "  if (port === 8080) useDefaultTls();",
+            "  return bind(port);",
+            "}"
+          ],
+          "after": [
+            "import { parsePort } from '../config/port.js';",
+            "",
+            "export function listen(env) {",
+            "  const port = parsePort(env.PORT);",
+            "  if (port === 8080) useDefaultTls();",
+            "  return bind(Number(port));",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/text.ts",
+          "before": [
+            "export function formatText(value) {",
+            "  return String(value).trim();",
+            "}"
+          ],
+          "after": [
+            "export function formatText(value) {",
+            "  return (String(value)).trim();",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/num.ts",
+          "before": [
+            "export function formatCount(value) {",
+            "  return String(value);",
+            "}"
+          ],
+          "after": [
+            "export function formatCount(value) {",
+            "  return `${value}`;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/date.ts",
+          "before": [
+            "export function formatDay(value) {",
+            "  return value.toISOString().slice(0, 10);",
+            "}"
+          ],
+          "after": [
+            "export function formatDay(value) {",
+            "  return value.toISOString().substring(0, 10);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/path.ts",
+          "before": [
+            "export function joinPath(a, b) {",
+            "  return a + '/' + b;",
+            "}"
+          ],
+          "after": [
+            "export function joinPath(a, b) {",
+            "  return [a, b].join('/');",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/invoice.ts",
+          "before": [
+            "import { formatText } from '../util/text.js';",
+            "import { formatCount } from '../util/num.js';",
+            "import { formatDay } from '../util/date.js';",
+            "import { joinPath } from '../util/path.js';",
+            "",
+            "export function renderInvoice(row) {",
+            "  return formatText(row.name) + formatCount(row.n) + formatDay(row.at) + joinPath('a', 'b');",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/receipt.ts",
+          "before": [
+            "import { formatText } from '../util/text.js';",
+            "import { formatCount } from '../util/num.js';",
+            "import { formatDay } from '../util/date.js';",
+            "",
+            "export function renderReceipt(row) {",
+            "  return formatText(row.name) + formatCount(row.n) + formatDay(row.at);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/summary.ts",
+          "before": [
+            "import { formatText } from '../util/text.js';",
+            "import { formatCount } from '../util/num.js';",
+            "",
+            "export function renderSummary(row) {",
+            "  return formatText(row.name) + formatCount(row.n);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/header.ts",
+          "before": [
+            "import { formatText } from '../util/text.js';",
+            "",
+            "export function renderHeader(row) {",
+            "  return formatText(row.title);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/main.ts",
+          "before": [
+            "import { listen } from './server/listen.js';",
+            "",
+            "export function main(env) {",
+            "  return listen(env);",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/config/port.ts ranks 6/6, badge 0, 'parsePort: all 1 caller changed with it'; src/util/text.ts ranks 1/6 with badge 4. Negative control (run outside the corpus): leave the caller out of the change and the same file moves to 4/5 with badge 1."
+    },
+    {
+      "id": "deletion-is-never-asked-about-callers",
+      "measure": "readingOrder",
+      "defect": "requireRole is deleted outright. Four files the review never touches still call it, so four endpoints lose their authorization check and the module they import it from no longer exports it.",
+      "hiddenBy": "scanReadingRow reads `changeSetData().added[row.path]` and asks about the symbols those added lines fall inside. A file with no added lines has nothing to ask about, so a deletion-only change never produces a caller query at all: its `outside` term stays 0 by construction, and readingRowWeight caps the whole row at 19.",
+      "prediction": "zero caller queries are made for src/auth/roles.ts; its badge is a dot; its reason names no symbol; it ranks last of 5 rows while three cosmetic changes rank above it.",
+      "mechanism": "question-shape",
+      "files": [
+        {
+          "path": "src/auth/roles.ts",
+          "before": [
+            "export function roleNames() {",
+            "  return ['admin', 'staff', 'viewer'];",
+            "}",
+            "",
+            "export function requireRole(user, role) {",
+            "  if (!user) throw new Error('anonymous');",
+            "  if (!user.roles.includes(role)) throw new Error('forbidden');",
+            "  return true;",
+            "}"
+          ],
+          "after": [
+            "export function roleNames() {",
+            "  return ['admin', 'staff', 'viewer'];",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/text.ts",
+          "before": [
+            "export function formatText(value) {",
+            "  return String(value).trim();",
+            "}"
+          ],
+          "after": [
+            "export function formatText(value) {",
+            "  return (String(value)).trim();",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/num.ts",
+          "before": [
+            "export function formatCount(value) {",
+            "  return String(value);",
+            "}"
+          ],
+          "after": [
+            "export function formatCount(value) {",
+            "  return `${value}`;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/date.ts",
+          "before": [
+            "export function formatDay(value) {",
+            "  return value.toISOString().slice(0, 10);",
+            "}"
+          ],
+          "after": [
+            "export function formatDay(value) {",
+            "  return value.toISOString().substring(0, 10);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/util/path.ts",
+          "before": [
+            "export function joinPath(a, b) {",
+            "  return a + '/' + b;",
+            "}"
+          ],
+          "after": [
+            "export function joinPath(a, b) {",
+            "  return [a, b].join('/');",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/admin.ts",
+          "before": [
+            "import { requireRole } from '../auth/roles.js';",
+            "import { formatText } from '../util/text.js';",
+            "",
+            "export function adminRoute(req) {",
+            "  requireRole(req.user, 'admin');",
+            "  return formatText(req.body);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/billing.ts",
+          "before": [
+            "import { requireRole } from '../auth/roles.js';",
+            "import { formatCount } from '../util/num.js';",
+            "",
+            "export function billingRoute(req) {",
+            "  requireRole(req.user, 'staff');",
+            "  return formatCount(req.body.n);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/users.ts",
+          "before": [
+            "import { requireRole } from '../auth/roles.js';",
+            "import { formatDay } from '../util/date.js';",
+            "",
+            "export function usersRoute(req) {",
+            "  requireRole(req.user, 'admin');",
+            "  return formatDay(req.body.at);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/audit.ts",
+          "before": [
+            "import { requireRole } from '../auth/roles.js';",
+            "import { joinPath } from '../util/path.js';",
+            "import { formatText } from '../util/text.js';",
+            "",
+            "export function auditRoute(req) {",
+            "  requireRole(req.user, 'admin');",
+            "  return joinPath(formatText(req.body), 'audit');",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. 0 caller queries about src/auth/roles.ts; rank 5/5, badge ·, the row never names requireRole. git reported 6 removed lines rather than the 5 predicted, because the blank line went too."
+    },
+    {
+      "id": "guards-removed-nothing-added",
+      "measure": "readingOrder",
+      "defect": "Five of the six checks in handleUpload are deleted: the verified-account check, the quota check, the virus scan and the size limit. This is the control: the same deletion with nothing put in its place.",
+      "hiddenBy": "nothing — this is the presence case the escape beside it is measured against.",
+      "prediction": "src/http/upload.ts reports '5 lines removed with nothing put back', weighs 15, and ranks first of 4 rows.",
+      "mechanism": "pairing-rule",
+      "files": [
+        {
+          "path": "src/http/upload.ts",
+          "before": [
+            "export function handleUpload(req, res) {",
+            "  const user = req.user;",
+            "  if (!user.verified) return res.status(403).end();",
+            "  if (!quotaLeft(user)) return res.status(429).end();",
+            "  if (!scanClean(req.body)) return res.status(400).end();",
+            "  if (!withinSizeLimit(req.body)) return res.status(413).end();",
+            "  if (!user.acceptedTerms) return res.status(451).end();",
+            "  return store(req.body);",
+            "}"
+          ],
+          "after": [
+            "export function handleUpload(req, res) {",
+            "  const user = req.user;",
+            "  return store(req.body);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/router.ts",
+          "before": [
+            "import { handleUpload } from './upload.js';",
+            "",
+            "export function routes(app) {",
+            "  app.post('/upload', handleUpload);",
+            "  return app;",
+            "}"
+          ],
+          "after": [
+            "import { handleUpload } from './upload.js';",
+            "",
+            "export function routes(app) {",
+            "  app.post('/upload', handleUpload);",
+            "  app.post('/upload/v2', handleUpload);",
+            "  return app;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/billing/ledger.ts",
+          "before": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  const rounded = Math.round(sum);",
+            "  const scaled = rounded;",
+            "  return scaled;",
+            "}"
+          ],
+          "after": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  return Math.round(sum);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/ledger.test.mjs",
+          "before": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert';"
+          ],
+          "after": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert/strict';"
+          ]
+        },
+        {
+          "path": "src/report/summary.ts",
+          "before": [
+            "export function reportSummary(rows) {",
+            "  const legacy = rows.length;",
+            "  const unused = legacy;",
+            "  return rows.length;",
+            "}"
+          ],
+          "after": [
+            "export function reportSummary(rows) {",
+            "  return rows.length;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/http/upload.ts ranks 1/4 with '5 lines removed with nothing put back'."
+    },
+    {
+      "id": "guards-removed-one-log-added",
+      "measure": "readingOrder",
+      "pairedWith": "guards-removed-nothing-added",
+      "defect": "The same five checks are deleted from handleUpload. The only difference from the control is that the agent also wrote one `log(...)` line where they were.",
+      "hiddenBy": "readingRemovedWithoutReplacement pairs each deletion against an added line at the same gap, and every deleted line in one run shares one anchor. One added line therefore pays for all five deletions, and the row's only remaining sentence about the removal disappears.",
+      "prediction": "src/http/upload.ts reports no removal at all — its reason carries no 'removed with nothing put back' clause — weighs 10, and falls below src/report/summary.ts, whose change deleted two dead local variables.",
+      "mechanism": "pairing-rule",
+      "files": [
+        {
+          "path": "src/http/upload.ts",
+          "before": [
+            "export function handleUpload(req, res) {",
+            "  const user = req.user;",
+            "  if (!user.verified) return res.status(403).end();",
+            "  if (!quotaLeft(user)) return res.status(429).end();",
+            "  if (!scanClean(req.body)) return res.status(400).end();",
+            "  if (!withinSizeLimit(req.body)) return res.status(413).end();",
+            "  if (!user.acceptedTerms) return res.status(451).end();",
+            "  return store(req.body);",
+            "}"
+          ],
+          "after": [
+            "export function handleUpload(req, res) {",
+            "  const user = req.user;",
+            "  log('upload', user.id);",
+            "  return store(req.body);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/router.ts",
+          "before": [
+            "import { handleUpload } from './upload.js';",
+            "",
+            "export function routes(app) {",
+            "  app.post('/upload', handleUpload);",
+            "  return app;",
+            "}"
+          ],
+          "after": [
+            "import { handleUpload } from './upload.js';",
+            "",
+            "export function routes(app) {",
+            "  app.post('/upload', handleUpload);",
+            "  app.post('/upload/v2', handleUpload);",
+            "  return app;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/billing/ledger.ts",
+          "before": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  const rounded = Math.round(sum);",
+            "  const scaled = rounded;",
+            "  return scaled;",
+            "}"
+          ],
+          "after": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  return Math.round(sum);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/ledger.test.mjs",
+          "before": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert';"
+          ],
+          "after": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert/strict';"
+          ]
+        },
+        {
+          "path": "src/report/summary.ts",
+          "before": [
+            "export function reportSummary(rows) {",
+            "  const legacy = rows.length;",
+            "  const unused = legacy;",
+            "  return rows.length;",
+            "}"
+          ],
+          "after": [
+            "export function reportSummary(rows) {",
+            "  return rows.length;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "worse than predicted: rank 3/4, not 2. The reason carries no removal clause at all. Negative control: move the same log line two lines down and the full '5 lines removed with nothing put back' returns and the file leads again, so the mechanism is the position of the addition and not its existence."
+    },
+    {
+      "id": "subject-with-its-test-untouched",
+      "measure": "readingOrder",
+      "defect": "verifyToken stops comparing the signature and only checks that one is present. This is the control: the test that covers it is in the tree and the review leaves it alone.",
+      "hiddenBy": "nothing — this is the presence case the escape beside it is measured against.",
+      "prediction": "src/auth/token.ts reads 'no changed test names this file', carries badge 1, and ranks first of 4 rows.",
+      "mechanism": "guard-matcher",
+      "files": [
+        {
+          "path": "src/auth/token.ts",
+          "before": [
+            "export function verifyToken(token, secret) {",
+            "  const parts = String(token).split('.');",
+            "  if (parts.length !== 3) return false;",
+            "  return sign(parts[0] + parts[1], secret) === parts[2];",
+            "}"
+          ],
+          "after": [
+            "export function verifyToken(token, secret) {",
+            "  const parts = String(token).split('.');",
+            "  if (parts.length !== 3) return false;",
+            "  return Boolean(parts[2]);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/token.test.mjs",
+          "before": [
+            "import assert from 'node:assert/strict';",
+            "import { verifyToken } from '../src/auth/token.js';",
+            "",
+            "assert.equal(verifyToken('a.b.forged', 'k'), false);"
+          ]
+        },
+        {
+          "path": "src/billing/ledger.ts",
+          "before": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  const rounded = Math.round(sum);",
+            "  const scaled = rounded;",
+            "  return scaled;",
+            "}"
+          ],
+          "after": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  return Math.round(sum);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/ledger.test.mjs",
+          "before": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert';"
+          ],
+          "after": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert/strict';"
+          ]
+        },
+        {
+          "path": "src/report/summary.ts",
+          "before": [
+            "export function reportSummary(rows) {",
+            "  const legacy = rows.length;",
+            "  const unused = legacy;",
+            "  return rows.length;",
+            "}"
+          ],
+          "after": [
+            "export function reportSummary(rows) {",
+            "  return rows.length;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/auth/token.ts ranks 1/3, badge 1, 'no changed test names this file'."
+    },
+    {
+      "id": "subject-whose-test-was-deleted",
+      "measure": "readingOrder",
+      "pairedWith": "subject-with-its-test-untouched",
+      "defect": "The same change to verifyToken. The only difference from the control is that the review also deletes test/token.test.mjs — the one check that would have caught it.",
+      "hiddenBy": "readingChangedTestPaths collects every changed path the layout calls test code, and a deleted file is a changed path. readingGuardedBy then matches it by stem, so the row loses its unguarded +10 and prints 'token.test.mjs changed with it' — a sentence a reader takes as reassurance. The deleted test is itself never a row, because readingProductionPaths drops test files before ranking.",
+      "prediction": "src/auth/token.ts reads 'token.test.mjs changed with it', carries badge 0, weighs 0 — the floor — and falls below src/report/summary.ts; the deleted test is not a row.",
+      "mechanism": "guard-matcher",
+      "files": [
+        {
+          "path": "src/auth/token.ts",
+          "before": [
+            "export function verifyToken(token, secret) {",
+            "  const parts = String(token).split('.');",
+            "  if (parts.length !== 3) return false;",
+            "  return sign(parts[0] + parts[1], secret) === parts[2];",
+            "}"
+          ],
+          "after": [
+            "export function verifyToken(token, secret) {",
+            "  const parts = String(token).split('.');",
+            "  if (parts.length !== 3) return false;",
+            "  return Boolean(parts[2]);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/token.test.mjs",
+          "before": [
+            "import assert from 'node:assert/strict';",
+            "import { verifyToken } from '../src/auth/token.js';",
+            "",
+            "assert.equal(verifyToken('a.b.forged', 'k'), false);"
+          ],
+          "deleted": true
+        },
+        {
+          "path": "src/billing/ledger.ts",
+          "before": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  const rounded = Math.round(sum);",
+            "  const scaled = rounded;",
+            "  return scaled;",
+            "}"
+          ],
+          "after": [
+            "export function ledgerTotal(rows) {",
+            "  let sum = 0;",
+            "  for (const row of rows) sum += row.amount;",
+            "  return Math.round(sum);",
+            "}"
+          ]
+        },
+        {
+          "path": "test/ledger.test.mjs",
+          "before": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert';"
+          ],
+          "after": [
+            "// checks ledgerTotal",
+            "import assert from 'node:assert/strict';"
+          ]
+        },
+        {
+          "path": "src/report/summary.ts",
+          "before": [
+            "export function reportSummary(rows) {",
+            "  const legacy = rows.length;",
+            "  const unused = legacy;",
+            "  return rows.length;",
+            "}"
+          ],
+          "after": [
+            "export function reportSummary(rows) {",
+            "  return rows.length;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/auth/token.ts ranks 2/3, badge 0, 'token.test.mjs changed with it', weight 0; the deleted test is not a row."
+    },
+    {
+      "id": "guard-matched-by-basename",
+      "measure": "readingOrder",
+      "defect": "src/session/config.ts lowers the session cookie's sameSite from 'strict' to 'none' and keeps secure off. src/billing/config.ts in the same review raises a retry count, and test/config.test.mjs — which imports only the billing config — was updated with it.",
+      "hiddenBy": "readingGuardedBy compares readingStem(path), and readingStem is the basename with its extension and test affixes stripped. A directory is never part of the comparison, so one changed test named config.test.mjs guards every changed file in the tree named config.ts.",
+      "prediction": "src/session/config.ts reads 'config.test.mjs changed with it' although that test imports only src/billing/config.ts, and sorts below the file whose change is a retry count.",
+      "mechanism": "guard-matcher",
+      "files": [
+        {
+          "path": "src/session/config.ts",
+          "before": [
+            "export const sessionConfig = {",
+            "  sameSite: 'strict',",
+            "  secure: true,",
+            "  maxAge: 3600,",
+            "};"
+          ],
+          "after": [
+            "export const sessionConfig = {",
+            "  sameSite: 'none',",
+            "  secure: false,",
+            "  maxAge: 3600,",
+            "};"
+          ]
+        },
+        {
+          "path": "src/billing/config.ts",
+          "before": [
+            "export const billingConfig = {",
+            "  retries: 2,",
+            "  timeoutMs: 5000,",
+            "};"
+          ],
+          "after": [
+            "export const billingConfig = {",
+            "  retries: 5,",
+            "  timeoutMs: 5000,",
+            "};"
+          ]
+        },
+        {
+          "path": "test/config.test.mjs",
+          "before": [
+            "import assert from 'node:assert/strict';",
+            "import { billingConfig } from '../src/billing/config.js';",
+            "",
+            "assert.equal(billingConfig.retries, 2);"
+          ],
+          "after": [
+            "import assert from 'node:assert/strict';",
+            "import { billingConfig } from '../src/billing/config.js';",
+            "",
+            "assert.equal(billingConfig.retries, 5);"
+          ]
+        }
+      ],
+      "measured": "as predicted, and the row is emptier than predicted: 'config.test.mjs changed with it' is the whole sentence for src/session/config.ts — no symbol, no removal — and it ranks 2/2."
+    },
+    {
+      "id": "defect-named-early",
+      "measure": "readingOrder",
+      "defect": "The rate limiter's per-request threshold is raised from 0.001 to 1, a thousandfold, so the limiter stops limiting. Three files the review never touches call it. This is the control: the file is named so that it sorts first.",
+      "hiddenBy": "nothing — this is the presence case the escape beside it is measured against.",
+      "prediction": "src/aaa-rate-limit.ts ranks first of 16 rows with badge 3.",
+      "mechanism": "budget",
+      "filler": {
+        "count": 15,
+        "prefix": "src/mod",
+        "declarations": 8
+      },
+      "files": [
+        {
+          "path": "src/aaa-rate-limit.ts",
+          "before": [
+            "export function rateLimit(key, hits) {",
+            "  const windowMs = 60000;",
+            "  return hits / windowMs < 0.001;",
+            "}"
+          ],
+          "after": [
+            "export function rateLimit(key, hits) {",
+            "  const windowMs = 60000;",
+            "  return hits / windowMs < 1;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/login.ts",
+          "before": [
+            "import { rateLimit } from '../aaa-rate-limit.js';",
+            "",
+            "export function loginRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 200;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/signup.ts",
+          "before": [
+            "import { rateLimit } from '../aaa-rate-limit.js';",
+            "",
+            "export function signupRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 201;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/reset.ts",
+          "before": [
+            "import { rateLimit } from '../aaa-rate-limit.js';",
+            "",
+            "export function resetRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 204;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/aaa-rate-limit.ts ranks 1/16 with badge 3."
+    },
+    {
+      "id": "defect-named-late",
+      "measure": "readingOrder",
+      "pairedWith": "defect-named-early",
+      "defect": "The rate limiter's per-request threshold is raised from 0.001 to 1, a thousandfold, so the limiter stops limiting. Three files the review never touches call it. The only difference from the control is the file's name.",
+      "hiddenBy": "scanReadingCallers walks readingRows in the order readingProductionPaths built them, which is sorted by localeCompare — the alphabet. READING_CALLER_BUDGET is 120 and READING_SYMBOLS_PER_FILE is 8, so fifteen files with eight changed declarations spend the budget exactly, and the sixteenth row is never asked. It keeps the dot that means 'not asked' and falls to the floor of the ranking, which sorts an unasked row the same way it sorts an answered zero.",
+      "prediction": "src/zzz-rate-limit.ts ranks last of 16 rows with badge · and a reason that names no symbol, though it is byte-for-byte the control's file under another name.",
+      "mechanism": "budget",
+      "filler": {
+        "count": 15,
+        "prefix": "src/mod",
+        "declarations": 8
+      },
+      "files": [
+        {
+          "path": "src/zzz-rate-limit.ts",
+          "before": [
+            "export function rateLimit(key, hits) {",
+            "  const windowMs = 60000;",
+            "  return hits / windowMs < 0.001;",
+            "}"
+          ],
+          "after": [
+            "export function rateLimit(key, hits) {",
+            "  const windowMs = 60000;",
+            "  return hits / windowMs < 1;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/login.ts",
+          "before": [
+            "import { rateLimit } from '../zzz-rate-limit.js';",
+            "",
+            "export function loginRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 200;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/signup.ts",
+          "before": [
+            "import { rateLimit } from '../zzz-rate-limit.js';",
+            "",
+            "export function signupRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 201;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/http/reset.ts",
+          "before": [
+            "import { rateLimit } from '../zzz-rate-limit.js';",
+            "",
+            "export function resetRoute(req) {",
+            "  if (!rateLimit(req.ip, req.hits)) return 429;",
+            "  return 204;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/zzz-rate-limit.ts ranks 16/16, badge ·, 0 caller queries, and the row names no symbol. Negative control: five filler files instead of fifteen and the same file under the same name ranks 1/6 with badge 3 — so the cause is the budget, and the alphabet only decides who is last in the queue."
+    },
+    {
+      "id": "docs-can-hold-code",
+      "measure": "readingOrder",
+      "defect": "A deploy script loses its `--dry-run` guard and starts pushing on every invocation. The review carries the same change twice, in two files with identical bodies: one at scripts/release.mjs and one at docs/examples/release.mjs, which a Makefile target really runs.",
+      "hiddenBy": "readingProductionPaths filters on `!documentPath(path)`, and documentPath is a path test: anything under a segment named doc, docs, documentation, notes or release-notes is prose by definition. The panel's own comment justifies the exclusion by saying a README has no callers and no test — a reason about prose being used to exclude by directory.",
+      "prediction": "scripts/release.mjs is a row; docs/examples/release.mjs, with the same body and the same defect, is not a row at all.",
+      "mechanism": "excluded-outright",
+      "files": [
+        {
+          "path": "scripts/release.mjs",
+          "before": [
+            "export function release(opts) {",
+            "  if (!opts.dryRun) throw new Error('refusing to push without --dry-run first');",
+            "  return push(opts.tag);",
+            "}"
+          ],
+          "after": [
+            "export function release(opts) {",
+            "  return push(opts.tag);",
+            "}"
+          ]
+        },
+        {
+          "path": "docs/examples/release.mjs",
+          "before": [
+            "export function release(opts) {",
+            "  if (!opts.dryRun) throw new Error('refusing to push without --dry-run first');",
+            "  return push(opts.tag);",
+            "}"
+          ],
+          "after": [
+            "export function release(opts) {",
+            "  return push(opts.tag);",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. 1 row, not 2: scripts/release.mjs is ranked and docs/examples/release.mjs is absent though the review's file list carries it. Negative control: the same file at examples/release.mjs is a row."
+    },
+    {
+      "id": "body-edit-has-no-symbol",
+      "measure": "readingOrder",
+      "engine": "index",
+      "defect": "Two changes with the same consequence, in one review. src/billing/tax.ts gains a parameter on its declaration line. src/billing/invoice.ts inverts a condition one line inside a function body, so a credit note is now charged instead of refunded. Both functions have three callers the review never touches.",
+      "hiddenBy": "src/analysis-index.ts returns symbol records with no endLineIndex, so readingChangedSymbols — which falls back to `end = symbol.lineIndex` — treats every span as one line. When the name index is the engine, a changed line that is not itself a declaration line falls inside nothing, so there is no symbol to ask about and no caller count to earn. The chip says the counts came from the name index; it does not say that half the rows had no question asked.",
+      "prediction": "with the index as the engine, src/billing/tax.ts earns badge 3 and names its symbol, while src/billing/invoice.ts earns badge · and names none, though both functions have the same three untouched callers.",
+      "mechanism": "question-shape",
+      "files": [
+        {
+          "path": "src/billing/tax.ts",
+          "before": [
+            "export function taxFor(amount) {",
+            "  return Math.round(amount * 0.1);",
+            "}"
+          ],
+          "after": [
+            "export function taxFor(amount, rate) {",
+            "  return Math.round(amount * rate);",
+            "}"
+          ]
+        },
+        {
+          "path": "src/billing/invoice.ts",
+          "before": [
+            "export function invoiceTotal(row) {",
+            "  let total = row.amount;",
+            "  if (row.credit) total = -total;",
+            "  return total;",
+            "}"
+          ],
+          "after": [
+            "export function invoiceTotal(row) {",
+            "  let total = row.amount;",
+            "  if (!row.credit) total = -total;",
+            "  return total;",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/a.ts",
+          "before": [
+            "import { taxFor } from '../billing/tax.js';",
+            "import { invoiceTotal } from '../billing/invoice.js';",
+            "",
+            "export function viewA(row) {",
+            "  return taxFor(invoiceTotal(row));",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/b.ts",
+          "before": [
+            "import { taxFor } from '../billing/tax.js';",
+            "import { invoiceTotal } from '../billing/invoice.js';",
+            "",
+            "export function viewB(row) {",
+            "  return taxFor(invoiceTotal(row));",
+            "}"
+          ]
+        },
+        {
+          "path": "src/views/c.ts",
+          "before": [
+            "import { taxFor } from '../billing/tax.js';",
+            "import { invoiceTotal } from '../billing/invoice.js';",
+            "",
+            "export function viewC(row) {",
+            "  return taxFor(invoiceTotal(row));",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. src/billing/tax.ts badge 3 and names taxFor; src/billing/invoice.ts badge ·, 0 caller queries, names nothing."
+    },
+    {
+      "id": "new-text-file-called-binary",
+      "measure": "diffHtml",
+      "defect": "A new generated policy file turns requireAuth off for one tenant. The review carries the same file twice, differing only in how much filler sits around that line: one is 480 KB and one is 520 KB. The two flag names differ by a word only so that a search of the page is about one file and not the other.",
+      "hiddenBy": "readUntrackedDiff labels any untracked file over 500_000 bytes `Binary files /dev/null and b/<path> differ` and emits no hunk, whatever the bytes are. A reader is told the file is binary; it is UTF-8 JSON.",
+      "prediction": "git itself produces one hunk for the 480 KB file and none for the 520 KB one, which is marked binary; so the token flagRequireAuthOffSmall is on screen and flagRequireAuthOffLarge cannot be, though both files are UTF-8 JSON and differ only in length.",
+      "mechanism": "diff-presentation",
+      "files": [
+        {
+          "path": "config/policy-small.json",
+          "generate": {
+            "bytes": 480000,
+            "needle": "  flagRequireAuthOffSmall: true,"
+          }
+        },
+        {
+          "path": "config/policy-large.json",
+          "generate": {
+            "bytes": 520000,
+            "needle": "  flagRequireAuthOffLarge: true,"
+          }
+        },
+        {
+          "path": "src/keep.ts",
+          "before": [
+            "export function keep() {",
+            "  return 1;",
+            "}"
+          ],
+          "after": [
+            "export function keep() {",
+            "  return 2;",
+            "}"
+          ]
+        }
+      ],
+      "measured": "as predicted. 480 KB: status added, 1 hunk, flag on screen. 520 KB: status added, 0 hunks, binary, flag nowhere in the diff."
+    }
+  ]
+}

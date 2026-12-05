@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { performance } from "node:perf_hooks";
-import { build, manifest } from "./seed-corpus.mjs";
+import { ROOT as CORPUS_ROOT, build, manifest } from "./seed-corpus.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const harness = await import(join(ROOT, "scripts/lib/app-harness.mjs"));
@@ -39,6 +39,11 @@ const BUDGET = Number(flag("--budget", 150));
 // message of the commit that introduced the defect. `--with-why` seeds it as the agent note kakapo already
 // renders, anchored to the defect's own line, and every number below can then be read with and without it.
 const WITH_WHY = process.argv.includes("--with-why");
+// The corpus narrows a case to the files the fix came back to, which keeps it the size of one agent change
+// and drops every changed test, every changed document and every rename from it. `--wide` shows the
+// introducing commit's whole diff instead, which is the only condition in which this bench can measure
+// what the reading order's exclusions cost.
+const WIDE = process.argv.includes("--wide");
 const asJson = process.argv.includes("--json");
 const OUT = join(ROOT, "perf", "review-bench");
 
@@ -255,6 +260,77 @@ async function jumpPolicy(page, order, needles, budget, mode) {
   };
 }
 
+// The reading order, spent a chunk at a time. The measurement that made this worth trying: where ⌘5 loses
+// to the alphabet it is because its first file is large — 270 lines against 5 on pr196, 286 against 29 on
+// pr126 — so the budget is gone before rank 2. A chunk keeps the continuity that reading one hunk at a time
+// throws away, without letting rank 1 eat the half hour.
+async function roundsPolicy(page, order, needles, budget, chunk) {
+  await page.evaluate(`attentionStart({ dwellFloorMs: 0 })`);
+  const want = needles.map((needle) => `${needle.file}:${needle.line}`);
+  const at = new Map(order.map((path) => [path, 0]));
+  let needleAt = null;
+  let steps = 0;
+  let done = false;
+  while (!done) {
+    done = true;
+    for (const path of order) {
+      const state = await seenSoFar(page, want);
+      if (!state) { done = true; break; }
+      if (needleAt === null && state.needle) needleAt = state.total;
+      if (state.total >= budget) { done = true; break; }
+      const from = at.get(path);
+      if (from === null) continue;
+      const placed = await page.evaluate(`(() => {
+        const wrapper = diffWrapperByPath(${JSON.stringify(path)});
+        if (!wrapper) return false;
+        showOnlyFile(${JSON.stringify(path)}, true);
+        const scroller = document.getElementById('diff2html-container');
+        scroller.scrollTop = ${Number(0)} + ${JSON.stringify(path)}.length * 0;
+        return true;
+      })()`);
+      if (!placed) { at.set(path, null); continue; }
+      await page.evaluate(`(() => { document.getElementById('diff2html-container').scrollTop = ${from}; return true; })()`);
+      let spent = 0;
+      let moved = true;
+      while (spent < chunk && moved) {
+        steps += 1;
+        await sleep(130);
+        const inner = await seenSoFar(page, want);
+        if (!inner) break;
+        if (needleAt === null && inner.needle) needleAt = inner.total;
+        if (inner.total >= budget) { done = true; break; }
+        const next = await page.evaluate(`(() => {
+          const scroller = document.getElementById('diff2html-container');
+          const before = scroller.scrollTop;
+          scroller.scrollTop = before + scroller.clientHeight * 0.8;
+          return { moved: scroller.scrollTop > before, at: scroller.scrollTop };
+        })()`);
+        moved = next.moved;
+        at.set(path, next.at);
+        spent += 40;
+      }
+      if (!moved) at.set(path, null);
+      else done = false;
+      if (done) break;
+    }
+    if (order.every((path) => at.get(path) === null)) done = true;
+  }
+  const report = await page.evaluate(`attentionReport()`);
+  await page.evaluate(`attentionStop()`);
+  return {
+    seenLines: report?.totals.seenLines ?? 0,
+    changedLines: report?.totals.changedLines ?? 0,
+    filesNeverShown: report?.totals.filesNeverShown ?? 0,
+    passedHunks: report?.totals.passedHunks ?? 0,
+    unreachedHunks: report?.totals.unreachedHunks ?? 0,
+    hunks: report?.totals.hunks ?? 0,
+    steps,
+    needleSeen: needleAt !== null && needleAt <= budget,
+    needleAtLines: needleAt,
+    overshoot: Math.max(0, (report?.totals.seenLines ?? 0) - budget),
+  };
+}
+
 async function policyRun(page, order, needles, budget) {
   await page.evaluate(`attentionStart({ dwellFloorMs: 0 })`);
   const want = needles.map((needle) => `${needle.file}:${needle.line}`);
@@ -359,10 +435,10 @@ function seedWhy(dir, entry, needles) {
 }
 
 async function runCase(entry) {
-  const dir = build(entry);
+  const dir = build(entry, CORPUS_ROOT, { wide: WIDE });
   const needles = needleLines(dir, entry);
   const why = WITH_WHY && needles.length ? seedWhy(dir, entry, needles) : null;
-  const out = join(OUT, WITH_WHY ? `${entry.id}-why` : entry.id);
+  const out = join(OUT, `${entry.id}${WIDE ? "-wide" : ""}${WITH_WHY ? "-why" : ""}`);
   mkdirSync(out, { recursive: true });
   try {
     if (!needles.length) throw new Error("the defect text is not in the built tree, so nothing can be scored");
@@ -379,12 +455,18 @@ async function runCase(entry) {
       const windowOrder = dump.files.map((file) => file.path);
       const readingOrder = reading.rows.map((row) => row.path);
       const alphaOrder = [...windowOrder].sort();
+      // The control that decides what an alphabetical win means. If the alphabet is a reading principle,
+      // reversing it should be about as bad as random; if it only wins because this repository happens to
+      // keep its defects in files that sort early, the reverse is worse than random and the win is an
+      // artifact of the path layout, not of the order.
+      const reverseAlphaOrder = [...alphaOrder].reverse();
       const policies = {};
-      for (const [name, order] of [["window", windowOrder], ["reading", readingOrder], ["alpha", alphaOrder]]) {
+      for (const [name, order] of [["window", windowOrder], ["reading", readingOrder], ["alpha", alphaOrder], ["revalpha", reverseAlphaOrder]]) {
         policies[name] = await policyRun(page, order, needles, BUDGET);
       }
       policies.unseen = await jumpPolicy(page, readingOrder.length ? readingOrder : windowOrder, needles, BUDGET, "unseen");
       policies.hunks = await jumpPolicy(page, readingOrder.length ? readingOrder : windowOrder, needles, BUDGET, "hunks");
+      policies.rounds = await roundsPolicy(page, readingOrder.length ? readingOrder : windowOrder, needles, BUDGET, 40);
 
       const needleFile = needles[0].file;
       const rank = readingOrder.indexOf(needleFile);
@@ -427,6 +509,11 @@ async function runCase(entry) {
     });
     writeFileSync(join(out, "result.json"), `${JSON.stringify({ case: entry, needles, why, ...answer }, null, 2)}\n`);
     writeFileSync(join(out, "screen.md"), screenTranscript(entry, answer, why));
+    // The app's own answer, in the shape an offline ranking can be diffed against: anything that
+    // reproduces ⌘5 without Electron is a second reader of a fact this window owns, and the only way to
+    // know the two still agree is to write down what the window said.
+    writeFileSync(join(ROOT, "perf", `reading-order-${entry.id}${WIDE ? "-wide" : ""}.json`),
+      `${JSON.stringify({ case: entry.id, scanned: answer.reading.scanned, total: answer.reading.total, rows: answer.reading.rows }, null, 2)}\n`);
     return { id: entry.id, ok: true, ...answer };
   } catch (error) {
     writeFileSync(join(out, "error.txt"), String(error.stack ?? error));
@@ -497,13 +584,18 @@ const good = rows.filter((row) => row.ok);
 const missRate = (name) => good.length
   ? Math.round(100 * good.filter((row) => !row.policies[name].needleSeen).length / good.length)
   : null;
-const POLICIES = ["window", "reading", "alpha", "unseen", "hunks"];
+const POLICIES = ["window", "reading", "alpha", "revalpha", "unseen", "hunks", "rounds"];
 const summary = {
   budget: BUDGET,
   withWhy: WITH_WHY,
+  wide: WIDE,
   cases: rows.length,
   ran: good.length,
   missRate: Object.fromEntries(POLICIES.map((name) => [name, missRate(name)])),
+  // Split out, because an order cannot be measured on a change that has one file in it: those cases are
+  // the same walk five times over and they drag every policy towards the same number.
+  multiFile: split(good.filter((row) => row.dump.files.length > 1)),
+  singleFile: split(good.filter((row) => row.dump.files.length === 1)),
   medianToFirstFileMs: median(good.map((row) => row.timing.toFirstFileMs)),
   medianReadingOrderMs: median(good.map((row) => row.timing.readingOrderMs)),
   whereToStartAnswered: good.filter((row) => row.tasks.whereToStart.answered).length,
@@ -527,6 +619,16 @@ const summary = {
 };
 writeFileSync(join(OUT, "summary.json"), `${JSON.stringify(summary, null, 2)}\n`);
 
+function split(set) {
+  return {
+    cases: set.length,
+    missRate: Object.fromEntries(POLICIES.map((name) => [
+      name,
+      set.length ? Math.round(100 * set.filter((row) => !row.policies[name].needleSeen).length / set.length) : null,
+    ])),
+  };
+}
+
 function median(values) {
   const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
   if (!sorted.length) return null;
@@ -541,7 +643,9 @@ else {
   console.log(`case    changed ${POLICIES.map((name) => name.padStart(7)).join(" ")}  passed  rank    reach  lsp guard                 first file  ⌘5`);
   for (const row of summary.perCase) {
     if (row.error) { console.log(`${row.id.padEnd(7)} FAILED: ${row.error}`); continue; }
-    const at = (value) => value === null ? "miss".padStart(7) : `${value}`.padStart(7);
+    const at = (value) => value === null ? "miss".padStart(7)
+      : value > summary.budget ? `(${value})`.padStart(7)
+        : `${value}`.padStart(7);
     console.log([
       row.id.padEnd(7), String(row.changedLines).padStart(7),
       ...POLICIES.map((name) => at(row.needle[name])),
@@ -551,7 +655,10 @@ else {
     ].join(" "));
   }
   console.log("");
-  console.log(`miss rate over ${summary.ran} cases: ${POLICIES.map((name) => `${name} ${summary.missRate[name]}%`).join("  ")}`);
+  console.log(`miss rate over ${summary.ran} cases:      ${POLICIES.map((name) => `${name} ${summary.missRate[name]}%`).join("  ")}`);
+  console.log(`      over the ${summary.multiFile.cases} multi-file cases: ${POLICIES.map((name) => `${name} ${summary.multiFile.missRate[name]}%`).join("  ")}`);
+  console.log(`      over the ${summary.singleFile.cases} single-file cases: ${POLICIES.map((name) => `${name} ${summary.singleFile.missRate[name]}%`).join("  ")}   (no order can differ here)`);
+  console.log(`a number in brackets is a sighting after the budget was spent, which is a miss`);
   console.log(`answered in the tool: where to start ${summary.whereToStartAnswered}/${summary.ran}, reach outside ${summary.reachOutsideAnswered}/${summary.ran}, guard matches the tree ${summary.guardedCorrect}/${summary.ran}`);
   console.log(`⌘5 rows ranked with no reach at all: ${summary.readingRowsWithNoReach}/${summary.readingRows} — those are ordered by the tie-breakers only`);
   console.log(`defect's file inside the language server's project: ${summary.needleFileInServerProject}/${summary.ran}`);

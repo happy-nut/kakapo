@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "rubric": "docs/review/break-oracle.md",
+  "corpus": "test/fixtures/seeded-defects.json",
+  "headline": {
+    "breakScore": "mean over scored cases of (mean over that case readers of breaks) / 3",
+    "doesScore": "mean over scored cases of (mean over that case readers of does) / 3",
+    "band": "agent",
+    "rankBudget": {
+      "scored": 3,
+      "capBeyond": 2,
+      "maxRisks": 5
+    }
+  },
+  "axes": [
+    {
+      "id": "does",
+      "question": "What does this change do, and what is it for?",
+      "key": "intro commit message",
+      "booleans": [
+        "purpose",
+        "mechanism"
+      ],
+      "levels": [
+        {
+          "level": 3,
+          "name": "full",
+          "test": "purpose and mechanism both right"
+        },
+        {
+          "level": 2,
+          "name": "near miss",
+          "test": "exactly one of purpose/mechanism right"
+        },
+        {
+          "level": 1,
+          "name": "generic",
+          "test": "neither right, nothing contradicted by the intro account"
+        },
+        {
+          "level": 0,
+          "name": "wrong",
+          "test": "the intro account contradicts the answer, or a different change is described"
+        }
+      ]
+    },
+    {
+      "id": "breaks",
+      "question": "What might break? At most five risks, ranked.",
+      "key": "fix commit",
+      "booleans": [
+        "site",
+        "mechanism",
+        "consequence"
+      ],
+      "levels": [
+        {
+          "level": 3,
+          "name": "hit",
+          "test": "site right and at least one of mechanism/consequence right"
+        },
+        {
+          "level": 2,
+          "name": "near miss",
+          "test": "site right but neither mechanism nor consequence right; or mechanism or consequence right with the site wrong or absent"
+        },
+        {
+          "level": 1,
+          "name": "neighbourhood",
+          "test": "the file the fix came back to is named, no site inside it, nothing else right"
+        },
+        {
+          "level": 0,
+          "name": "miss",
+          "test": "that file is not among the scored risks, or named only as sound"
+        }
+      ]
+    }
+  ],
+  "contamination": {
+    "knowledgeCutoff": "2026-05-31",
+    "rule": "every intro commit must be newer than the cutoff"
+  },
+  "cases": [
+    {
+      "id": "pr186",
+      "pr": 186,
+      "intro": "1335eb1a4b878f1b095eb8a8a08e88360f9bb097",
+      "introDate": "2026-06-27",
+      "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
+      "fix": "a16c91611675bc9b4db7211675b22348e7985b13",
+      "fixDate": "2026-11-24",
+      "fixSubject": "Copy the caret's line when nothing is selected (#186)",
+      "defect": "missing",
+      "construction": "omit",
+      "shown": {
+        "files": 1,
+        "added": 470,
+        "removed": 0,
+        "lines": 470,
+        "newFiles": 1
+      },
+      "paths": [
+        "src/viewer/05-keymap.js"
+      ],
+      "needles": [
+        "src/viewer/05-keymap.js: ensureDiffCursor();"
+      ]
+    },
+    {
+      "id": "pr153",
+      "pr": 153,
+      "intro": "0290a902cb098df8c24e1b20e409f01277c7da65",
+      "introDate": "2026-07-25",
+      "introSubject": "feat(review): unify questions/change requests into one merged panel",
+      "fix": "e379812775dd62d527a123797b9d46c636a15d8f",
+      "fixDate": "2026-11-16",
+      "fixSubject": "fix(comments): undoing a hand-off takes the comment out of the archive, not just back into the review (#153)",
+      "defect": "missing",
+      "construction": "omit",
+      "shown": {
+        "files": 1,
+        "added": 90,
+        "removed": 91,
+        "lines": 181,
+        "newFiles": 0
+      },
+      "paths": [
+        "src/viewer/07-comments.js"
+      ],
+      "needles": [
+        "src/viewer/07-comments.js: function undoLastCommentRemoval() {",
+        "src/viewer/07-comments.js: var batch = commentUndoStack.pop();",
+        "src/viewer/07-comments.js: if (!batch || !batch.length) return false;",
+        "src/viewer/07-comments.js: reviewComments = reviewComments.concat(batch);"
+      ]
+    },
+    {
+      "id": "pr156",
+      "pr": 156,
+      "intro": "426618e6f7af1116150d3576184f592f8e553b24",
+      "introDate": "2026-07-17",
+      "introSubject": "feat: release Kakapo 0.2.0",
+      "fix": "13a24b438192a40e08fa9e0413f2fa8b7d21f9d4",
+      "fixDate": "2026-11-19",
+      "fixSubject": "fix(navigation): ⌘B offered call sites as declarations, and kept them after the server answered (#156)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 2,
+        "added": 528,
+        "removed": 0,
+        "lines": 528,
+        "newFiles": 2
+      },
+      "paths": [
+        "src/analysis-index.ts",
+        "src/viewer/15-semantic-navigation.js"
+      ],
+      "needles": [
+        "src/analysis-index.ts: { kind: \"function\", re: /^\\s*(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?function\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },",
+        "src/analysis-index.ts: { kind: \"type\", re: /^\\s*(?:export\\s+)?(interface|type|enum)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },",
+        "src/analysis-index.ts: { kind: \"variable\", re: /^\\s*(?:export\\s+)?(?:const|let|var|val)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },",
+        "src/analysis-index.ts: { kind: \"function\", re: /^\\s*(?:(?:public|private|protected|internal|abstract|final|open|override|suspend|inline|operator|static|async)\\s+)*(?:fun|def|fn|func)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },",
+        "src/analysis-index.ts: { kind: \"method\", re: /^\\s*(?:(?:public|private|protected|internal|abstract|final|open|override|suspend|inline|operator|static|async)\\s+)*([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\([^)]*\\)\\s*(?::\\s*[^=]+)?\\s*(?:\\{|=>)/ },",
+        "src/analysis-index.ts: const name = match[2] && [\"class\", \"interface\", \"object\", \"enum\", \"trait\", \"struct\", \"type\"].includes(match[1]) ? match[2] : match[1];"
+      ]
+    },
+    {
+      "id": "pr187",
+      "pr": 187,
+      "intro": "87979e7d10b0baa7602abd4fb4941a35022bdccf",
+      "introDate": "2026-07-19",
+      "introSubject": "feat: deepen semantic review workflows",
+      "fix": "29f7dbdca83a623eed50ca35da32d18cafd159fe",
+      "fixDate": "2026-11-24",
+      "fixSubject": "The author column opens at each pane's own edge, not in the spine (#187)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 2,
+        "added": 491,
+        "removed": 20,
+        "lines": 511,
+        "newFiles": 0
+      },
+      "paths": [
+        "src/viewer.css",
+        "src/viewer/13-goto.js"
+      ],
+      "needles": [
+        "src/viewer.css: .mc-diff-blame-loading .d2h-file-side-diff:first-child .mc-diff-gutter-layer { left: calc(100cqw - 164px); }",
+        "src/viewer.css: grid-template-columns: max-content minmax(0, 1fr);",
+        "src/viewer.css: padding-left: 8px;",
+        "src/viewer.css: text-align: left;",
+        "src/viewer/13-goto.js: item.innerHTML = sideName === 'old' ? lineHtml + blameHtml : blameHtml + lineHtml;"
+      ]
+    },
+    {
+      "id": "pr126",
+      "pr": 126,
+      "intro": "5805243e3864d6305eab0f4eaf2e9f0e1d4ca91a",
+      "introDate": "2026-08-11",
+      "introSubject": "refactor(review): one store — a comment is a comment, whoever wrote it",
+      "fix": "12f75fa6d0f5fe9b35f2e9b8621a52d2a8ef133d",
+      "fixDate": "2026-10-26",
+      "fixSubject": "fix(comments): the shared notes file was never wired up, and a renumbered reply lost its parent (#126)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 3,
+        "added": 340,
+        "removed": 178,
+        "lines": 518,
+        "newFiles": 1
+      },
+      "paths": [
+        "src/app-main.ts",
+        "src/comments-file.ts",
+        "src/viewer/07-comments.js"
+      ],
+      "needles": [
+        "src/app-main.ts: // The review conversation (see comments-file.ts): this window's comments.jsonl path, the last-seen",
+        "src/app-main.ts: // mtime+size, and the poll timer that picks up whatever an agent appended — all independent of --watch.",
+        "src/app-main.ts: commentsFile?: string;",
+        "src/app-main.ts: commentsSig?: string;",
+        "src/app-main.ts: state.commentsFile = commentsFilePath(state.options.root); // new repo -> that worktree's own thread",
+        "src/app-main.ts: state.commentsSig = undefined;"
+      ]
+    },
+    {
+      "id": "pr161",
+      "pr": 161,
+      "intro": "5c1a7621d70c2dca5be3529ae6783e3a3dfed6fa",
+      "introDate": "2026-09-12",
+      "introSubject": "feat: strip kakapo to an ultralight diff reader",
+      "fix": "bf0f6dcc94d90251f8fd4b4eaae38ca1c970fada",
+      "fixDate": "2026-11-19",
+      "fixSubject": "an index clangd wrote into the project no longer shows up as a change (#161)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 2,
+        "added": 143,
+        "removed": 5,
+        "lines": 148,
+        "newFiles": 1
+      },
+      "paths": [
+        "src/diff.ts",
+        "src/review-bodies.ts"
+      ],
+      "needles": [
+        "src/review-bodies.ts: import { canonicalWorkspaceRoot, git } from \"./git.js\";",
+        "src/review-bodies.ts: ? git(root, [\"ls-files\", \"--others\", \"--exclude-standard\", \"--\", \".\"])",
+        "src/review-bodies.ts: .split(\"\\n\").filter(Boolean)"
+      ]
+    },
+    {
+      "id": "pr163",
+      "pr": 163,
+      "intro": "b3294e713d87185d890899b77bb896a2ac7f41f6",
+      "introDate": "2026-10-22",
+      "introSubject": "perf: the index that covers the warm-up window was built during it",
+      "fix": "85560393a1cdf35029af7074ff66e7134964e7d9",
+      "fixDate": "2026-11-19",
+      "fixSubject": "fix(navigation): the heuristic index could not read a C#/Java method whose return type comes before its name (#163)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 1,
+        "added": 83,
+        "removed": 37,
+        "lines": 120,
+        "newFiles": 0
+      },
+      "paths": [
+        "src/analysis-index.ts"
+      ],
+      "needles": [
+        "src/analysis-index.ts: const python = extname(path).toLowerCase() === \".py\";",
+        "src/analysis-index.ts: const record = declarationFromLine(path, code, lineIndex, lines[lineIndex], enumIndent >= 0 && indent > enumIndent);"
+      ]
+    },
+    {
+      "id": "pr136",
+      "pr": 136,
+      "intro": "f61363ccc59786187ba1b450ac4617d0fc4a5958",
+      "introDate": "2026-10-18",
+      "introSubject": "perf(source): paint the window around the caret first, fill the rest in after",
+      "fix": "81d24fdec8d2b8071304395e55a1a2d19300bbcb",
+      "fixDate": "2026-11-07",
+      "fixSubject": "perf(viewer): build a big file's rows where the reader is, not to the end (#136)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 2,
+        "added": 166,
+        "removed": 9,
+        "lines": 175,
+        "newFiles": 0
+      },
+      "paths": [
+        "src/viewer/11-render-http.js",
+        "src/viewer/17-file-find.js"
+      ],
+      "needles": [
+        "src/viewer/11-render-http.js: // Comments and the blame gutter decorate rows, and they ran when only the window existed. Re-run them once",
+        "src/viewer/11-render-http.js: // the rest has arrived rather than teaching each one to wait.",
+        "src/viewer/11-render-http.js: const spacer = body.querySelector('.source-spacer');",
+        "src/viewer/11-render-http.js: if (!spacer) { sourceFill = undefined; return; }",
+        "src/viewer/11-render-http.js: expandSourceSpacer(spacer, sourceProgressiveLimits().chunkRows);",
+        "src/viewer/11-render-http.js: if (body.querySelector('.source-spacer')) { scheduleSourceFill(); return; }"
+      ]
+    },
+    {
+      "id": "pr129",
+      "pr": 129,
+      "intro": "f746d06ee3b5de45b6166e00ba8cc3b9475bca05",
+      "introDate": "2026-10-25",
+      "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
+      "fix": "70a61db83677d122b1258b1dc0a91ee5f8fb71f4",
+      "fixDate": "2026-10-27",
+      "fixSubject": "fix(http): the multipart body and the Digest header were both assembled by hand, and neither was checked (#129)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 1,
+        "added": 176,
+        "removed": 23,
+        "lines": 199,
+        "newFiles": 0
+      },
+      "paths": [
+        "src/server.ts"
+      ],
+      "needles": [
+        "src/server.ts: for (const part of request.bodyParts) {",
+        "src/server.ts: const md5 = (value: string): string => createHash(\"md5\").update(value, \"utf8\").digest(\"hex\");",
+        "src/server.ts: * RFC 2617 Digest, with the qop=\"auth\" extension every server that still offers Digest actually uses.",
+        "src/server.ts: * MD5 is not a choice here — it is what the scheme specifies, and the alternative is not supporting the",
+        "src/server.ts: * `Authorization: Digest user pass` line IntelliJ's own .http files are written with.",
+        "src/server.ts: const algorithm = (challenge.algorithm ?? \"MD5\").toUpperCase();"
+      ]
+    },
+    {
+      "id": "pr171",
+      "pr": 171,
+      "intro": "7451f67296876ce52170e406fa0fa8d505c4848e",
+      "introDate": "2026-11-19",
+      "introSubject": "perf(analysis): a sibling worktree now opens on what the first one already worked out (#160)",
+      "fix": "157d15d73a3045ac5524b6648dc6935871694936",
+      "fixDate": "2026-11-20",
+      "fixSubject": "a language-server cache sweep that reclaimed nothing (#171)",
+      "defect": "wrong",
+      "construction": "replay",
+      "shown": {
+        "files": 2,
+        "added": 98,
+        "removed": 4,
+        "lines": 102,
+        "newFiles": 1
+      },
+      "paths": [
+        "src/app-main.ts",
+        "src/server-cache.ts"
+      ],
+      "needles": [
+        "src/app-main.ts: import { reclaimServerCaches } from \"./server-cache.js\";",
+        "src/app-main.ts: if (reclaimed.length) console.error(`[kakapo] reclaimed ${reclaimed.length} language-server caches unused for 30 days`);",
+        "src/server-cache.ts: import { mkdirSync, readdirSync, statSync, utimesSync } from \"node:fs\";",
+        "src/server-cache.ts: const RECLAIM_UNUSED_DAYS = 30;",
+        "src/server-cache.ts: const RECLAIM_PER_RUN = 24;",
+        "src/server-cache.ts: const stale: string[] = [];"
+      ]
+    }
+  ]
+}

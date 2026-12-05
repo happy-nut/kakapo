@@ -161,6 +161,10 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A seeded defect is one a fix really took away, and no case is dropped by a bug in the deriver | `test/seeded-corpus.test.mjs`, `npm run seed:corpus` |
 | What a reader looked at is counted in row space, and a hunk scrolled past is told from one never reached | `test/attention-telemetry.test.mjs` |
 | A reading order is measured against a reader's half-hour budget and a known defect, not against itself | `npm run review:bench` |
+| A reading protocol's regions are a file somebody can read, and the code that detects them agrees with it | `test/reading-protocol.test.mjs` |
+| An answer about what a change might break is scored against that change's own account and the bug that followed | `test/break-oracle.test.mjs` |
+| A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
+| A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |
 
 `.claude/skills/verify-kakapo-idea` answers for the plugin what `verify-kakapo` answers for the app, and it
 installs `intellij-plugin/build/distributions/*.zip` rather than Gradle's `idea-sandbox`: the sandbox carries

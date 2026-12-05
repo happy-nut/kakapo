@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "borrowedFrom": "Diagnostic radiology's systematic search pattern: a named sequence of regions, a fixed order, an explicit terminator, and a second pass over known blind spots. Scored the way a reading study is scored — against cases with seeded findings, as a miss rate.",
+  "budget": {
+    "unit": "shown diff lines (added + removed), the same unit scripts/seed-corpus.mjs bands a case by",
+    "headline": 400,
+    "why": "The round's own frame is a 400-line agent change read in 30 minutes, so 400 lines is the operating point the goal names. It is 13 lines a minute, which is the fast end of what inspection studies record for defect-finding reads (200-500 LOC/hour); 200 is the pessimistic twin and both are on the curve.",
+    "functionOf": "reading rate (lines a minute) x time (minutes). Change either and the operating point moves; the curve in perf/reading-protocol.json is swept from 50 to 3200 so a different rate can be read off it rather than argued about.",
+    "sweep": [50, 100, 200, 300, 400, 600, 800, 1200, 1600, 3200]
+  },
+  "withinFile": "A file is read top to bottom in the diff's own hunk order. A needle is reached when the lines ordered before it, in every file the policy put first plus its own offset inside its file, are fewer than the budget. A file a policy never lists is never read and costs nothing.",
+  "regions": [
+    {
+      "id": "escaping-declaration",
+      "order": 1,
+      "what": "A declaration this change edited whose callers are outside the change. The defect leaves the diff: nothing in front of the reader has to be wrong for something else to break.",
+      "detect": "row.outside > 0 for the file, as src/viewer/30-reading-order.js computes it (callers whose path is neither the row's own nor any changed path).",
+      "reader": "src/viewer/30-reading-order.js — scanReadingRow; this protocol reads the value off the viewer rather than computing a second one",
+      "control": { "present": "a changed function with a caller in an untouched file", "absent": "a changed function whose only caller is in the same change" }
+    },
+    {
+      "id": "removal-without-replacement",
+      "order": 2,
+      "what": "A deletion with nothing put back at the gap. An edited line deletes one and adds one; a removed behaviour deletes and adds nothing, and there is no new text for a reader to be suspicious of.",
+      "detect": "readingRemovedWithoutReplacement(path) > 0 — each deletion anchor is paired against an added line at the same anchor or the next, and only the unpaired ones count.",
+      "reader": "src/viewer/30-reading-order.js — readingRemovedWithoutReplacement",
+      "control": { "present": "a hunk that deletes a line and adds none", "absent": "a hunk that replaces one line with another" }
+    },
+    {
+      "id": "changed-default",
+      "order": 3,
+      "what": "A literal flipped in place: a default, a pin, a limit, a boolean. The shape of the change says nothing about the blast radius, and the prose that documents the old value is somewhere else.",
+      "detect": "Inside one hunk, a deleted line and an added line that are equal once every number, quoted string, true, false and null is replaced by a placeholder, and are not equal verbatim.",
+      "reader": "scripts/reading-protocol.mjs — detectValueFlips; nothing in src/ owns this fact today",
+      "control": { "present": "0.1.2 became 0.1.3 on an otherwise identical line", "absent": "a line whose identifiers changed as well as its literal" }
+    },
+    {
+      "id": "interior-hunk",
+      "order": 4,
+      "what": "A hunk inside a declaration the change did not touch. The reader sees a body with no head: the contract the body is supposed to keep is off-screen, above the hunk.",
+      "detect": "The hunk header carries git's own funcname context and no added or deleted line in that hunk is that context line.",
+      "reader": "scripts/reading-protocol.mjs — detectInteriorHunks, off DiffHunk.title as src/diff.ts parses it",
+      "control": { "present": "a hunk whose @@ header names an enclosing function and whose changed lines are all inside it", "absent": "a hunk that changes the declaration line itself" }
+    },
+    {
+      "id": "new-file",
+      "order": 5,
+      "what": "A file the change created. Every line is an addition, so there is no old side to read it against and no habit of comparison to lean on.",
+      "detect": "DiffFile.status === \"added\".",
+      "reader": "src/diff.ts — parseUnifiedDiff",
+      "control": { "present": "a file git reports as /dev/null on the old side", "absent": "a file with hunks on both sides" }
+    },
+    {
+      "id": "renamed-file",
+      "order": 6,
+      "what": "A file the change moved. The move is what the eye reads; an edit carried along inside it is the part nobody looks at.",
+      "detect": "DiffFile.status === \"renamed\".",
+      "reader": "src/diff.ts — parseUnifiedDiff",
+      "control": { "present": "a rename git detected with -M", "absent": "a delete and an add of unrelated content" }
+    },
+    {
+      "id": "changed-test",
+      "order": 7,
+      "what": "A test the change edited. A guard that was changed in the same breath as the thing it guards is not a guard, and this is the one region kakapo's reading order refuses to show at all.",
+      "detect": "projectScopeOf(path) === \"test\", as src/viewer/14-project-layout.js classifies it.",
+      "reader": "src/viewer/14-project-layout.js — projectScopeOf",
+      "control": { "present": "test/x.test.mjs", "absent": "src/x.ts" }
+    },
+    {
+      "id": "changed-prose",
+      "order": 8,
+      "what": "A document the change edited. The claim worth checking is whether it still names a path, a chord or a default the tree has; the whole-repository gate that asks that question does not run inside a review.",
+      "detect": "documentPath(path), the one spelling dist/analysis-index.js exports and the bundler carries into the viewer.",
+      "reader": "src/analysis-index.ts — documentPath",
+      "control": { "present": "README.md", "absent": "src/x.ts" }
+    },
+    {
+      "id": "unclassified",
+      "order": 9,
+      "what": "A changed file no region above claimed. It is still in the change and still has to be visited before the read is finished; the point of naming it is that it is last on purpose rather than forgotten.",
+      "detect": "No other region's detector fired for this file.",
+      "reader": "scripts/reading-protocol.mjs — classifyFile",
+      "control": { "present": "a changed production file with no escaping caller, no unpaired deletion, no value flip and no interior hunk", "absent": "any file another region claimed" }
+    }
+  ],
+  "order": {
+    "rule": "A file is placed by the lowest-numbered region it belongs to. Within one region, the smaller file first, so the budget buys the most region instances visited rather than the most lines read.",
+    "alternative": "Largest-first inside a region is the other defensible choice and is measured beside it in perf/reading-protocol.json, so the cost of this one is a number and not an opinion."
+  },
+  "terminator": {
+    "rule": "A read may be called finished only when every region instance has been visited and the review-areas pass has run. Running out of budget is not a terminator; it is a finding, and the instances left unvisited are what the reader reports as what they have not looked at.",
+    "reports": "the list of region instances not reached — this is deliverable (b) of the round's goal, 'know what you have not yet looked at'"
+  },
+  "reviewAreas": [
+    {
+      "id": "second-finding-in-a-found-file",
+      "what": "Every file that already holds a finding is visited again, to its end. Finding one thing in a file is what makes the next thing in it unlikely to be seen.",
+      "whyLast": "It is a second pass on purpose: the first pass stops at the finding, and a pass that stops is not a pass."
+    },
+    {
+      "id": "hidden-by-a-viewed-mark",
+      "what": "Every file marked viewed is visited again. kakapo hides a viewed file's whole body (.file-viewed .d2h-files-diff { display: none }) and F7 steps over it, so marking a file viewed after one finding removes the rest of it from both the screen and the keyboard.",
+      "whyLast": "The mark is the reader's own record of 'dealt with', and it is exactly the record a second defect hides behind."
+    },
+    {
+      "id": "skipped-for-budget",
+      "what": "Every region instance the budget did not reach, named one by one.",
+      "whyLast": "It is the answer to 'what have I not looked at', and it is only correct once the budget has actually run out."
+    }
+  ]
+}

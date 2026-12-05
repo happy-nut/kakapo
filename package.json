@@ -50,6 +50,7 @@
     "nav:matrix": "npm run build && node scripts/navigation-matrix.mjs",
     "ui:text": "node scripts/ui-text-audit.mjs",
     "seed:derive": "node scripts/seed-corpus.mjs derive --write",
+    "escape:corpus": "node scripts/escape-corpus.mjs measure",
     "seed:corpus": "node scripts/seed-corpus.mjs check",
     "review:bench": "npm run build && node scripts/review-bench.mjs",
     "review:smoke": "npm run build && node scripts/review-smoke.mjs",

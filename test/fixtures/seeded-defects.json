@@ -10,6 +10,7 @@
       "introSubject": "The usages popup branches into a call graph (#180)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/copy-viewer-assets.mjs",
         "scripts/ui-text-audit.mjs",
@@ -56,6 +57,205 @@
       "reproduces": true
     },
     {
+      "id": "pr194",
+      "pr": 194,
+      "title": "verify-kakapo-idea: click the card's own controls, in the pixels burrow counts in",
+      "date": "2026-11-30",
+      "fix": "d1c0e05506d92a1f284a51c6a9a78ad73e3f9fc6",
+      "intro": "43dae5688bac172df70fd0e635e458bc2b577e19",
+      "introSubject": "0.0.6: a comment you can read again, in a card worth reading it in (#193)",
+      "construction": "omit",
+      "defect": "missing",
+      "scope": "prose",
+      "paths": [
+        "AGENTS.md"
+      ],
+      "needles": [
+        {
+          "file": "AGENTS.md",
+          "text": "| Archiving or editing a record keeps the fields this plugin never modelled | `npm run idea:review` |"
+        },
+        {
+          "file": "AGENTS.md",
+          "text": "| Every state a comment can be in is a list somebody can open, so none is written and then unfindable | `npm run idea:review` |"
+        },
+        {
+          "file": "AGENTS.md",
+          "text": "| A comment's gutter mark is the way back to it, and the card has one opener for writing and re-reading | `test/idea-plugin-store.test.mjs` |"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 3,
+        "removed": 1,
+        "lines": 4,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr193",
+      "pr": 193,
+      "title": "0.0.6: a comment you can read again, in a card worth reading it in",
+      "date": "2026-11-27",
+      "fix": "43dae5688bac172df70fd0e635e458bc2b577e19",
+      "intro": "2630d418fb9b7aff110148e41b4b1a635384169e",
+      "introSubject": "Release 0.0.4: comments vanished in a worktree, and the chord was block comment (#191)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "AGENTS.md",
+        "test/idea-plugin-store.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "  assert.match(action, /if \\(stored\\) \\{[\\s\\S]*?\\} else \\{[\\s\\S]*?showErrorDialog/,"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "    \"and a failed write is shown with the text, so it can be pasted somewhere else\");"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 71,
+        "removed": 0,
+        "lines": 71,
+        "newFiles": 1
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr192",
+      "pr": 192,
+      "title": "0.0.5: copy and archive, a place to read the archive, and the format run instead of read",
+      "date": "2026-11-26",
+      "fix": "7608762c28d9d04ccffd60fcbd4e7ac1751a67b9",
+      "intro": "2630d418fb9b7aff110148e41b4b1a635384169e",
+      "introSubject": "Release 0.0.4: comments vanished in a worktree, and the chord was block comment (#191)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "AGENTS.md",
+        "test/idea-plugin-chords.test.mjs",
+        "test/idea-plugin-store.test.mjs",
+        "test/intellij-plugin-shares-the-review.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/idea-plugin-chords.test.mjs",
+          "text": "import { readFileSync } from \"node:fs\";"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "import { mkdtempSync, readFileSync, rmSync } from \"node:fs\";"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "  assert.match(store, /fun gitDir\\(\\): Path\\?/, \"the git directory is resolved in one place\");"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "  assert.match(store, /startsWith\\(\"gitdir:\"\\)/,"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "  assert.doesNotMatch(store, /if \\(!Files\\.isDirectory\\(git\\)\\) return null/,"
+        },
+        {
+          "file": "test/idea-plugin-store.test.mjs",
+          "text": "    \"demanding a directory is what sent comments nowhere\");"
+        }
+      ],
+      "shown": {
+        "files": 4,
+        "added": 130,
+        "removed": 2,
+        "lines": 132,
+        "newFiles": 2
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr191",
+      "pr": 191,
+      "title": "Release 0.0.4: comments vanished in a worktree, and the chord was block comment",
+      "date": "2026-11-25",
+      "fix": "2630d418fb9b7aff110148e41b4b1a635384169e",
+      "intro": "1755fa7c234a5cfe2fdfcb44b0db3bc45dafe91c",
+      "introSubject": "One owner for the menu chords, nothing painted may move the code, and the review in the IDE (#189)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/intellij-plugin-shares-the-review.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/intellij-plugin-shares-the-review.test.mjs",
+          "text": "    assert.match(store, /\\.resolve\\(\"kakapo\"\\)\\.resolve\\(\"comments\\.jsonl\"\\)/,"
+        },
+        {
+          "file": "test/intellij-plugin-shares-the-review.test.mjs",
+          "text": "    assert.match(store, /Path\\.of\\(base, \"\\.git\"\\)/, \"under the repository's own git directory\");"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 66,
+        "removed": 0,
+        "lines": 66,
+        "newFiles": 1
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr190",
+      "pr": 190,
+      "title": "Run the plugin in a real IDE, and find what only that can find",
+      "date": "2026-11-24",
+      "fix": "aa87665d17648fe5973c6b1bb57d7bcdb8196d39",
+      "intro": "1755fa7c234a5cfe2fdfcb44b0db3bc45dafe91c",
+      "introSubject": "One owner for the menu chords, nothing painted may move the code, and the review in the IDE (#189)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "prose",
+      "paths": [
+        "AGENTS.md",
+        "test/intellij-plugin-shares-the-review.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "AGENTS.md",
+          "text": "`npm run idea:build` produces the installable zip."
+        },
+        {
+          "file": "test/intellij-plugin-shares-the-review.test.mjs",
+          "text": "  assert.equal(scripts[\"idea:anchor\"], \"cd intellij-plugin && gradle anchorCheck\");"
+        },
+        {
+          "file": "test/intellij-plugin-shares-the-review.test.mjs",
+          "text": "  assert.equal(scripts[\"idea:build\"], \"cd intellij-plugin && gradle buildPlugin\");"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 71,
+        "removed": 1,
+        "lines": 72,
+        "newFiles": 1
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
       "id": "pr189",
       "pr": 189,
       "title": "One owner for the menu chords, nothing painted may move the code, and the review in the IDE",
@@ -65,6 +265,7 @@
       "introSubject": "Give the Edit keys back while a caret is in a field (#185)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/08-dock.js"
       ],
@@ -114,6 +315,7 @@
       "introSubject": "feat: deepen semantic review workflows",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/install-language-servers.mjs",
         "src/lsp.ts"
@@ -164,6 +366,7 @@
       "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
       "construction": "omit",
       "defect": "missing",
+      "scope": "production",
       "paths": [
         "src/viewer/05-keymap.js"
       ],
@@ -193,6 +396,7 @@
       "introSubject": "feat: deepen semantic review workflows",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer.css",
         "src/viewer/13-goto.js"
@@ -239,6 +443,7 @@
       "introSubject": "fix(viewer): the keys that fired and said nothing",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/08-dock.js"
       ],
@@ -272,6 +477,7 @@
       "introSubject": "feat: open any path, and put kakapo in Applications",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/commands.ts"
@@ -322,6 +528,7 @@
       "introSubject": "feat(reading): semantic-token highlighting, and Compare with Clipboard as the patch it is",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/preload.cts",
         "src/shortcuts.ts"
@@ -360,6 +567,7 @@
       "introSubject": "feat(viewer): rich source previews, big-repo perf, per-kind prompt contracts",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/diff.ts"
       ],
@@ -400,6 +608,45 @@
       "reproduces": true
     },
     {
+      "id": "pr179",
+      "pr": 179,
+      "title": "The READMEs describe the default the code has",
+      "date": "2026-11-22",
+      "fix": "d091c3c062d59024bd20276e71bad27bf08a5bfa",
+      "intro": "36f510fe99977bd04fdc6ba5c0c491768297a03a",
+      "introSubject": "An import is not a usage, and a label never wraps inside a word (#178)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "prose",
+      "paths": [
+        "README.md",
+        "README_KR.md"
+      ],
+      "needles": [
+        {
+          "file": "README.md",
+          "text": "| `⌘⌥R` / `⌘⌥W` / `⌘⌥I` | In the usage view: show read access / write access / import statements (imports start hidden) |"
+        },
+        {
+          "file": "README.md",
+          "text": "anything with it, so those lines are hidden in both surfaces and `⌘⌥I` asks for them back. Forty references to one symbol is a list you scroll; the same"
+        },
+        {
+          "file": "README_KR.md",
+          "text": "| `⌘⌥R` · `⌘⌥W` · `⌘⌥I` | 사용 위치 뷰에서: 값 읽기 · 값 쓰기 · import 보이기 (import 는 기본으로 숨김) |"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 7,
+        "removed": 5,
+        "lines": 12,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
       "id": "pr178",
       "pr": 178,
       "title": "An import is not a usage, and a label never wraps inside a word",
@@ -409,6 +656,7 @@
       "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer.css"
       ],
@@ -438,6 +686,7 @@
       "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/i18n.ts",
         "src/render.ts",
@@ -491,6 +740,7 @@
       "introSubject": "feat: deepen semantic review workflows",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/install-language-servers.mjs"
       ],
@@ -536,6 +786,7 @@
       "introSubject": "feat: read a pull request by its link, compare against a branch tip, and stop swallowing writes",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/git.ts",
@@ -589,6 +840,7 @@
       "introSubject": "perf(analysis): a sibling worktree now opens on what the first one already worked out (#160)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/server-cache.ts"
@@ -630,6 +882,48 @@
       "reproduces": true
     },
     {
+      "id": "pr170",
+      "pr": 170,
+      "title": "ci(test): refuse a branch whose commits would mute the release",
+      "date": "2026-11-20",
+      "fix": "1babdb1e3d4557e5e885eae5a8be0802fa47e3c5",
+      "intro": "fd78a0b8f70a86dc8329b34b869e57c10fded44b",
+      "introSubject": "feat: click a shortcut's keys to change them",
+      "construction": "omit",
+      "defect": "missing",
+      "scope": "prose",
+      "paths": [
+        "AGENTS.md"
+      ],
+      "needles": [
+        {
+          "file": "AGENTS.md",
+          "text": "When adding a command, update `printHelp` in `src/commands.ts` and both READMEs."
+        },
+        {
+          "file": "AGENTS.md",
+          "text": "A keyboard shortcut is a row in `src/shortcuts.ts` and nothing else — the Settings sheet renders that"
+        },
+        {
+          "file": "AGENTS.md",
+          "text": "table, the viewer dispatches from it, and a control advertises one with `data-keyhint-id`, so a chord"
+        },
+        {
+          "file": "AGENTS.md",
+          "text": "written anywhere else is a copy that will drift. Give the row its label in `src/i18n.ts` (both locales)"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 8,
+        "removed": 2,
+        "lines": 10,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
       "id": "pr168",
       "pr": 168,
       "title": "a statement keyword was read as a method of that name",
@@ -639,6 +933,7 @@
       "introSubject": "fix(navigation): the heuristic index could not read a C#/Java method whose return type comes before its name (#163)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/analysis-index.ts",
         "src/viewer/15-semantic-navigation.js"
@@ -673,6 +968,7 @@
       "introSubject": "perf(analysis): a sibling worktree now opens on what the first one already worked out (#160)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/server-cache.ts"
       ],
@@ -710,6 +1006,7 @@
       "introSubject": "test(navigation): a table of what kakapo does against what IntelliJ does",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/lib/app-harness.mjs"
       ],
@@ -743,6 +1040,7 @@
       "introSubject": "perf: the index that covers the warm-up window was built during it",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/analysis-index.ts"
       ],
@@ -776,6 +1074,7 @@
       "introSubject": "feat: strip kakapo to an ultralight diff reader",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/diff.ts",
         "src/review-bodies.ts"
@@ -814,6 +1113,7 @@
       "introSubject": "feat: deepen semantic review workflows",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/analysis.ts",
         "src/app-main.ts",
@@ -865,6 +1165,7 @@
       "introSubject": "feat: release Kakapo 0.2.0",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/analysis-index.ts",
         "src/viewer/15-semantic-navigation.js"
@@ -915,6 +1216,7 @@
       "introSubject": "feat(reading): semantic-token highlighting, and Compare with Clipboard as the patch it is",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/lsp.ts",
         "src/viewer/10-source-view.js",
@@ -966,6 +1268,7 @@
       "introSubject": "fix(viewer): the keys that fired and said nothing",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/install-language-servers.mjs"
       ],
@@ -1011,6 +1314,7 @@
       "introSubject": "feat(review): unify questions/change requests into one merged panel",
       "construction": "omit",
       "defect": "missing",
+      "scope": "production",
       "paths": [
         "src/viewer/07-comments.js"
       ],
@@ -1052,6 +1356,7 @@
       "introSubject": "fix(layout): narrowing the window hid the diff behind the file list",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer.css"
       ],
@@ -1076,6 +1381,36 @@
       "reproduces": true
     },
     {
+      "id": "pr150",
+      "pr": 150,
+      "title": "test(analysis): the no-server flag is asked for as the app asks for it",
+      "date": "2026-11-16",
+      "fix": "6cf95675b76f979fabcf74bb8a232f73aaa2baf7",
+      "intro": "18f8b8e61a9aca1b320066045d39b67f85f49565",
+      "introSubject": "fix(viewer): the keys that fired and said nothing",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/no-server-flag.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/no-server-flag.test.mjs",
+          "text": "    assert.equal(ts.noServer, false, \"a resolvable language is never reported as unsupported\");"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 61,
+        "removed": 0,
+        "lines": 61,
+        "newFiles": 1
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
       "id": "pr149",
       "pr": 149,
       "title": "fix(comments): a handed-over comment reads as what was written, and comes back where it came from",
@@ -1085,6 +1420,7 @@
       "introSubject": "feat(merged): copying a review archives it instead of clearing it",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/07-comments.js"
       ],
@@ -1130,6 +1466,7 @@
       "introSubject": "feat(nav): port IntelliJ's navigation, and verify it where jsdom cannot",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/copy-viewer-assets.mjs",
         "scripts/navigation-smoke.mjs",
@@ -1189,6 +1526,7 @@
       "introSubject": "fix(compare): the launch this app is mostly used through",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/types.ts"
       ],
@@ -1218,6 +1556,7 @@
       "introSubject": "feat(nav): port IntelliJ's navigation, and verify it where jsdom cannot",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "scripts/copy-viewer-assets.mjs",
         "scripts/navigation-smoke.mjs",
@@ -1276,6 +1615,7 @@
       "introSubject": "perf(source): paint the window around the caret first, fill the rest in after",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/10-source-view.js"
       ],
@@ -1317,6 +1657,7 @@
       "introSubject": "perf(viewer): build a big file's rows where the reader is, not to the end (#136)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/10-source-view.js",
         "src/viewer/11-render-http.js"
@@ -1367,6 +1708,7 @@
       "introSubject": "perf(source): paint the window around the caret first, fill the rest in after",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/11-render-http.js",
         "src/viewer/17-file-find.js"
@@ -1417,6 +1759,7 @@
       "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/01-core.js",
         "src/viewer/09-views-update.js"
@@ -1451,6 +1794,7 @@
       "introSubject": "fix(source): a UTF-16 text file was refused as binary, whatever its extension",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/library-source.ts",
         "src/lsp.ts",
@@ -1494,6 +1838,7 @@
       "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/build.ts",
@@ -1556,6 +1901,7 @@
       "introSubject": "perf(viewer): skip syntax highlighting for very large source files (>10k lines)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/11-render-http.js"
       ],
@@ -1597,6 +1943,7 @@
       "introSubject": "feat: add semantic code review workspace",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/render.ts",
@@ -1653,6 +2000,7 @@
       "introSubject": "feat: strengthen desktop review and navigation",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/i18n.ts",
         "src/render.ts",
@@ -1706,6 +2054,7 @@
       "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/server.ts"
       ],
@@ -1755,6 +2104,7 @@
       "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/http-files.ts"
       ],
@@ -1804,6 +2154,7 @@
       "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/server.ts"
       ],
@@ -1833,6 +2184,7 @@
       "introSubject": "refactor(review): one store — a comment is a comment, whoever wrote it",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/comments-file.ts",
@@ -1884,6 +2236,7 @@
       "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/project-layout.ts",
         "src/search.ts",
@@ -1935,6 +2288,7 @@
       "introSubject": "feat(nav): the usage view's UI, and IntelliJ's File Colors",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer/14-project-layout.js",
         "src/viewer/17-find-usages.js"
@@ -1985,6 +2339,7 @@
       "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/preload.cts"
       ],
@@ -2014,6 +2369,7 @@
       "introSubject": "feat(review): agent answers to comments + Cmd+F7 comment navigation (#14)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/answers-ipc.ts",
         "src/app-main.ts",
@@ -2073,6 +2429,7 @@
       "introSubject": "feat(rail): group agent usage by provider, and give the collapsed rail an identity",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/shell-pages.ts"
       ],
@@ -2093,6 +2450,74 @@
       "reproduces": true
     },
     {
+      "id": "pr23",
+      "pr": 23,
+      "title": "build(deps-dev): bump dompurify from 3.4.12 to 3.4.13",
+      "date": "2026-08-09",
+      "fix": "7a9ec14fad7249ec3142cfd88de7d4b8c776b542",
+      "intro": "ec0139763266c82ed02cc869327cc5c53f80a2a0",
+      "introSubject": "feat: improve review workflow and context",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/views.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/views.test.mjs",
+          "text": "  assert.match(js, /DOMPurify 3\\.4\\.12/, \"the audited sanitizer is embedded beside the parser\");"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 64,
+        "removed": 39,
+        "lines": 103,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr21",
+      "pr": 21,
+      "title": "build(deps): bump electron from 42.4.1 to 42.5.1",
+      "date": "2026-08-09",
+      "fix": "def562822deec8560de7e2ae0268c3db3658e2ca",
+      "intro": "9b9be9b2fe648b8f47158d0158328c5b0ee02931",
+      "introSubject": "Release 0.1.28",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/electron-runtime.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/electron-runtime.test.mjs",
+          "text": "  assert.equal(packageJson.dependencies.electron, \"42.4.1\");"
+        },
+        {
+          "file": "test/electron-runtime.test.mjs",
+          "text": "  assert.equal(packageLock.packages[\"\"].dependencies.electron, \"42.4.1\");"
+        },
+        {
+          "file": "test/electron-runtime.test.mjs",
+          "text": "  assert.equal(packageLock.packages[\"node_modules/electron\"].version, \"42.4.1\");"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 78,
+        "removed": 0,
+        "lines": 78,
+        "newFiles": 1
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
       "id": "pr19",
       "pr": 19,
       "title": "feat(workspace): Orca-style rail redesign, custom context menu, shell-page refactor",
@@ -2102,6 +2527,7 @@
       "introSubject": "feat(workspace): single-instance hub — always-visible rail, native menu, activity, project dropdown (#18)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/hub-preload.cts",
@@ -2153,6 +2579,7 @@
       "introSubject": "feat(review): reveal-open-file (⌥F1), multi-select viewed, comment actions menu",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/render.ts",
         "src/viewer.css",
@@ -2205,6 +2632,7 @@
       "introSubject": "feat: release Kakapo 0.2.0",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-review-ipc.ts",
         "src/render-tree.ts",
@@ -2259,6 +2687,7 @@
       "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/i18n.ts",
@@ -2313,6 +2742,7 @@
       "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-terminal-ipc.ts",
         "src/viewer/08-dock.js",
@@ -2360,6 +2790,7 @@
       "introSubject": "feat(review): unify questions/change requests into one merged panel",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/viewer.css"
       ],
@@ -2380,6 +2811,87 @@
       "reproduces": true
     },
     {
+      "id": "pr8",
+      "pr": 8,
+      "title": "ci(release): build macOS dmg without the flaky runtime lsp:smoke gate",
+      "date": "2026-07-24",
+      "fix": "ee9e560ba35d8ef06fdc0b0b474d27f48fd7beb3",
+      "intro": "cf8bece0a05a9b12af2f7decaf2a1c12e9c9cbb6",
+      "introSubject": "ci(release): ship Linux tarballs + macOS dmg, drop npm publish (#6)",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/packaging.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  assert.match(macos, /npm run dist:mac:dmg/);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 18,
+        "removed": 7,
+        "lines": 25,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr6",
+      "pr": 6,
+      "title": "ci(release): ship Linux tarballs + macOS dmg, drop npm publish",
+      "date": "2026-07-24",
+      "fix": "cf8bece0a05a9b12af2f7decaf2a1c12e9c9cbb6",
+      "intro": "426618e6f7af1116150d3576184f592f8e553b24",
+      "introSubject": "feat: release Kakapo 0.2.0",
+      "construction": "replay",
+      "defect": "wrong",
+      "scope": "test",
+      "paths": [
+        "test/USER_FLOWS.md",
+        "test/packaging.test.mjs"
+      ],
+      "needles": [
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "test(\"Linux release workflow tests, packages, boots, and publishes both native architectures\", () => {"
+        },
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  const publish = readFileSync(join(repoRoot, \".github\", \"workflows\", \"publish.yml\"), \"utf8\");"
+        },
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  assert.match(autoRelease, /needs: \\[auto-release, linux-release\\]/);"
+        },
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  assert.match(publish, /linux-release:[\\s\\S]*uses: \\.\\/\\.github\\/workflows\\/linux\\.yml/);"
+        },
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  assert.match(publish, /publish:[\\s\\S]*needs: linux-release/);"
+        },
+        {
+          "file": "test/packaging.test.mjs",
+          "text": "  assert.match(publish, /release_tag:\\s*\\$\\{\\{ inputs\\.release_tag \\}\\}/);"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 110,
+        "removed": 3,
+        "lines": 113,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
       "id": "pr5",
       "pr": 5,
       "title": "feat(terminal): restore the integrated xterm terminal and its shortcuts",
@@ -2389,6 +2901,7 @@
       "introSubject": "feat: add semantic code review workspace",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/app-main.ts",
         "src/render.ts",
@@ -2436,6 +2949,7 @@
       "introSubject": "feat: release Kakapo 0.2.0",
       "construction": "replay",
       "defect": "wrong",
+      "scope": "production",
       "paths": [
         "src/render-tree.ts",
         "src/viewer.css"
@@ -2463,54 +2977,14 @@
   ],
   "rejected": [
     {
-      "pr": 194,
-      "fix": "d1c0e05506d92a1f284a51c6a9a78ad73e3f9fc6",
-      "why": "the fix changed no code file, only .claude/skills/verify-kakapo-idea/SKILL.md, .claude/skills/verify-kakapo-idea/clicking-the-card.mjs, .claude/skills/verify-kakapo-idea/drive.mjs, AGENTS.md"
-    },
-    {
-      "pr": 193,
-      "fix": "43dae5688bac172df70fd0e635e458bc2b577e19",
-      "why": "the fix changed no code file, only .claude/skills/verify-kakapo-idea/SKILL.md, .claude/skills/verify-kakapo-idea/archive-and-history.mjs, .claude/skills/verify-kakapo-idea/comment-box-and-history.mjs, .claude/skills/verify-kakapo-idea/drive.mjs"
-    },
-    {
-      "pr": 192,
-      "fix": "7608762c28d9d04ccffd60fcbd4e7ac1751a67b9",
-      "why": "the fix only created code files (scripts/idea-review.mjs), so the defect has neither text nor a place in existing code"
-    },
-    {
-      "pr": 191,
-      "fix": "2630d418fb9b7aff110148e41b4b1a635384169e",
-      "why": "the fix only created code files (scripts/intellij-keymap.mjs), so the defect has neither text nor a place in existing code"
-    },
-    {
-      "pr": 190,
-      "fix": "aa87665d17648fe5973c6b1bb57d7bcdb8196d39",
-      "why": "the fix only created code files (scripts/gradle-with-bundled-jdk.mjs), so the defect has neither text nor a place in existing code"
-    },
-    {
       "pr": 181,
       "fix": "fa58021c0533b7794636722f676a4c762654921e",
       "why": "the fix changed no code file, only .gitignore, .unlazy/bounty-2026-10-26-GATES.md, .unlazy/bounty-round-2-GATES.md, .unlazy/bounty-round-3-GATES.md"
     },
     {
-      "pr": 179,
-      "fix": "d091c3c062d59024bd20276e71bad27bf08a5bfa",
-      "why": "the fix changed no code file, only AGENTS.md, README.md, README_KR.md"
-    },
-    {
-      "pr": 170,
-      "fix": "1babdb1e3d4557e5e885eae5a8be0802fa47e3c5",
-      "why": "the fix changed no code file, only .github/workflows/test.yml, AGENTS.md"
-    },
-    {
       "pr": 162,
       "fix": "6b9b34dd22dcd2019be54ee357c2a725ca048021",
       "why": "the fix changed no code file, only package-lock.json, package.json"
-    },
-    {
-      "pr": 150,
-      "fix": "6cf95675b76f979fabcf74bb8a232f73aaa2baf7",
-      "why": "the fix changed no code file, only test/no-server-flag.test.mjs"
     },
     {
       "pr": 41,
@@ -2523,16 +2997,6 @@
       "why": "the fix only created code files (src/computer-use.ts), so the defect has neither text nor a place in existing code"
     },
     {
-      "pr": 23,
-      "fix": "7a9ec14fad7249ec3142cfd88de7d4b8c776b542",
-      "why": "the fix changed no code file, only package-lock.json, package.json, test/views.test.mjs"
-    },
-    {
-      "pr": 21,
-      "fix": "def562822deec8560de7e2ae0268c3db3658e2ca",
-      "why": "the fix changed no code file, only package-lock.json, package.json, test/electron-runtime.test.mjs"
-    },
-    {
       "pr": 22,
       "fix": "f34c57ed18604ae6bb1a7909ab291fe2d70ca7be",
       "why": "the fix changed no code file, only package-lock.json, package.json"
@@ -2541,16 +3005,6 @@
       "pr": 20,
       "fix": "e113fbedb01208187800da6a953b0858a94cd4db",
       "why": "the fix changed no code file, only package-lock.json"
-    },
-    {
-      "pr": 8,
-      "fix": "ee9e560ba35d8ef06fdc0b0b474d27f48fd7beb3",
-      "why": "the fix changed no code file, only .github/workflows/macos.yml, package.json, test/packaging.test.mjs"
-    },
-    {
-      "pr": 6,
-      "fix": "cf8bece0a05a9b12af2f7decaf2a1c12e9c9cbb6",
-      "why": "the fix changed no code file, only .github/workflows/auto-release.yml, .github/workflows/macos.yml, .github/workflows/publish.yml, .github/workflows/release.yml"
     },
     {
       "pr": 3,

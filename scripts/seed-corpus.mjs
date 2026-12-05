@@ -36,6 +36,18 @@ function substantial(line) {
 }
 
 const CODE = /^(src|scripts|bin)\/.*\.(ts|js|cts|mjs|css)$/;
+// The reading order refuses two whole classes of changed file: `readingProductionPaths` drops every test
+// and every document before it ranks anything. A corpus built only from `CODE` can measure what that
+// saves a reader and can never measure what it costs them, because no case can put its defect inside a
+// file the panel will not show. These are tried only where `CODE` finds nothing, so every case the corpus
+// already held stays exactly as it was.
+const REFUSED = /^(test|tests|docs)\/.*\.(ts|js|cts|mjs|md)$|^[^/]*\.md$|\.test\.(ts|js|mjs)$/;
+
+function scopeOf(path) {
+  if (CODE.test(path)) return "production";
+  if (/\.md$/.test(path)) return "prose";
+  return "test";
+}
 
 // One reader of "what this commit changed". `git show` answers nothing at all for a merge commit, and this
 // history has five of them; a probe built on it reported "the fix touched no code file" for a 34-file
@@ -163,6 +175,24 @@ export function derive(repo = ROOT) {
       omission = true;
     }
     if (!code.length) {
+      // A defect the reading order would refuse to rank at all. Same derivation, different acceptance.
+      const refusedRemoved = new Map();
+      for (const [file, lines] of deletedLines(repo, fix.sha)) {
+        if (!REFUSED.test(file)) continue;
+        const candidates = lines.filter((hit) => substantial(hit.text));
+        if (!candidates.length) continue;
+        const gone = new Set(removedByFix(repo, fix.sha, file, candidates.map((hit) => hit.text)));
+        const kept = candidates.filter((hit) => gone.has(hit.text));
+        if (kept.length) refusedRemoved.set(file, kept);
+      }
+      code = [...refusedRemoved];
+      omission = false;
+      if (!code.length) {
+        code = [...contextOfAdditions(repo, fix.sha)].filter(([file]) => REFUSED.test(file));
+        omission = true;
+      }
+    }
+    if (!code.length) {
       // Before believing "no code to work with", say what the fix did touch. An empty answer here is this
       // script failing to read a patch, not a fact about the history, and the two look identical in a count.
       const touchedByFix = patchTouches(repo, fix.sha);
@@ -196,6 +226,7 @@ export function derive(repo = ROOT) {
     // The case is I's diff narrowed to the files the fix came back to. A reviewer of I saw more than this,
     // and the narrowing is what makes the case the size of one agent change rather than of a whole release.
     const touched = new Set(code.map(([file]) => file));
+    const scope = scopeOf(needles[0] ? needles[0].file : [...touched][0] ?? "");
     const introFiles = introParent ? patchTouches(repo, intro) : [];
     const paths = introFiles.filter((file) => touched.has(file));
     const construction = introParent && paths.length ? (omission ? "omit" : "replay") : "undo";
@@ -210,6 +241,8 @@ export function derive(repo = ROOT) {
       introSubject,
       construction,
       defect: omission ? "missing" : "wrong",
+      // production | test | prose — and the last two are the cases the reading order will not rank.
+      scope,
       paths: construction === "undo" ? [...touched] : paths,
       needles: needles.filter((n) => construction === "undo" || paths.includes(n.file)).slice(0, 6),
     });
@@ -224,16 +257,21 @@ export function manifest() {
 // One throwaway repository holding the case's diff as uncommitted work, which is how an agent change
 // arrives. A shared clone, so the whole history before the change is there for blame and ⌘9 without
 // copying 22 MB of objects per case.
-export function build(entry, repo = ROOT) {
+// `wide` shows the introducing commit's whole diff instead of narrowing it to the files the fix came back
+// to. The narrow case is the size of one agent change, which is what the verb is about; the wide one is
+// the only way to ask what this window's reading order does with a change that also touches tests, prose
+// and renames, because the narrowing drops all three — `CODE` keeps only src, scripts and bin.
+export function build(entry, repo = ROOT, options = {}) {
   const dir = mkdtempSync(join(tmpdir(), `kakapo-seed-${entry.id}-`));
   rmSync(dir, { recursive: true, force: true });
   git(repo, "clone", "--shared", "--no-checkout", "--quiet", repo, dir);
   git(dir, "remote", "remove", "origin");
   git(dir, "config", "user.email", "seed@kakapo.test");
   git(dir, "config", "user.name", "kakapo seed");
+  const paths = options.wide && entry.construction !== "undo" ? patchTouches(repo, entry.intro) : entry.paths;
   if (entry.construction !== "undo") {
     git(dir, "checkout", "--quiet", "--detach", `${entry.intro}~1`);
-    const status = git(repo, "diff", "--name-status", `${entry.intro}~1`, entry.intro, "--", ...entry.paths)
+    const status = git(repo, "diff", "--name-status", `${entry.intro}~1`, entry.intro, "--", ...paths)
       .trim().split("\n").filter(Boolean)
       .map((row) => { const [state, ...rest] = row.split("\t"); return { state, path: rest[rest.length - 1] }; });
     for (const { state, path } of status) {
@@ -341,7 +379,7 @@ function main() {
     const id = process.argv[3];
     const entry = manifest().cases.find((c) => c.id === id);
     if (!entry) throw new Error(`no case ${id}`);
-    const dir = build(entry);
+    const dir = build(entry, ROOT, { wide: process.argv.includes("--wide") });
     const checked = control(dir, entry);
     if (!checked.ok) console.error(`control failed: ${checked.missing.join(" | ") || "the diff is empty"}`);
     console.log(dir);
