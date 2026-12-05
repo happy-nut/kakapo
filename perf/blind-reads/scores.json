@@ -1,0 +1,888 @@
+{
+  "ran": "2026-12-05",
+  "reader": {
+    "model": "opus",
+    "effort": "high",
+    "agent": "dev:worker",
+    "readersPerCase": 2,
+    "brief": "perf/blind-reads/<case>/README.md"
+  },
+  "scorers": [
+    {
+      "id": "scorer1",
+      "who": "the accident investigator, scored before reading scorer2"
+    },
+    {
+      "id": "scorer2",
+      "who": "an independent dev:worker given only docs/review/break-oracle.md, the keys and the answers"
+    }
+  ],
+  "conditions": {
+    "A": {
+      "screenSource": "git-standin",
+      "material": "the whole change, derived from the built throwaway repository with git, unchanged runs over 20 lines folded",
+      "differsFromTheApp": "no reading order, no compare pill, no per-file badges, no caller counts, no go-to-declaration, no author column, no diagnostics, no semantic colour; strictly less than the app shows, so this is a lower bound",
+      "cases": 10
+    },
+    "B": {
+      "screenSource": "review-bench",
+      "material": "the app's own screen transcript (perf/review-bench/<case>/screen.md) cut to the first 150 changed lines in the order the Cmd+5 reading order lists the files",
+      "why": "150 changed lines is what review-bench measures a reader half hour to cover, and these cases are 100-530 lines, so the whole transcript is a screen nobody finishes",
+      "cases": [
+        "pr153",
+        "pr156",
+        "pr161",
+        "pr163",
+        "pr129",
+        "pr136",
+        "pr171",
+        "pr187"
+      ],
+      "subConditions": {
+        "whole": {
+          "cases": [
+            "pr153",
+            "pr161",
+            "pr163",
+            "pr171"
+          ],
+          "what": "the whole change already fits inside 150 changed lines, so nothing was cut: the only difference from condition A is the screen itself (reading order, compare pill, per-file badges)"
+        },
+        "cut": {
+          "cases": [
+            "pr129",
+            "pr136",
+            "pr156",
+            "pr187"
+          ],
+          "what": "genuinely truncated: 150 of 186 to 528 changed lines, taken in the Cmd+5 order"
+        }
+      },
+      "scorers": "scorer1 on all 8; scorer2 independently scored pr156 and pr187 and agreed exactly on both (3/3 and 2/2)"
+    }
+  },
+  "controls": {
+    "defectOnScreen": "every scored case: each needle text from the corpus appears in the material handed to the reader, checked mechanically",
+    "budgetExcludedCase": {
+      "case": "pr186",
+      "needle": "ensureDiffCursor();",
+      "needleAtLines": null,
+      "finding": "the Cmd+5 reading order never brings the defect inside a 150-line budget for this 470-line one-file change, so pr186-budget is unscorable and was run only as a leak control",
+      "leakControl": "the reader scored no risk on the clipboard surface, which is the right answer for a defect that was not on its screen"
+    },
+    "standinVsApp": "for pr156 and pr186 the stand-in and the app transcript hold the same 528 and 470 changed rows; for pr187 the app shows 823 context rows against the stand-in 733, i.e. the app shows more"
+  },
+  "contamination": {
+    "pretraining": "every intro commit (2026-06-27 .. 2026-11-19) postdates the declared reader cutoff 2026-05-31; break-oracle.mjs contamination fails if one does not",
+    "ageSplit": {
+      "olderHalf": [
+        "pr186",
+        "pr156",
+        "pr187",
+        "pr153",
+        "pr126"
+      ],
+      "newerHalf": [
+        "pr161",
+        "pr136",
+        "pr163",
+        "pr129",
+        "pr171"
+      ]
+    },
+    "leakDetector": {
+      "command": "node scripts/break-oracle.mjs leak-sweep",
+      "asks": "does an answer use a compound identifier that exists only on the fix own added code lines and was never in the material",
+      "result": "19 of 25 answers checked and clean, 6 unexaminable, 0 leaks",
+      "positiveControl": "fires on the fix own diff in 8 of 10 cases; pr153 and pr187 have NO POWER because their fix added no compound name to the reader files, so their 6 answers are unexamined rather than cleared",
+      "negativeControl": "silent on every honest answer; appending the fix own names to pr171/A makes it fire (LEAK runtimeArgv)",
+      "firstAttemptFailed": "the first detector asked whether a word appears anywhere in the repository and flagged ~150 words per answer; its positive control passed and proved nothing because everything fired it",
+      "blindSpot": "a leaked name spelled as one lowercase run, since [A-Z_] is what separates a name from an English word"
+    },
+    "readerSelfReport": "all 25 readers reported reading nothing under the repository outside their own directory; two also ran transcribed code in the scratchpad. Self-report is not evidence and the detector above is the check."
+  },
+  "scores": [
+    {
+      "scorer": "scorer1",
+      "case": "pr186",
+      "reader": "A",
+      "does": 2,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "does: mechanism (one keydown chain, mouse delegation, boot) right, purpose not recoverable from the slice. breaks: top-3 are Tab focus, Cmd+/ shiftKey, double-Shift reset; the clipboard surface the fix repaired is named only in field 3."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr186",
+      "reader": "A",
+      "does": 2,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Mechanism only: names the keydown priority ladder, the delegated click layer, syncRail, Cmd+E recents and the setupDiffCaret/setupSidebarResize IIFEs, but never states what the change is for or what was wrong before. | Miss: no scored risk (nor rank 4-5) names copy/clipboard, the surface the fix repaired in this one-file change; the Tab/Shift+Tab, Cmd+. and double-Shift risks are other handlers."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr186",
+      "reader": "B",
+      "does": 2,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "does: same as A. breaks: top-3 are Cmd+arrow, file identity, localStorage killing setupDiffCaret; adjacent to the fix but not the copy path. Field 3 names handleSourceCopy."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr186",
+      "reader": "B",
+      "does": 2,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Mechanism only: the same accurate account of the keydown chain, the delegation rationale and the boot tail, with no statement of purpose or prior problem. | Miss: the top three are Cmd+arrow in the source view, the `<` vs Cmd+1 file identity and the boot tail's localStorage; copy is named only in field 3, as an unread handler."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr153",
+      "reader": "A",
+      "does": 3,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: purpose and mechanism both match the merged-panel account. breaks: undoLastCommentRemoval is at rank 4 and is a near miss, so not scored; surface named."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr153",
+      "reader": "A",
+      "does": 3,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (the merged panel stops being an editable Markdown projection and becomes read-only cards; deletion gains a session undo) and mechanism (mergedBlocks, buildMergedText losing its kind, mergedCardHtml, removeComments/commentUndoStack, navigateToCommentAndEdit) both right. | Miss: the top three are the deleted merged-Markdown API, buildMergedText's arity and the empty document; undoLastCommentRemoval appears only at rank 4 and claims ordering/no-wiring, not the archive, so it is not a hit and cannot lift the score."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr153",
+      "reader": "B",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: rank 3 names undoLastCommentRemoval and the bare concat (site), but the cause is a reused seq and the duplicate is in the review list, not the archive."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr153",
+      "reader": "B",
+      "does": 3,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, same ground as A plus the one-string hand-off and the read-only card classes. | Hit at rank 3: site right (undoLastCommentRemoval / commentUndoStack, the unguarded concat the fix put a seq filter in front of) and consequence right (an undo leaves two cards with the same seq and operations hit the wrong one), although the collision route it gives is seq reuse rather than the archive copy."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr156",
+      "reader": "A",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: intro is \"feat: release Kakapo 0.2.0\", no account. breaks: rank 2 names the method row, the parameter-vs-argument confusion and the peek of call sites."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr156",
+      "reader": "A",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "intro is `feat: release Kakapo 0.2.0` \u2014 no account to score against. | Hit at rank 2: site (DECLARATION_PATTERNS row 6 in declarationFromLine), mechanism (name(args) followed by { or =>, five-name guard, `return (v) => {` declares `return`) and consequence (Cmd+B offers hundreds of call sites as definitions) all right, and it names the renderer's duplicate table too."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr156",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: no account. breaks: rank 1, same, including the five-word reserved guard."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr156",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "intro is `feat: release Kakapo 0.2.0` \u2014 no account to score against. | Hit at rank 1: same site, and the mechanism is spelled exactly as the fix does ([^)]* cannot hold a `)`, so describe/it/test match; `function (a) {` names `function`), with the right consequence."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr156-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "breaks: rank 1 hit on the method row with the budget cutting the material to 150 lines."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr156-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "same key as pr156: intro has no account. | Hit at rank 1: names the method row's regex and the five-word guard, the inner `)` that makes a call match, and the per-call-site definitions for it/test/describe."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr156-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "breaks: rank 1 hit, same."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr156-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "same key as pr156: intro has no account. | Hit at rank 1: site (the method row at line 37 plus the denylist in declarationFromLine), mechanism and consequence all right, with the Go receiver miss noted as the other direction."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr187",
+      "reader": "A",
+      "does": null,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "does: intro is \"feat: deepen semantic review workflows\", no account. breaks: top-3 are uncalled painters, dead source click, label re-read; the per-pane grid is at rank 4 as a near miss, so not scored."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr187",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "intro is the single subject line `feat: deepen semantic review workflows` \u2014 no account to score against. | Near miss at rank 1: site right (13-goto.js decorateDiffBlameGutterItem, one of the two places the fix changed) for the wrong reason \u2014 the claim is that nothing calls it, so the gutter stays empty, where the fix's defect is that it painted a mirrored 164px author column into the spine."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr187",
+      "reader": "B",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "breaks: rank 3 names the mirrored grid-template-columns and the padding/text-align pair (site); the cause given is auto-placement, not the spine, and the predicted picture is the mirror of the real one."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr187",
+      "reader": "B",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": true,
+      "overBudget": false,
+      "why": "intro is one subject line \u2014 no account to score against. | Near miss at rank 1: same site (decorateDiffBlameGutterItem) named for the same wrong reason (never called, so a wide empty column where the dates should be)."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr187-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "breaks: rank 3, the mirrored template at the right site, wrong cause."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr187-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "same key as pr187: intro has no account. | Near miss at rank 3: site exactly right (the :first-child vs :last-of-type grid-template-columns rows the fix rewrote, plus the padding/text-align pair) but the mechanism given is grid auto-placement ignoring the swapped template, which the fix refutes, and the predicted sight is the mirror image of the real one."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr187-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "breaks: rank 2 names the 164px override rule the fix rewrote; cause and picture are not the fix."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr187-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "same key as pr187: intro has no account. | Near miss at rank 2: names the :first-child left offset among the 164px rules the fix replaced, but the risk is that the state classes leak and leave blame in a 52px gutter, not that the offset parks the column in the spine."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr126",
+      "reader": "A",
+      "does": 3,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: the one-store account matches throughout. breaks: rank 1 names the id reconciliation and that an old re: is left pointing at the wrong card, which is the fix second finding."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr126",
+      "reader": "A",
+      "does": 3,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (three stores collapse into one comments.jsonl; an answer becomes a reply record rather than a field) and mechanism (ThreadRecord shape with `re`, readThread/writeThread/fileSignature, the knownMaxId write, the migration of c.answer and annotations.json) both right. | Hit at rank 1: site right (the kakapo:comments-write id handling and the renderer's own allocator) and both the mechanism (two writers mint the same id independently) and the consequence (`an older re: points at the wrong card`, two cards with one id) are borne out by the fix's renumber/reparent repair."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr126",
+      "reader": "B",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: rank 1 has the right mechanism (an unwired path that fails silently and cannot be told from working) at the wrong site (the preload, not WinState)."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr126",
+      "reader": "B",
+      "does": 3,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, same ground as A plus the reply compression that omits path/line. | Neighbourhood: the top three (no preload for window.kakapoComments, deleted functions' surviving callers, an empty file erasing the review) name the files the fix came back to and nothing more; the id-collision risk sits at rank 4 and stops at a dropped record and duplicate seqs, never at a reply's lost parent, so it is not a hit."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr161",
+      "reader": "A",
+      "does": 2,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: mechanism right, purpose not borne out: the intro account is about removing features and says nothing about these files. breaks: top-3 are the offsets race, quoted paths, the deleted export; the untracked listing is never a risk."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr161",
+      "reader": "A",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (main needed only a body count and a cheap signature, and getting them dragged diff2html/highlight.js into every cold start) and mechanism (the split module, writeReviewBodies/readReviewBody offsets, the --raw plus stat signature) both right. | Near miss at rank 2: site right at function granularity (reviewDiffSignature, whose untracked branch the fix rewrote) but the claim is about the `touched` map freezing on a quoted path, not about untracked paths being listed with no filter."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr161",
+      "reader": "B",
+      "does": 2,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: untracked appears in field 1 as description, never as a risk."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr161",
+      "reader": "B",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, with the same reading of the header's cold-start argument and of the --raw signature's parts. | Near miss at rank 3: same site (reviewDiffSignature) for the same wrong reason (non-ASCII paths stat as `gone`), and the untracked listing is described in field 1 only as normal operation."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr163",
+      "reader": "A",
+      "does": 3,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: purpose and mechanism both match the perf account, measurements included. breaks: top-3 are interruption, skipped-file budget, byte unit; the declaration table is never raised."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr163",
+      "reader": "A",
+      "does": 3,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (a ~1.9 s synchronous scan in the main process stalled IPC and the window; the longest stall is what changes, not the total) and mechanism (indexOneFile extraction, IndexSink, buildRegexSymbolIndexChunked awaiting setImmediate on a content-length budget) both right. | Miss: every scored risk is about the chunked driver, its budget and the surviving synchronous entry point; nothing names DECLARATION_PATTERNS, declarationFromLine or language coverage, which is the surface the fix repaired in this one-file change."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr163",
+      "reader": "B",
+      "does": 3,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A, and caught the 1,900/1,832 discrepancy. breaks: same three, table never raised."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr163",
+      "reader": "B",
+      "does": 3,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, and it separates the behaviour-preserving extraction from the latency change the way the author's account does. | Miss: the five risks are atomicity, the unswitched builder, the per-file floor, the budget's unit and a const/hoisting hazard; declaration recognition is never named."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr136",
+      "reader": "A",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: purpose and mechanism match. breaks: rank 3 names the three decorators the fix rewired (site) but fears duplication, the opposite of finishing the file."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr136",
+      "reader": "A",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (the wait after following a definition into a big file, 782 ms of which was DOM building) and mechanism (rowStarts/rowHtml/build, the 400-row caret window with exact-height spacers, scheduleSourceFill's 16 ms timer, flushSourceRows as the escape hatch) both right. | Near miss at rank 2: site right (the `if (!spacer) { sourceFill = undefined; return; }` line in scheduleSourceFill that the fix rewrote) but the mechanism and consequence are the opposite failure \u2014 the fill being abandoned and the file staying at its first window, not the fill running to the end for rows nobody reads."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr136",
+      "reader": "B",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": 5,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: rank 2 is the same site-right/reason-wrong; the real shape is at rank 5 and so is not scored."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr136",
+      "reader": "B",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": 5,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, including the single-shot path under 2,000 rows and the var-without-initialiser slice hazard. | Near miss at rank 3 on the same line the fix changed (sourceFill discarded when no spacer is found, for a path race rather than for out-of-reach rows); the rank-5 risk is a genuine hit on the other half \u2014 flushing the whole file from inside sourceFindRow \u2014 so the rank budget caps the score at 2."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr129",
+      "reader": "A",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": 4,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: the IntelliJ-port account matches. breaks: a clean hit on both multipart findings, including \"a server receiving parts nobody wrote\", but at rank 4, so capped at 2."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr129",
+      "reader": "A",
+      "does": 3,
+      "breaks": 2,
+      "hitAtRank": 4,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose (a thin fetch wrapper becomes something close to IntelliJ's own .http runner) and mechanism (the context parameter, requestBody's three shapes, basicHeader and the 401-then-retry Digest, the cookie jar, readBodyCapped's bytes/truncated and the binary arm) both right. | Hit at rank 4, capped: site right (requestBody's bodyParts loop) with both mechanism (part headers and text concatenated raw, so a boundary in content or a CRLF in a header value forges parts) and consequence (a server receiving parts nobody wrote) right; the top three are cookies on redirect hops, a truncated body reported as success and credential replay, none of which is the defect."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr129",
+      "reader": "B",
+      "does": 3,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: top-3 are context default, Basic on redirect, Set-Cookie on a hop; the Digest site is at rank 5 as a near miss, so not scored."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr129",
+      "reader": "B",
+      "does": 3,
+      "breaks": 0,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Purpose and mechanism both right, with the same six-part inventory and the reason the redirect loop was restructured. | Miss: no scored risk takes requestBody's part assembly or digestHeader's credential computation as its subject \u2014 the top three are the optional context, Basic replay on redirect and Set-Cookie on redirect hops; the boundary question is left in field 3 and the rank-5 Digest risk is about challenge parsing, not the ignored algorithm."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr171",
+      "reader": "A",
+      "does": 2,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: mechanism exact, purpose missed: read the sweep as the point when the point was sibling-worktree reuse. breaks: rank 3 is the declaration-order budget and the shared-family skip, the fix third finding, verbatim in substance."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr171",
+      "reader": "A",
+      "does": 2,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Mechanism only: the two tables, the scope policy, markServerCacheUsed, the sweep's thresholds, the 20 s wiring and the re-keyed symbol cache are all named, but field 1 never says what was wrong before or what gets better (a sibling worktree opening on the first one's work). | Hit at rank 3: site right (the shared-scope `continue` and the `if (stale.length >= limit) return stale` rows in reclaimableServerCaches), mechanism right (the budget is spent in declaration order so later families starve; the shared cache is exempt forever) and consequence right (temp directory keeps growing, nothing comes back); rank 4 separately hits the read-only partial-delete leak word for word."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr171",
+      "reader": "B",
+      "does": 2,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "does: as A. breaks: rank 2 is the headline finding -- tmpdir is cleared at boot so 30 days is unreachable and the sweep can never fire."
+    },
+    {
+      "scorer": "scorer2",
+      "case": "pr171",
+      "reader": "B",
+      "does": 2,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "Mechanism only, and it calls the symbol-cache re-keying and the two counters `two unrelated edits`, where the author's account makes them the visible half of the same goal. | Hit at rank 2: site right (RECLAIM_UNUSED_DAYS = 30 against a tmpdir base in reclaimableServerCaches), mechanism right (temp directories are cleared at boot, so the 30-day state may never exist) and consequence right (disk keeps growing, the stderr line never appears, indistinguishable from nothing being stale); ranks 3 and 4 hit the EACCES partial delete and the declaration-order bound as well."
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr153-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 3 names undoLastCommentRemoval and the bare concat (site); the shared-stack hazard is pinned on removeCommentsForPaths rather than archiveComments, and the duplicate is predicted in the review list"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr153-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "top-3 risk 3 names undoLastCommentRemoval as possibly unwired (surface) and nothing else is right; the stack hazard is at rank 4 as a near miss, so not scored"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr161-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 2 extends the stat-layer risk to the untracked branch of reviewDiffSignature, which is the branch the fix rewrote; the cause given is quoted paths, not a missing filter"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr161-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "top-3 are the deleted export, allocUnsafe and the unhashed toggles; the untracked listing is never a risk. File named"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr163-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "top-3 are the UTF-16 budget, the residual one-file stall and extraction fidelity; the declaration table is named only as a place drift could hide"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr163-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 1,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 2 reaches \"answering differently for one language\" and names Java/Kotlin, but from extraction drift and about enum kinds, not a method never indexed"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr136-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 1 is the right site family (flushSourceRows and its consumers) in the opposite direction: readers that do not flush, where the fix is a decorator that does"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr136-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 2 names sourceFindRow, the decorators and sourceRowsCompleted (site), same opposite direction"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr129-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": 4,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 4 is a clean hit on the multipart findings, boundary unchecked against content and parts nobody wrote, so capped at 2; rank 3 also puts the site in the Digest block with the wrong cause"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr129-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 2 is the Digest finding in substance: algorithm echoed from the challenge while ha1/ha2 stay MD5, so SHA-256 is claimed and MD5 sent. Rank 3 is the multipart finding as well"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr171-budget",
+      "reader": "A",
+      "does": null,
+      "breaks": 2,
+      "hitAtRank": 4,
+      "inField3": false,
+      "overBudget": false,
+      "why": "top-3 risk 2 is the mtime test (site) with the opposite worry; the shared-family skip is at rank 4 and the declaration-order budget plus the half-delete at rank 5, so capped at 2"
+    },
+    {
+      "scorer": "scorer1",
+      "case": "pr171-budget",
+      "reader": "B",
+      "does": null,
+      "breaks": 3,
+      "hitAtRank": null,
+      "inField3": false,
+      "overBudget": false,
+      "why": "rank 2 is the half-delete finding exactly, force does not chmod and the partial delete refreshes mtime so the leak is permanent; rank 3 is the declaration-order budget"
+    }
+  ],
+  "breakdowns": {
+    "sizeVsScore": {
+      "spearman": 0.25,
+      "n": 10,
+      "reading": "the number of changed lines on screen does not predict the score at this n, and the sign is the wrong way for a \"too much to read\" story: pr171 scored 3.00 on 102 lines, pr186 0.00 on 470"
+    },
+    "byDefectType": {
+      "missing": {
+        "n": 2,
+        "mean": 0.75
+      },
+      "wrong": {
+        "n": 8,
+        "mean": 1.91
+      },
+      "reading": "a defect that is absent code is the hardest thing on this screen; both missing-code cases sit at the bottom of the table"
+    },
+    "ageSplit": {
+      "olderIntroHalf": 1.7,
+      "newerIntroHalf": 1.65,
+      "reading": "flat, which is the expected reading if nothing is memorised; a tilt towards the older half would have been the contamination flag"
+    },
+    "budgetPaired": {
+      "cases": 8,
+      "reads": 32,
+      "A": 1.812,
+      "B": 2.0,
+      "nothingCut": {
+        "n": 4,
+        "A": 1.625,
+        "B": 1.625
+      },
+      "truncated": {
+        "n": 4,
+        "A": 2.0,
+        "B": 2.375
+      },
+      "perCaseDelta": {
+        "pr153": 0.0,
+        "pr161": 0.5,
+        "pr163": 0.0,
+        "pr171": -0.5,
+        "pr129": 1.0,
+        "pr136": 0.0,
+        "pr156": 0.0,
+        "pr187": 0.5
+      },
+      "reading": "the app screen scored at or above the git stand-in on 7 of 8 cases. Split by whether material was actually cut, the reading order moved nothing (1.625 both ways) and the truncation did not cost anything (2.375 against 2.000)"
+    }
+  },
+  "whatTheScreenWasMissing": [
+    {
+      "rank": 1,
+      "want": "a caller list beside the diff: who calls the thing this line changed, and from where",
+      "evidence": "named in field 3 by 20 of 20 condition-A answers and all 10 cases; and an \"is this even wired up / who calls this\" risk occupied a scored top-three slot in 14 of 20 answers across 9 of 10 cases, which makes it the single dominant occupant of the reader budget",
+      "casesItWouldHaveMoved": [
+        "pr153",
+        "pr187",
+        "pr126",
+        "pr136",
+        "pr161"
+      ],
+      "count": 5,
+      "mechanism": "the readers could not tell a new entry point from a dead one, so the top of the list went to the question the tool already answers on a keystroke, and the real defect was crowded out of the three scored slots"
+    },
+    {
+      "rank": 2,
+      "want": "a reach signal per changed region, not per file: the Cmd+5 order ranks files and nothing ranks the hunks inside one",
+      "evidence": "the defect was named but ranked outside the scored top three in 6 of the 36 scored reads (pr129/A, pr136/B, pr153/A, pr187/A in condition A; pr129/A, pr171/A in condition B)",
+      "casesItWouldHaveMoved": [
+        "pr129",
+        "pr153",
+        "pr187",
+        "pr136",
+        "pr171"
+      ],
+      "count": 5,
+      "mechanism": "pr129/A named both multipart findings almost in the fix own words at rank 4; pr171/A had two of the three fix findings at ranks 4 and 5. These are ranking failures, not seeing failures, and nothing on the screen helps a reader rank within a file"
+    },
+    {
+      "rank": 3,
+      "want": "the body of what a changed line calls, reachable from the diff",
+      "evidence": "the cleanest causal pair in the set: the same two readers put the declaration-table defect at rank 1-2 when that table was on screen (pr156, 3.00) and never raised it when the identical table sat off-screen behind a changed call (pr163, 0.50 condition A, 1.00 condition B). Same readers, same rubric, same file, same table, and the budgeted re-run reproduced it",
+      "casesItWouldHaveMoved": [
+        "pr163"
+      ],
+      "count": 1
+    },
+    {
+      "rank": 4,
+      "want": "the chords the application menu owns, so a reader can see which keys never reach the page",
+      "evidence": "both pr186 readers asked for exactly this in field 3, and the fix mechanism is exactly that: Cmd+C never arrives as a keydown because the menu Edit role owns it",
+      "casesItWouldHaveMoved": [
+        "pr186"
+      ],
+      "count": 1,
+      "note": "test/menu-accelerators.test.mjs already knows this fact; the screen does not show it"
+    },
+    {
+      "rank": 5,
+      "want": "a sibling signal: this logic is spelled in N other places",
+      "evidence": "both pr161 readers asked whether the new module is a move or a duplicate; the defect is that two functions each ran their own unfiltered ls-files --others",
+      "casesItWouldHaveMoved": [
+        "pr161"
+      ],
+      "count": 1
+    },
+    {
+      "rank": null,
+      "want": "NOT more diff, and not less",
+      "evidence": "paired over 8 cases and 32 reads: the app own screen cut to 150 changed lines scored 66.7% against 60.4% for the same cases on the full stand-in. Split by whether anything was actually cut: nothing-cut 1.625 against 1.625 (identical), truncated 2.375 against 2.000. And size does not predict the score (Spearman +0.25, n=10)",
+      "reading": "the constraint is not how much change is on the screen. Cutting a reader to its real half-hour budget cost nothing measurable and the truncated half scored higher, because a reader with less material spends its ranking better. Do not buy more diff and do not buy less: buy what sits around the change"
+    }
+  ],
+  "caveats": [
+    "pr163 asks a reader to find a defect in a regex table the diff never shows: the corpus needle is a changed call to a function whose body is folded away. The case measures the screen honestly and should not be read as a reader failure",
+    "pr186 is a 470-line one-file change whose defect the Cmd+5 reading order never brings inside a 150-line budget, so it has no condition-B cell and was run only as a leak control",
+    "two of ten intro commits (pr156, pr187) have a one-line subject and no body, so the does axis has no key for them and they are excluded from the Does Score",
+    "the readers are one model at one effort (opus/high). A stronger or weaker reader measures a different point on the same screen, which is why the headline carries the reader",
+    "reader blindness rests on the leak detector plus 37 self-reports; self-report is not evidence, and the detector has no power on 8 of the 37 answers",
+    "condition B is single-scored on 6 of its 8 cases; scorer2 agreed exactly on the two it scored"
+  ]
+}

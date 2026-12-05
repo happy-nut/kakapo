@@ -1078,6 +1078,12 @@ export class ProjectAnalysis {
             answeredWithError = true;
             break;
           }
+          if (!answer.placed) {
+            // The server could not put a symbol at this position at all. Its empty list is not an answer
+            // about callers, so the name index is asked instead and the result is marked heuristic.
+            fallbackReason = `${client.server.name} has no symbol at ${path}:${context.lineIndex + 1}`;
+            break;
+          }
           const locations = await this.navigationLocations(answer.locations);
           if (locations.length) {
             return {
@@ -1090,15 +1096,16 @@ export class ProjectAnalysis {
               locations,
             };
           }
-          return {
-            ok: true,
-            engine: "lsp",
-            confidence: "semantic",
-            server: client.server.name,
-            serverSource: client.server.source,
-            symbol: context.symbol,
-            locations: [],
-          };
+          // An empty call hierarchy is not the end of the question. Every other kind in this class falls
+          // through to the name index when the server returns nothing — `references` does, a few hundred
+          // lines above — and only this one treated the empty list as the answer. A server whose project
+          // is smaller than the repository returns exactly this: `tsconfig.json` here includes
+          // `src/**/*.ts`, so tsserver answers about a file under `src/viewer` out of an inferred project
+          // holding that one file, places the symbol, and truthfully reports nobody calling it. Printing
+          // that as "nothing in this project calls it" is an absence nobody established.
+          fallbackReason = `${client.server.name} sees no ${kind === "callers" ? "caller" : "relative"} inside its own project`;
+          answeredWithError = false;
+          break;
         } catch (error) {
           fallbackReason = errorMessage(error);
           if (!this.transportFailure(error)) { answeredWithError = true; break; }

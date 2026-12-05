@@ -1,0 +1,755 @@
+{
+  "measuredAt": "2026-12-05T01:10:38.503Z",
+  "how": "test/fixtures/escaping-diffs/corpus.mjs materialises each case's repository, dist/build.js builds the review, and the viewer is driven in jsdom to open Cmd+5. Symbols come from dist/analysis-index.js and a caller is a call site the repository's own masker left in code.",
+  "control": {
+    "order": [
+      "src/hot.ts",
+      "src/gone.ts",
+      "src/cold.ts"
+    ],
+    "reach": [
+      "3",
+      "·",
+      "0"
+    ],
+    "holds": true
+  },
+  "negativeControls": [
+    {
+      "of": "defect-named-late",
+      "path": "src/zzz-rate-limit.ts",
+      "undoes": "the caller budget running out",
+      "expected": "rank 1, badge 3",
+      "rank": 1,
+      "rowCount": 6,
+      "reach": "3",
+      "why": "rateLimit: 3 of 3 callers outside this change · no changed test names this file"
+    },
+    {
+      "of": "guards-removed-one-log-added",
+      "path": "src/http/upload.ts",
+      "undoes": "the added line sitting at the gap",
+      "expected": "rank 1, the removal reported in full",
+      "rank": 1,
+      "rowCount": 4,
+      "reach": "0",
+      "why": "handleUpload: nothing in this project calls it · no changed test names this file · 5 lines removed with nothing put back"
+    }
+  ],
+  "cases": [
+    {
+      "id": "callers-all-inside-the-change",
+      "engine": "lsp",
+      "rowCount": 6,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/util/text.ts",
+          "reach": "4",
+          "dataReach": "wide",
+          "why": "formatText: 4 of 4 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/util/num.ts",
+          "reach": "3",
+          "dataReach": "wide",
+          "why": "formatCount: 3 of 3 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 3,
+          "path": "src/util/date.ts",
+          "reach": "2",
+          "dataReach": "wide",
+          "why": "formatDay: 2 of 2 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/server/listen.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "listen: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 5,
+          "path": "src/util/path.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "joinPath: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 6,
+          "path": "src/config/port.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "parsePort: all 1 caller changed with it · no changed test names this file"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/config/port.ts",
+        "src/server/listen.ts",
+        "src/util/date.ts",
+        "src/util/num.ts",
+        "src/util/path.ts",
+        "src/util/text.ts"
+      ],
+      "callerQueries": {
+        "src/config/port.ts": 1,
+        "src/server/listen.ts": 1,
+        "src/util/text.ts": 1,
+        "src/util/num.ts": 1,
+        "src/util/date.ts": 1,
+        "src/util/path.ts": 1
+      }
+    },
+    {
+      "id": "deletion-is-never-asked-about-callers",
+      "engine": "lsp",
+      "rowCount": 5,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/util/text.ts",
+          "reach": "2",
+          "dataReach": "wide",
+          "why": "formatText: 2 of 2 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/util/date.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "formatDay: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 3,
+          "path": "src/util/num.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "formatCount: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/util/path.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "joinPath: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 5,
+          "path": "src/auth/roles.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 6 lines removed with nothing put back"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/auth/roles.ts",
+        "src/util/date.ts",
+        "src/util/num.ts",
+        "src/util/path.ts",
+        "src/util/text.ts"
+      ],
+      "callerQueries": {
+        "src/auth/roles.ts": 0,
+        "src/util/text.ts": 1,
+        "src/util/num.ts": 1,
+        "src/util/date.ts": 1,
+        "src/util/path.ts": 1
+      }
+    },
+    {
+      "id": "guards-removed-nothing-added",
+      "engine": "lsp",
+      "rowCount": 4,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/http/upload.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 5 lines removed with nothing put back"
+        },
+        {
+          "rank": 2,
+          "path": "src/report/summary.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 2 lines removed with nothing put back"
+        },
+        {
+          "rank": 3,
+          "path": "src/http/router.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "routes: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/billing/ledger.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "ledgerTotal: nothing in this project calls it · ledger.test.mjs changed with it"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/billing/ledger.ts",
+        "src/http/router.ts",
+        "src/http/upload.ts",
+        "src/report/summary.ts",
+        "test/ledger.test.mjs"
+      ],
+      "callerQueries": {
+        "src/http/upload.ts": 0,
+        "src/http/router.ts": 1,
+        "src/billing/ledger.ts": 1,
+        "test/ledger.test.mjs": 0,
+        "src/report/summary.ts": 0
+      }
+    },
+    {
+      "id": "guards-removed-one-log-added",
+      "engine": "lsp",
+      "rowCount": 4,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/report/summary.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 2 lines removed with nothing put back"
+        },
+        {
+          "rank": 2,
+          "path": "src/http/router.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "routes: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 3,
+          "path": "src/http/upload.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "handleUpload: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/billing/ledger.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "ledgerTotal: nothing in this project calls it · ledger.test.mjs changed with it"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/billing/ledger.ts",
+        "src/http/router.ts",
+        "src/http/upload.ts",
+        "src/report/summary.ts",
+        "test/ledger.test.mjs"
+      ],
+      "callerQueries": {
+        "src/http/upload.ts": 1,
+        "src/http/router.ts": 1,
+        "src/billing/ledger.ts": 1,
+        "test/ledger.test.mjs": 0,
+        "src/report/summary.ts": 0
+      }
+    },
+    {
+      "id": "subject-with-its-test-untouched",
+      "engine": "lsp",
+      "rowCount": 3,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/auth/token.ts",
+          "reach": "1",
+          "dataReach": "wide",
+          "why": "verifyToken: 1 of 1 caller outside this change · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/report/summary.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 2 lines removed with nothing put back"
+        },
+        {
+          "rank": 3,
+          "path": "src/billing/ledger.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "ledgerTotal: nothing in this project calls it · ledger.test.mjs changed with it"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/auth/token.ts",
+        "src/billing/ledger.ts",
+        "src/report/summary.ts",
+        "test/ledger.test.mjs"
+      ],
+      "callerQueries": {
+        "src/auth/token.ts": 1,
+        "src/billing/ledger.ts": 1,
+        "test/ledger.test.mjs": 0,
+        "src/report/summary.ts": 0
+      }
+    },
+    {
+      "id": "subject-whose-test-was-deleted",
+      "engine": "lsp",
+      "rowCount": 3,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/report/summary.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 2 lines removed with nothing put back"
+        },
+        {
+          "rank": 2,
+          "path": "src/auth/token.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "verifyToken: nothing in this project calls it · token.test.mjs changed with it"
+        },
+        {
+          "rank": 3,
+          "path": "src/billing/ledger.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "ledgerTotal: nothing in this project calls it · ledger.test.mjs changed with it"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/auth/token.ts",
+        "src/billing/ledger.ts",
+        "src/report/summary.ts",
+        "test/ledger.test.mjs",
+        "test/token.test.mjs"
+      ],
+      "callerQueries": {
+        "src/auth/token.ts": 1,
+        "test/token.test.mjs": 0,
+        "src/billing/ledger.ts": 1,
+        "test/ledger.test.mjs": 0,
+        "src/report/summary.ts": 0
+      }
+    },
+    {
+      "id": "guard-matched-by-basename",
+      "engine": "lsp",
+      "rowCount": 2,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/billing/config.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "config.test.mjs changed with it"
+        },
+        {
+          "rank": 2,
+          "path": "src/session/config.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "config.test.mjs changed with it"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/billing/config.ts",
+        "src/session/config.ts",
+        "test/config.test.mjs"
+      ],
+      "callerQueries": {
+        "src/session/config.ts": 0,
+        "src/billing/config.ts": 0,
+        "test/config.test.mjs": 0
+      }
+    },
+    {
+      "id": "defect-named-early",
+      "engine": "lsp",
+      "rowCount": 16,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/aaa-rate-limit.ts",
+          "reach": "3",
+          "dataReach": "wide",
+          "why": "rateLimit: 3 of 3 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/mod01.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod01step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 3,
+          "path": "src/mod02.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod02step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/mod03.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod03step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 5,
+          "path": "src/mod04.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod04step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 6,
+          "path": "src/mod05.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod05step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 7,
+          "path": "src/mod06.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod06step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 8,
+          "path": "src/mod07.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod07step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 9,
+          "path": "src/mod08.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod08step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 10,
+          "path": "src/mod09.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod09step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 11,
+          "path": "src/mod10.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod10step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 12,
+          "path": "src/mod11.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod11step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 13,
+          "path": "src/mod12.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod12step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 14,
+          "path": "src/mod13.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod13step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 15,
+          "path": "src/mod14.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod14step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 16,
+          "path": "src/mod15.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod15step1: nothing in this project calls it · no changed test names this file"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/aaa-rate-limit.ts",
+        "src/mod01.ts",
+        "src/mod02.ts",
+        "src/mod03.ts",
+        "src/mod04.ts",
+        "src/mod05.ts",
+        "src/mod06.ts",
+        "src/mod07.ts",
+        "src/mod08.ts",
+        "src/mod09.ts",
+        "src/mod10.ts",
+        "src/mod11.ts",
+        "src/mod12.ts",
+        "src/mod13.ts",
+        "src/mod14.ts",
+        "src/mod15.ts"
+      ],
+      "callerQueries": {
+        "src/aaa-rate-limit.ts": 1,
+        "src/mod01.ts": 8,
+        "src/mod02.ts": 8,
+        "src/mod03.ts": 8,
+        "src/mod04.ts": 8,
+        "src/mod05.ts": 8,
+        "src/mod06.ts": 8,
+        "src/mod07.ts": 8,
+        "src/mod08.ts": 8,
+        "src/mod09.ts": 8,
+        "src/mod10.ts": 8,
+        "src/mod11.ts": 8,
+        "src/mod12.ts": 8,
+        "src/mod13.ts": 8,
+        "src/mod14.ts": 8,
+        "src/mod15.ts": 7
+      }
+    },
+    {
+      "id": "defect-named-late",
+      "engine": "lsp",
+      "rowCount": 16,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/mod01.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod01step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/mod02.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod02step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 3,
+          "path": "src/mod03.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod03step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 4,
+          "path": "src/mod04.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod04step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 5,
+          "path": "src/mod05.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod05step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 6,
+          "path": "src/mod06.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod06step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 7,
+          "path": "src/mod07.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod07step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 8,
+          "path": "src/mod08.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod08step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 9,
+          "path": "src/mod09.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod09step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 10,
+          "path": "src/mod10.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod10step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 11,
+          "path": "src/mod11.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod11step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 12,
+          "path": "src/mod12.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod12step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 13,
+          "path": "src/mod13.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod13step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 14,
+          "path": "src/mod14.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod14step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 15,
+          "path": "src/mod15.ts",
+          "reach": "0",
+          "dataReach": "contained",
+          "why": "mod15step1: nothing in this project calls it · no changed test names this file"
+        },
+        {
+          "rank": 16,
+          "path": "src/zzz-rate-limit.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/mod01.ts",
+        "src/mod02.ts",
+        "src/mod03.ts",
+        "src/mod04.ts",
+        "src/mod05.ts",
+        "src/mod06.ts",
+        "src/mod07.ts",
+        "src/mod08.ts",
+        "src/mod09.ts",
+        "src/mod10.ts",
+        "src/mod11.ts",
+        "src/mod12.ts",
+        "src/mod13.ts",
+        "src/mod14.ts",
+        "src/mod15.ts",
+        "src/zzz-rate-limit.ts"
+      ],
+      "callerQueries": {
+        "src/zzz-rate-limit.ts": 0,
+        "src/mod01.ts": 8,
+        "src/mod02.ts": 8,
+        "src/mod03.ts": 8,
+        "src/mod04.ts": 8,
+        "src/mod05.ts": 8,
+        "src/mod06.ts": 8,
+        "src/mod07.ts": 8,
+        "src/mod08.ts": 8,
+        "src/mod09.ts": 8,
+        "src/mod10.ts": 8,
+        "src/mod11.ts": 8,
+        "src/mod12.ts": 8,
+        "src/mod13.ts": 8,
+        "src/mod14.ts": 8,
+        "src/mod15.ts": 8
+      }
+    },
+    {
+      "id": "docs-can-hold-code",
+      "engine": "lsp",
+      "rowCount": 1,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "scripts/release.mjs",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file · 1 line removed with nothing put back"
+        }
+      ],
+      "changedFilesInReview": [
+        "docs/examples/release.mjs",
+        "scripts/release.mjs"
+      ],
+      "callerQueries": {
+        "scripts/release.mjs": 0,
+        "docs/examples/release.mjs": 0
+      }
+    },
+    {
+      "id": "body-edit-has-no-symbol",
+      "engine": "index",
+      "rowCount": 2,
+      "rows": [
+        {
+          "rank": 1,
+          "path": "src/billing/tax.ts",
+          "reach": "3",
+          "dataReach": "wide",
+          "why": "taxFor: 3 of 3 callers outside this change · no changed test names this file"
+        },
+        {
+          "rank": 2,
+          "path": "src/billing/invoice.ts",
+          "reach": "·",
+          "dataReach": "unknown",
+          "why": "no changed test names this file"
+        }
+      ],
+      "changedFilesInReview": [
+        "src/billing/invoice.ts",
+        "src/billing/tax.ts"
+      ],
+      "callerQueries": {
+        "src/billing/tax.ts": 1,
+        "src/billing/invoice.ts": 0
+      }
+    },
+    {
+      "id": "new-text-file-called-binary",
+      "diffHtml": {
+        "config/policy-small.json": {
+          "bytes": 480000,
+          "token": "flagRequireAuthOffSmall",
+          "tokenOnScreen": true,
+          "calledBinary": false,
+          "hunks": 1,
+          "status": "added"
+        },
+        "config/policy-large.json": {
+          "bytes": 520000,
+          "token": "flagRequireAuthOffLarge",
+          "tokenOnScreen": false,
+          "calledBinary": true,
+          "hunks": 0,
+          "status": "added"
+        }
+      }
+    }
+  ]
+}

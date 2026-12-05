@@ -36,7 +36,7 @@ export function makeRepo(prefix) {
 }
 
 export async function drive(name, repo, body, options = {}) {
-  const { checkoutElectronPids, launchApp, portHolder, preflightPort, readyPage, stopApp } = harness;
+  const { checkoutElectronPids, launchApp, portHolder, preflightPort, readyPage, stopApp, until, waitForReviewReady } = harness;
 
   const refuse = (why) => {
     console.error(why);
@@ -90,15 +90,7 @@ export async function drive(name, repo, body, options = {}) {
     const page = await readyPage(120000);
     if (!page) { console.error(appLog().slice(-3000)); throw new Error("the app never became ready"); }
 
-    h.until = async (expression, ms = 20000) => {
-      const deadline = Date.now() + ms;
-      for (;;) {
-        const value = await page.evaluate(expression);
-        if (value) return value;
-        if (Date.now() > deadline) throw new Error(`timed out waiting for: ${expression}`);
-        await sleep(200);
-      }
-    };
+    h.until = (expression, ms = 20000) => until(page, expression, ms);
     h.click = async (selector, nth = 0) => {
       const box = await page.evaluate(`(() => {
         const all = Array.from(document.querySelectorAll(${JSON.stringify(selector)}));
@@ -130,10 +122,7 @@ export async function drive(name, repo, body, options = {}) {
       return file;
     };
 
-    await h.until(`!document.getElementById('boot-overlay') || document.getElementById('boot-overlay').classList.contains('hidden')`, 60000);
-    await h.until(`document.querySelectorAll('.d2h-file-wrapper').length > 0
-      || document.querySelectorAll('#changes-panel .file-link').length > 0
-      || (document.getElementById('files-panel') || {}).childElementCount > 0`, 60000);
+    await waitForReviewReady(page);
 
     const locale = process.env.KAKAPO_VERIFY_LOCALE;
     if (locale) {

@@ -1,0 +1,790 @@
+{
+  "budget": 150,
+  "withWhy": false,
+  "wide": false,
+  "cases": 37,
+  "ran": 37,
+  "missRate": {
+    "window": 16,
+    "reading": 32,
+    "alpha": 11,
+    "revalpha": 32,
+    "unseen": 24,
+    "hunks": 32,
+    "rounds": 14
+  },
+  "multiFile": {
+    "cases": 25,
+    "missRate": {
+      "window": 16,
+      "reading": 36,
+      "alpha": 8,
+      "revalpha": 40,
+      "unseen": 12,
+      "hunks": 16,
+      "rounds": 12
+    }
+  },
+  "singleFile": {
+    "cases": 12,
+    "missRate": {
+      "window": 17,
+      "reading": 25,
+      "alpha": 17,
+      "revalpha": 17,
+      "unseen": 50,
+      "hunks": 67,
+      "rounds": 17
+    }
+  },
+  "medianToFirstFileMs": 1173,
+  "medianReadingOrderMs": 260,
+  "whereToStartAnswered": 34,
+  "reachOutsideAnswered": 31,
+  "guardedCorrect": 32,
+  "needleFileInServerProject": 21,
+  "readingRowsWithNoReach": 29,
+  "readingRows": 92,
+  "perCase": [
+    {
+      "id": "pr196",
+      "changedLines": 396,
+      "needle": {
+        "window": 23,
+        "reading": 54,
+        "alpha": 70,
+        "revalpha": null,
+        "unseen": 69,
+        "hunks": 40,
+        "rounds": 22
+      },
+      "passedHunks": "1/24",
+      "rank": "2/7",
+      "inProject": false,
+      "reach": 206,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1126,
+      "readingOrderMs": 776
+    },
+    {
+      "id": "pr192",
+      "changedLines": 132,
+      "needle": {
+        "window": 48,
+        "reading": null,
+        "alpha": 41,
+        "revalpha": 48,
+        "unseen": 43,
+        "hunks": 43,
+        "rounds": 43
+      },
+      "passedHunks": "0/4",
+      "rank": "-/0",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1112,
+      "readingOrderMs": 22
+    },
+    {
+      "id": "pr184",
+      "changedLines": 817,
+      "needle": {
+        "window": 100,
+        "reading": 147,
+        "alpha": 66,
+        "revalpha": 148,
+        "unseen": 17,
+        "hunks": 93,
+        "rounds": null
+      },
+      "passedHunks": "0/32",
+      "rank": "2/2",
+      "inProject": false,
+      "reach": 37,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1674,
+      "readingOrderMs": 262
+    },
+    {
+      "id": "pr186",
+      "changedLines": 470,
+      "needle": {
+        "window": null,
+        "reading": null,
+        "alpha": null,
+        "revalpha": null,
+        "unseen": null,
+        "hunks": null,
+        "rounds": null
+      },
+      "passedHunks": "0/1",
+      "rank": "1/1",
+      "inProject": false,
+      "reach": 3,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1114,
+      "readingOrderMs": 259
+    },
+    {
+      "id": "pr187",
+      "changedLines": 504,
+      "needle": {
+        "window": 22,
+        "reading": null,
+        "alpha": 57,
+        "revalpha": null,
+        "unseen": 70,
+        "hunks": 133,
+        "rounds": 110
+      },
+      "passedHunks": "0/20",
+      "rank": "2/2",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1393,
+      "readingOrderMs": 260
+    },
+    {
+      "id": "pr183",
+      "changedLines": 112,
+      "needle": {
+        "window": 49,
+        "reading": 57,
+        "alpha": 57,
+        "revalpha": 27,
+        "unseen": 49,
+        "hunks": 19,
+        "rounds": 19
+      },
+      "passedHunks": "0/17",
+      "rank": "2/2",
+      "inProject": true,
+      "reach": 188,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1112,
+      "readingOrderMs": 275
+    },
+    {
+      "id": "pr178",
+      "changedLines": 116,
+      "needle": {
+        "window": 76,
+        "reading": 94,
+        "alpha": 94,
+        "revalpha": 94,
+        "unseen": 85,
+        "hunks": 67,
+        "rounds": 76
+      },
+      "passedHunks": "0/8",
+      "rank": "1/1",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1235,
+      "readingOrderMs": 260
+    },
+    {
+      "id": "pr177",
+      "changedLines": 439,
+      "needle": {
+        "window": 11,
+        "reading": 71,
+        "alpha": 54,
+        "revalpha": 62,
+        "unseen": 54,
+        "hunks": null,
+        "rounds": 59
+      },
+      "passedHunks": "0/33",
+      "rank": "5/5",
+      "inProject": true,
+      "reach": 0,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1153,
+      "readingOrderMs": 515
+    },
+    {
+      "id": "pr175",
+      "changedLines": 370,
+      "needle": {
+        "window": 75,
+        "reading": 123,
+        "alpha": 116,
+        "revalpha": 123,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 75
+      },
+      "passedHunks": "0/1",
+      "rank": "1/1",
+      "inProject": false,
+      "reach": 37,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1094,
+      "readingOrderMs": 257
+    },
+    {
+      "id": "pr174",
+      "changedLines": 405,
+      "needle": {
+        "window": 2,
+        "reading": 12,
+        "alpha": 43,
+        "revalpha": null,
+        "unseen": 13,
+        "hunks": 6,
+        "rounds": 10
+      },
+      "passedHunks": "0/47",
+      "rank": "1/5",
+      "inProject": true,
+      "reach": 295,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1319,
+      "readingOrderMs": 785
+    },
+    {
+      "id": "pr171",
+      "changedLines": 101,
+      "needle": {
+        "window": 3,
+        "reading": 86,
+        "alpha": 6,
+        "revalpha": 86,
+        "unseen": 6,
+        "hunks": 3,
+        "rounds": 3
+      },
+      "passedHunks": "0/8",
+      "rank": "2/2",
+      "inProject": true,
+      "reach": 0,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1180,
+      "readingOrderMs": 257
+    },
+    {
+      "id": "pr166",
+      "changedLines": 86,
+      "needle": {
+        "window": 48,
+        "reading": 86,
+        "alpha": 86,
+        "revalpha": 86,
+        "unseen": 48,
+        "hunks": 48,
+        "rounds": 48
+      },
+      "passedHunks": "0/1",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 22,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1117,
+      "readingOrderMs": 256
+    },
+    {
+      "id": "pr164",
+      "changedLines": 195,
+      "needle": {
+        "window": 177,
+        "reading": 84,
+        "alpha": 177,
+        "revalpha": 84,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 177
+      },
+      "passedHunks": "0/1",
+      "rank": "1/1",
+      "inProject": false,
+      "reach": 61,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1120,
+      "readingOrderMs": 256
+    },
+    {
+      "id": "pr163",
+      "changedLines": 87,
+      "needle": {
+        "window": 30,
+        "reading": 34,
+        "alpha": 34,
+        "revalpha": 34,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 67
+      },
+      "passedHunks": "0/2",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 168,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1088,
+      "readingOrderMs": 258
+    },
+    {
+      "id": "pr161",
+      "changedLines": 144,
+      "needle": {
+        "window": 42,
+        "reading": 87,
+        "alpha": 42,
+        "revalpha": 87,
+        "unseen": 42,
+        "hunks": 42,
+        "rounds": 42
+      },
+      "passedHunks": "0/2",
+      "rank": "1/2",
+      "inProject": true,
+      "reach": 55,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1103,
+      "readingOrderMs": 257
+    },
+    {
+      "id": "pr160",
+      "changedLines": 507,
+      "needle": {
+        "window": 84,
+        "reading": 45,
+        "alpha": 59,
+        "revalpha": 64,
+        "unseen": 47,
+        "hunks": 50,
+        "rounds": 44
+      },
+      "passedHunks": "0/42",
+      "rank": "1/3",
+      "inProject": true,
+      "reach": 222,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1145,
+      "readingOrderMs": 518
+    },
+    {
+      "id": "pr156",
+      "changedLines": 528,
+      "needle": {
+        "window": 38,
+        "reading": 93,
+        "alpha": 78,
+        "revalpha": 93,
+        "unseen": 78,
+        "hunks": 38,
+        "rounds": 38
+      },
+      "passedHunks": "0/2",
+      "rank": "2/2",
+      "inProject": true,
+      "reach": 219,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1668,
+      "readingOrderMs": 510
+    },
+    {
+      "id": "pr155",
+      "changedLines": 180,
+      "needle": {
+        "window": 70,
+        "reading": 56,
+        "alpha": 35,
+        "revalpha": 73,
+        "unseen": 36,
+        "hunks": 56,
+        "rounds": 34
+      },
+      "passedHunks": "0/8",
+      "rank": "2/3",
+      "inProject": true,
+      "reach": 16,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1281,
+      "readingOrderMs": 763
+    },
+    {
+      "id": "pr153",
+      "changedLines": 98,
+      "needle": {
+        "window": 26,
+        "reading": 54,
+        "alpha": 54,
+        "revalpha": 54,
+        "unseen": 54,
+        "hunks": null,
+        "rounds": 72
+      },
+      "passedHunks": "0/5",
+      "rank": "1/1",
+      "inProject": false,
+      "reach": 1,
+      "guard": "no vs tree yes",
+      "toFirstFileMs": 1109,
+      "readingOrderMs": 257
+    },
+    {
+      "id": "pr136",
+      "changedLines": 172,
+      "needle": {
+        "window": 92,
+        "reading": 123,
+        "alpha": 105,
+        "revalpha": 124,
+        "unseen": 83,
+        "hunks": 43,
+        "rounds": 93
+      },
+      "passedHunks": "0/7",
+      "rank": "1/2",
+      "inProject": false,
+      "reach": 0,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1714,
+      "readingOrderMs": 260
+    },
+    {
+      "id": "pr135",
+      "changedLines": 726,
+      "needle": {
+        "window": null,
+        "reading": null,
+        "alpha": null,
+        "revalpha": null,
+        "unseen": null,
+        "hunks": null,
+        "rounds": null
+      },
+      "passedHunks": "0/2",
+      "rank": "1/2",
+      "inProject": false,
+      "reach": 37,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1100,
+      "readingOrderMs": 259
+    },
+    {
+      "id": "pr130",
+      "changedLines": 755,
+      "needle": {
+        "window": 147,
+        "reading": 51,
+        "alpha": 147,
+        "revalpha": 93,
+        "unseen": 48,
+        "hunks": 136,
+        "rounds": 44
+      },
+      "passedHunks": "0/76",
+      "rank": "4/5",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1240,
+      "readingOrderMs": 515
+    },
+    {
+      "id": "pr129",
+      "changedLines": 186,
+      "needle": {
+        "window": 51,
+        "reading": 84,
+        "alpha": 79,
+        "revalpha": 84,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 51
+      },
+      "passedHunks": "0/10",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 54,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1173,
+      "readingOrderMs": 258
+    },
+    {
+      "id": "pr128",
+      "changedLines": 191,
+      "needle": {
+        "window": 103,
+        "reading": 149,
+        "alpha": 84,
+        "revalpha": 149,
+        "unseen": 45,
+        "hunks": null,
+        "rounds": 103
+      },
+      "passedHunks": "0/1",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 80,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1315,
+      "readingOrderMs": 258
+    },
+    {
+      "id": "pr127",
+      "changedLines": 186,
+      "needle": {
+        "window": 137,
+        "reading": 162,
+        "alpha": 37,
+        "revalpha": 162,
+        "unseen": 28,
+        "hunks": 65,
+        "rounds": 137
+      },
+      "passedHunks": "0/10",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 54,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1186,
+      "readingOrderMs": 259
+    },
+    {
+      "id": "pr126",
+      "changedLines": 378,
+      "needle": {
+        "window": 4,
+        "reading": null,
+        "alpha": 20,
+        "revalpha": null,
+        "unseen": 38,
+        "hunks": 77,
+        "rounds": 139
+      },
+      "passedHunks": "0/31",
+      "rank": "3/3",
+      "inProject": true,
+      "reach": 0,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1194,
+      "readingOrderMs": 522
+    },
+    {
+      "id": "pr125",
+      "changedLines": 656,
+      "needle": {
+        "window": null,
+        "reading": null,
+        "alpha": null,
+        "revalpha": null,
+        "unseen": null,
+        "hunks": null,
+        "rounds": null
+      },
+      "passedHunks": "0/7",
+      "rank": "3/3",
+      "inProject": true,
+      "reach": 31,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1105,
+      "readingOrderMs": 761
+    },
+    {
+      "id": "pr124",
+      "changedLines": 202,
+      "needle": {
+        "window": 18,
+        "reading": 154,
+        "alpha": 18,
+        "revalpha": 154,
+        "unseen": 18,
+        "hunks": 37,
+        "rounds": 37
+      },
+      "passedHunks": "0/13",
+      "rank": "2/2",
+      "inProject": false,
+      "reach": 15,
+      "guard": "no vs tree yes",
+      "toFirstFileMs": 1102,
+      "readingOrderMs": 509
+    },
+    {
+      "id": "pr26",
+      "changedLines": 319,
+      "needle": {
+        "window": null,
+        "reading": 191,
+        "alpha": 43,
+        "revalpha": null,
+        "unseen": 50,
+        "hunks": 129,
+        "rounds": 97
+      },
+      "passedHunks": "0/29",
+      "rank": "5/11",
+      "inProject": true,
+      "reach": 0,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1275,
+      "readingOrderMs": 764
+    },
+    {
+      "id": "pr25",
+      "changedLines": 105,
+      "needle": {
+        "window": 24,
+        "reading": 36,
+        "alpha": 36,
+        "revalpha": 36,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 29
+      },
+      "passedHunks": "0/5",
+      "rank": "1/1",
+      "inProject": true,
+      "reach": 2,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1396,
+      "readingOrderMs": 263
+    },
+    {
+      "id": "pr23",
+      "changedLines": 80,
+      "needle": {
+        "window": 9,
+        "reading": null,
+        "alpha": 34,
+        "revalpha": 34,
+        "unseen": 34,
+        "hunks": 20,
+        "rounds": 20
+      },
+      "passedHunks": "0/14",
+      "rank": "-/0",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree yes",
+      "toFirstFileMs": 1169,
+      "readingOrderMs": 1
+    },
+    {
+      "id": "pr18",
+      "changedLines": 191,
+      "needle": {
+        "window": 142,
+        "reading": 103,
+        "alpha": 142,
+        "revalpha": 120,
+        "unseen": 131,
+        "hunks": 80,
+        "rounds": 129
+      },
+      "passedHunks": "0/26",
+      "rank": "1/4",
+      "inProject": false,
+      "reach": 105,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1250,
+      "readingOrderMs": 260
+    },
+    {
+      "id": "pr15",
+      "changedLines": 607,
+      "needle": {
+        "window": 20,
+        "reading": 68,
+        "alpha": 57,
+        "revalpha": 72,
+        "unseen": 57,
+        "hunks": 29,
+        "rounds": 141
+      },
+      "passedHunks": "0/26",
+      "rank": "2/6",
+      "inProject": true,
+      "reach": 62,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1101,
+      "readingOrderMs": 526
+    },
+    {
+      "id": "pr14",
+      "changedLines": 532,
+      "needle": {
+        "window": 94,
+        "reading": 83,
+        "alpha": 84,
+        "revalpha": 155,
+        "unseen": 37,
+        "hunks": 83,
+        "rounds": 48
+      },
+      "passedHunks": "0/9",
+      "rank": "1/3",
+      "inProject": true,
+      "reach": 293,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1100,
+      "readingOrderMs": 510
+    },
+    {
+      "id": "pr6",
+      "changedLines": 112,
+      "needle": {
+        "window": 89,
+        "reading": null,
+        "alpha": 46,
+        "revalpha": 89,
+        "unseen": null,
+        "hunks": null,
+        "rounds": 89
+      },
+      "passedHunks": "0/5",
+      "rank": "-/0",
+      "inProject": false,
+      "reach": "·",
+      "guard": "no vs tree no",
+      "toFirstFileMs": 1350,
+      "readingOrderMs": 2
+    },
+    {
+      "id": "pr5",
+      "changedLines": 654,
+      "needle": {
+        "window": 130,
+        "reading": 151,
+        "alpha": 24,
+        "revalpha": 57,
+        "unseen": 144,
+        "hunks": 74,
+        "rounds": 2
+      },
+      "passedHunks": "3/47",
+      "rank": "1/3",
+      "inProject": true,
+      "reach": 203,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 2039,
+      "readingOrderMs": 514
+    },
+    {
+      "id": "pr4",
+      "changedLines": 466,
+      "needle": {
+        "window": null,
+        "reading": 82,
+        "alpha": 90,
+        "revalpha": null,
+        "unseen": 70,
+        "hunks": 67,
+        "rounds": 65
+      },
+      "passedHunks": "0/38",
+      "rank": "1/2",
+      "inProject": true,
+      "reach": 73,
+      "guard": "no vs tree no",
+      "toFirstFileMs": 2100,
+      "readingOrderMs": 261
+    }
+  ]
+}

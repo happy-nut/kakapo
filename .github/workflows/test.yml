@@ -45,6 +45,8 @@ jobs:
         node-version: ["22.14.0", "24"] # package.json engines: node >=22.14; verify current and next LTS
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # test/break-oracle 이 루브릭이 가리키는 옛 커밋을 git cat-file 로 찾는다
 
       - uses: actions/setup-node@v5
         with:

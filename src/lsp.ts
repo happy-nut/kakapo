@@ -634,6 +634,8 @@ export function assertsNothing(title: string): boolean {
   return numbers !== null && numbers.every((number) => Number(number.replace(/[.,]/g, "")) === 0);
 }
 
+export type HierarchyAnswer = { supported: boolean; placed: boolean; locations: AnalysisLocation[] };
+
 export class LspClient {
   private child?: ChildProcessWithoutNullStreams;
   private nextId = 0;
@@ -938,7 +940,7 @@ export class LspClient {
 
   async callHierarchy(
     path: string, lineIndex: number, column: number, direction: "incoming" | "outgoing",
-  ): Promise<{ supported: boolean; locations: AnalysisLocation[] }> {
+  ): Promise<HierarchyAnswer> {
     return this.hierarchy(
       path, lineIndex, column,
       "textDocument/prepareCallHierarchy",
@@ -949,7 +951,7 @@ export class LspClient {
 
   async typeHierarchy(
     path: string, lineIndex: number, column: number, direction: "supertypes" | "subtypes",
-  ): Promise<{ supported: boolean; locations: AnalysisLocation[] }> {
+  ): Promise<HierarchyAnswer> {
     return this.hierarchy(
       path, lineIndex, column,
       "textDocument/prepareTypeHierarchy",
@@ -960,7 +962,7 @@ export class LspClient {
 
   private async hierarchy(
     path: string, lineIndex: number, column: number, prepareMethod: string, followMethod: string, itemKey: string,
-  ): Promise<{ supported: boolean; locations: AnalysisLocation[] }> {
+  ): Promise<HierarchyAnswer> {
     await this.ensureDocument(path);
     await this.waitForWorkspaceReady();
     const uri = pathToFileURL(resolve(this.root, path)).href;
@@ -971,16 +973,21 @@ export class LspClient {
         position: { line: Math.max(0, lineIndex), character: Math.max(0, column) },
       });
     } catch (error) {
-      if (isMethodNotFound(error)) return { supported: false, locations: [] };
+      if (isMethodNotFound(error)) return { supported: false, placed: false, locations: [] };
       throw error;
     }
     const items = Array.isArray(prepared) ? prepared : [];
-    if (!items.length) return { supported: true, locations: [] };
+    // No item from prepare means the server found no symbol at this position, which is most often a file
+    // its project does not contain — `tsconfig.json` here includes `src/**/*.ts`, so every one of the
+    // 36,000 lines under src/viewer is outside it. That is not the same answer as "this symbol has no
+    // callers", and returning it as one is how a reading order came to print "nothing in this project
+    // calls it" about a function called from the file next door.
+    if (!items.length) return { supported: true, placed: false, locations: [] };
     let answer: unknown;
     try {
       answer = await this.requestAfterWorkspaceReady(followMethod, { item: items[0] });
     } catch (error) {
-      if (isMethodNotFound(error)) return { supported: false, locations: [] };
+      if (isMethodNotFound(error)) return { supported: false, placed: true, locations: [] };
       throw error;
     }
     const rows = Array.isArray(answer) ? answer : [];
@@ -1003,7 +1010,7 @@ export class LspClient {
         callSites,
       };
     }).filter((item) => item.uri);
-    return { supported: true, locations: normalizeLocationResult(normalized, this.root) };
+    return { supported: true, placed: true, locations: normalizeLocationResult(normalized, this.root) };
   }
 
   async workspaceSymbols(query: string): Promise<AnalysisLocation[]> {

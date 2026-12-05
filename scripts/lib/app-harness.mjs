@@ -152,3 +152,25 @@ export async function stopApp(child) {
   for (const pid of checkoutElectronPids()) { try { process.kill(Number(pid), "SIGKILL"); } catch { } }
   await sleep(400);
 }
+
+export async function until(page, expression, timeoutMs = 20000) {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const value = await page.evaluate(expression);
+    if (value) return value;
+    if (Date.now() > deadline) throw new Error(`timed out waiting for: ${expression}`);
+    await sleep(200);
+  }
+}
+
+// `readyPage` answers "the viewer's functions are defined", which is true well before the first diff has
+// been built and painted; driving at that earlier moment reads an empty tree and reports a regression that
+// is not there. Both the verification driver and the review bench need exactly this wait, so it is spelled
+// once here instead of once per caller.
+export async function waitForReviewReady(page, timeoutMs = 60000) {
+  await until(page, `!document.getElementById('boot-overlay') || document.getElementById('boot-overlay').classList.contains('hidden')`, timeoutMs);
+  await until(page, `document.querySelectorAll('.d2h-file-wrapper').length > 0
+    || document.querySelectorAll('#changes-panel .file-link').length > 0
+    || (document.getElementById('files-panel') || {}).childElementCount > 0`, timeoutMs);
+  return true;
+}

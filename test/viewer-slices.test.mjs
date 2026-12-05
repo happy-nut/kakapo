@@ -142,3 +142,105 @@ test("a column is mapped into a rendered line through one walker, which knows wh
     + "and a second walker counts that text as the line's own — which is how ⌘→ painted the caret "
     + "nine characters short of the end. Move the line number here when the function moves.");
 });
+
+// The same rule asked about the other axis: WITHIN a slice. `01-core.js` called `setupLazyDiff()` at its
+// top level, which reaches `paintDiffSemanticTokens` — hoisted out of slice 10 — which reads
+// `sourceByPath`, a `let` declared 289 lines below the call. The bundle threw at load and every slice after
+// `01-core` never ran: a page with no keymap, no quick open and no reading order.
+//
+// The rule above cannot see it twice over: it skips same-slice reads by construction, and the read is three
+// hoisted calls away from the statement that triggers it. So this one starts from what the bundle actually
+// executes while it is loading and follows the calls.
+//
+// What counts as executed at load is a line at indentation zero that is not a declaration. A function
+// expression handed to a scheduler is not executed at load — that is exactly what deferring the call fixed —
+// so those are cut out before the names are read.
+// A function expression handed to a scheduler is not executed at load — deferring the call is exactly what
+// fixed this — so those spans are cut out of a line before its names are read. Cutting the span rather than
+// skipping the line matters: the line this rule was written for carried BOTH a direct call and a
+// `setTimeout`, and skipping it was how the first version of this check passed against the broken code.
+function withoutDeferred(line) {
+  return line
+    .replace(/function\s*\([^)]*\)\s*{[\s\S]*?}/g, " ")
+    .replace(/\([^)]*\)\s*=>\s*{[\s\S]*?}/g, " ")
+    .replace(/\b(?:setTimeout|setInterval|requestAnimationFrame|queueMicrotask|addEventListener|then|catch|finally)\s*\(/g, "(");
+}
+
+// `if (`, `for (` and their relatives match a call the way a call does. They are not calls.
+const KEYWORD = new Set(["if", "for", "while", "switch", "catch", "return", "typeof", "do", "else", "new", "function"]);
+
+function topLevelCalls(text) {
+  const names = new Set();
+  for (const raw of withoutComments(text).split("\n")) {
+    if (!raw || /^\s/.test(raw)) continue;
+    if (/^(function|var|let|const|class|}|\)|\/)/.test(raw)) continue;
+    for (const m of withoutDeferred(raw).matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) if (!KEYWORD.has(m[1])) names.add(m[1]);
+  }
+  return names;
+}
+
+// A function's body, so the walk can go on from it. Taken by brace depth from its own declaration line,
+// which is enough here because every one of these is a top-level `function name(...) {`.
+function bodies(text) {
+  const out = new Map();
+  const lines = withoutComments(text).split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const m = lines[i].match(/^function\s+([A-Za-z_$][\w$]*)/);
+    if (!m) continue;
+    let depth = 0;
+    const body = [];
+    for (let j = i; j < lines.length; j += 1) {
+      body.push(lines[j]);
+      depth += (lines[j].match(/{/g) ?? []).length - (lines[j].match(/}/g) ?? []).length;
+      if (j > i && depth <= 0) break;
+    }
+    out.set(m[1], body.join("\n"));
+  }
+  return out;
+}
+
+test("nothing the bundle runs while loading reads a let or const declared below it", () => {
+  const allBodies = new Map();
+  for (const file of order) for (const [name, body] of bodies(sources.get(file))) if (!allBodies.has(name)) allBodies.set(name, body);
+
+  // Where each late binding is, in load order: slice index first, then the line inside that slice.
+  const late = new Map();
+  order.forEach((file, index) => {
+    withoutComments(sources.get(file)).split("\n").forEach((line, lineIndex) => {
+      const m = line.match(/^(let|const)\s+([A-Za-z_$][\w$]*)/);
+      if (m && !late.has(m[2])) late.set(m[2], { file, index, lineIndex, name: m[2] });
+    });
+  });
+
+  // The control: the binding this rule was written for has to be found, and found as a late one, or the
+  // empty answer below is the reader failing rather than the bundle being clean.
+  assert.ok(late.has("sourceByPath"), "sourceByPath is not being read as a let — this check is measuring nothing");
+
+  const broken = [];
+  order.forEach((file, index) => {
+    withoutComments(sources.get(file)).split("\n").forEach((line, lineIndex) => {
+      if (!line || /^\s/.test(line)) return;
+      if (/^(function|var|let|const|class|}|\)|\/)/.test(line)) return;
+      const start = new Set([...topLevelCalls(line)]);
+      const seen = new Set();
+      const queue = [...start];
+      while (queue.length) {
+        const name = queue.shift();
+        if (seen.has(name) || !allBodies.has(name)) continue;
+        seen.add(name);
+        const body = allBodies.get(name);
+        for (const [bindingName, where] of late) {
+          if (where.index > index || (where.index === index && where.lineIndex > lineIndex)) {
+            if (new RegExp(`\\b${bindingName.replace(/\$/g, "\\$")}\\b`).test(body)) {
+              broken.push(`${file}:${lineIndex + 1} runs ${[...start].join("/")} which reaches ${name}, which reads ${bindingName} (declared ${where.file}:${where.lineIndex + 1})`);
+            }
+          }
+        }
+        for (const next of topLevelCalls(body.split("\n").slice(1).map((l) => l.replace(/^\s+/, "")).join("\n"))) queue.push(next);
+      }
+    });
+  });
+
+  assert.deepEqual([...new Set(broken)], [],
+    "a statement that runs while the bundle is loading reaches a binding that does not exist yet — defer the call, or move the declaration above it");
+});
