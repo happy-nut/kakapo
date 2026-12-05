@@ -1030,7 +1030,7 @@ if (process.argv[1] && process.argv[1].endsWith("reading-protocol.mjs")) {
   // node:test registers a root hook when test/helpers/dom.mjs is imported, and it prints a TAP summary on
   // exit. The table is the output of this script; exiting here keeps the two from being read as one.
   //
-  // Through the drain, because a wide `report` captured through a pipe came back ending mid-word in the
-  // drift listing with exit 0 and no table at all. `scripts/lib/exit.mjs` says why.
+  // Through the drain rather than straight out, because `measure-one` below writes a case's whole JSON as
+  // one string and that is the shape `process.exit()` loses. `scripts/lib/exit.mjs` says why.
   await exitAfterFlush(process.exitCode ?? 0);
 }

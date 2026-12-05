@@ -7,15 +7,24 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 
-// What this file is about: `process.exit()` does not flush, and node's stdout is only synchronous when it
-// is a terminal or a file. Through a pipe — a shell capture, a CI log, an agent's tool call — the queued
-// tail is dropped, so a script that prints its answer last and then exits prints nothing readable to
-// anything that is not a human watching. `scripts/lib/exit.mjs` is the one way out of a script.
+// What this file is about: `process.exit()` does not flush. A write bigger than the pipe's own buffer
+// cannot be handed to the kernel in one go, so the remainder sits in node's queue — and `process.exit()`
+// throws that queue away. The cut is exactly one pipe buffer, 65,536 bytes on this platform, and it is
+// deterministic rather than a race.
+//
+// It is also narrower than it first looks, which is why the measurement below is shaped the way it is. A
+// `console.log` loop does *not* lose anything: each line is small enough for the kernel to take whole while
+// the reader drains, so 632 KB of 79-byte lines arrives intact every time. What loses data is one large
+// write — `scripts/reading-protocol.mjs measure-one` handing a case's JSON to its lane runner, which came
+// back as "unterminated string at position 65513" and read like the review page failing.
+//
+// `scripts/lib/exit.mjs` is the one way out of a script, so a script that grows a large write later does
+// not have to rediscover this.
 
-// A payload far past a pipe's buffer (64 KiB on macOS, 64 KiB on Linux) so the bare exit cannot accidentally
-// fit. The last line is what a reader of a report actually wants, so that is what is asserted.
-const LINE = `${"x".repeat(78)}\n`;
-const LINES = 8_000;
+// One write, past the buffer, because that is the shape that loses data. The tail is what a reader of a
+// report actually wants, so that is what is asserted.
+const PIPE_BUFFER = 65_536;
+const BULK = "x".repeat(10 * PIPE_BUFFER);
 const TAIL = "THE LAST LINE, WHICH IS THE TABLE\n";
 
 function fixture(dir, how) {
@@ -23,8 +32,7 @@ function fixture(dir, how) {
   const ending = how === "drained"
     ? `import { exitAfterFlush } from ${JSON.stringify(join(root, "scripts", "lib", "exit.mjs"))};\nawait exitAfterFlush(0);\n`
     : "process.exit(0);\n";
-  writeFileSync(file, `for (let at = 0; at < ${LINES}; at += 1) process.stdout.write(${JSON.stringify(LINE)});\n`
-    + `process.stdout.write(${JSON.stringify(TAIL)});\n${ending}`);
+  writeFileSync(file, `process.stdout.write(${JSON.stringify(BULK + TAIL)});\n${ending}`);
   return file;
 }
 
@@ -36,7 +44,7 @@ function throughAPipe(file) {
 test("a drained exit keeps the end of a report a bare exit loses", () => {
   const dir = mkdtempSync(join(tmpdir(), "kakapo-exit-test-"));
   try {
-    const whole = LINE.length * LINES + TAIL.length;
+    const whole = BULK.length + TAIL.length;
 
     const drained = throughAPipe(fixture(dir, "drained"));
     assert.equal(drained.status, 0, "the helper still exits 0");
@@ -44,11 +52,14 @@ test("a drained exit keeps the end of a report a bare exit loses", () => {
     assert.ok(drained.out.endsWith(TAIL), "and the last line is the one the script meant to end with");
 
     // The negative control, and it is the reason this test is worth having: the same payload, the same
-    // pipe, one line different. If this ever stops truncating, the assertion above has stopped measuring
-    // anything and this file should be deleted rather than trusted.
+    // pipe, one line different. The first version of it wrote the payload as 8,000 separate lines and
+    // passed once and then stopped reproducing, because a loop of small writes loses nothing. One write
+    // past the buffer cuts at the buffer, every time. If this ever stops truncating, the assertion above
+    // has stopped measuring anything and this file should be deleted rather than trusted.
     const bare = throughAPipe(fixture(dir, "bare"));
     assert.equal(bare.status, 0, "the bare run exits 0 too, which is how it hides");
-    assert.ok(bare.out.length < whole, `a bare process.exit truncated ${whole} bytes to ${bare.out.length}`);
+    assert.equal(bare.out.length, PIPE_BUFFER,
+      `a bare process.exit cut ${whole} bytes to one pipe buffer`);
     assert.ok(!bare.out.endsWith(TAIL), "and lost the line the script was written to print");
   } finally {
     rmSync(dir, { recursive: true, force: true });
