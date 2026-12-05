@@ -58,8 +58,10 @@ test("a drained exit keeps the end of a report a bare exit loses", () => {
     // has stopped measuring anything and this file should be deleted rather than trusted.
     const bare = throughAPipe(fixture(dir, "bare"));
     assert.equal(bare.status, 0, "the bare run exits 0 too, which is how it hides");
-    assert.equal(bare.out.length, PIPE_BUFFER,
-      `a bare process.exit cut ${whole} bytes to one pipe buffer`);
+    // Where it cuts is the platform's business: exactly one pipe buffer on macOS, but Linux lets the reader
+    // drain more before the exit lands (CI saw 146,176 and 219,264). What holds everywhere is that it cuts.
+    assert.ok(bare.out.length >= PIPE_BUFFER && bare.out.length < whole,
+      `a bare process.exit cut ${whole} bytes to ${bare.out.length}`);
     assert.ok(!bare.out.endsWith(TAIL), "and lost the line the script was written to print");
   } finally {
     rmSync(dir, { recursive: true, force: true });
