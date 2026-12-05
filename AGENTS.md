@@ -166,6 +166,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A report scored against a corpus reads that corpus's own window rows, because the narrowed run's rows are close enough to the narrowing to flatter it | `test/reading-protocol.test.mjs` |
 | A script that prints its answer and then exits flushes first, and every other `process.exit` is named with the reason it need not | `test/script-exit.test.mjs` |
 | An answer about what a change might break is scored against that change's own account and the bug that followed | `test/break-oracle.test.mjs` |
+| A ceiling measured off commit messages is only read where the message written about the defect fires the same detector | `test/break-oracle.test.mjs` |
 | A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
 | A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |
 

@@ -147,6 +147,44 @@ A reader whose model has read this repository is not blind. Two checks, and neit
    from a word. That is the right way to be wrong — it can miss a leak, and it cannot accuse a reader of
    cheating for writing "the migration".
 
+## The agent-note fork, settled by a ceiling rather than an arm
+
+`review-bench --with-why` seeds the introducing commit's own message as the note the window renders, so the
+"agent explains itself" prototype already exists and the question is what it is worth. It cannot be settled
+on the `does` axis, because that axis's answer key *is* that message. It could be settled on `breaks` — but
+with eight paired cases and two readers, only a large effect would be visible, and running the arm first
+would have bought an underpowered number at the price of twenty more reads.
+
+So the cheaper question went first: **is there anything in the note a reader could use?** A note that never
+names the code the defect is in cannot have told anybody about it.
+
+    node scripts/break-oracle.mjs note-ceiling
+
+| over 37 agent-band cases | notes | the fix's own message (control) |
+| --- | --- | --- |
+| names an identifier from the defect | 4 | **10** |
+| names the defect's file | 8 | 4 |
+
+The control is what makes the first column readable: the fix's message was written about this defect, and
+the detector finds it there two and a half times as often, so it is not blind. The file column has no
+working control — an introducing commit that touches thirty files tends to list paths, and a fix's message
+is prose about one thing — so only the identifier row is worth reading.
+
+And the count is not the finding; the names are:
+
+    pr155: tokenTypes
+    pr129: IntelliJ
+    pr128: IntelliJ
+    pr14:  ensureUtf8Locale sanitizeTerminalEnv
+
+Two of the four are `IntelliJ`, a product this repository's messages name constantly, which tells a reader
+nothing about where to look. So the honest ceiling is **two to four cases in thirty-seven** — one in nine at
+the most generous reading, one in eighteen at the fair one. An A/B on eight cases cannot measure inside
+that, which is why it was not run.
+
+That is a ceiling on this corpus's notes, which are a human-reviewed repository's commit messages. An agent
+instructed to write down what its change might break is a different note, and this says nothing about it.
+
 ## When this rots
 
 `test/break-oracle.test.mjs` fails by name if a case this rubric scores is no longer in the seeded corpus,

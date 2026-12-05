@@ -69,6 +69,18 @@ scored *higher* than readers given all of it, 66.7% against 60.4%. On the four c
 truncated the two conditions scored identically, which also says the reading order moved nothing there. The
 constraint is what sits around the change, not how much change is on screen.
 
+**An agent self-explanation panel, for telling the reader what might break.** The prototype is already
+there — `review-bench --with-why` puts the introducing commit's own message on the screen — and the ceiling
+on it is the reason not to wire it up for this purpose. Over 37 agent-band cases the note names an
+identifier from the defect 4 times, and two of those four are the word `IntelliJ`; the control, the fix's
+own message, names one 10 times, so the detector is not blind. Two to four cases in thirty-seven is the most
+such a panel could be worth on the `breaks` axis, and readers already score 89.6% on `does` without it.
+`docs/review/break-oracle.md` has the table. A note an agent is *instructed* to write about risk is a
+different thing and this measures nothing about it.
+
+*Costs the reader:* a block of prose above the diff, and the one thing on the screen that is not checkable
+against the code.
+
 **A different ranking function.** Eight orders were scored against ⌘5, including one designed from a
 radiology search pattern. On narrowed changes nothing separates at 400 lines, not even putting the defect's
 file first, and at 150 the only clean winners are the ones that reach more files per line and carry no

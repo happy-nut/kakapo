@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { noteCeiling } from "../scripts/break-oracle.mjs";
 import assert from "node:assert/strict";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -129,4 +130,24 @@ test("the headline number is the mean the rubric defines", () => {
   );
   assert.equal(numbers.headline.cases, numbers.cases.length);
   assert.ok(numbers.headline.screenSource, "a Break Score without its screen source is not comparable to another run");
+});
+
+// The agent-note fork, and the one thing that makes its number readable. `note-ceiling` asks whether the
+// introducing commit's own message — what `review-bench --with-why` puts on the screen — names the code the
+// defect is in. A lexical proxy like that is only worth reading if it can fire at all, so the control is
+// the fix's own message, which was written about this very defect: that has to fire on strictly more cases
+// than the note does, or the detector is blind to how people write messages and 4 of 37 means nothing.
+test("the note-ceiling detector fires on the message written about the defect", () => {
+  const out = noteCeiling();
+  assert.equal(out.cases, 37, "the agent band, the same one every other number here is over");
+  assert.ok(out.controlNamesTheDefect > out.noteNamesTheDefect,
+    `the fix's own message names the defect in ${out.controlNamesTheDefect} cases and the introducing `
+    + `commit's in ${out.noteNamesTheDefect}; a detector that cannot tell those apart is measuring nothing`);
+  assert.ok(out.noteNamesTheDefect > 0,
+    "and it is not simply silent — some notes do name the code, which is what makes the ceiling a ceiling");
+
+  // The fraction is not the finding; the names are. Two of the hits are `IntelliJ`, a product this
+  // repository's messages name constantly, so the count is an upper bound on an upper bound.
+  const named = out.rows.filter((row) => row.note.names.length).map((row) => row.id);
+  assert.ok(named.length === out.noteNamesTheDefect, "every counted case is one somebody can go and read");
 });

@@ -417,6 +417,66 @@ function leak(id, answerPath, control) {
   return { id: entry.id, fixOnly: fixOnly.size, flagged };
 }
 
+// The ceiling on an agent-note panel, which is a fork this round was asked to settle by prototype.
+//
+// `review-bench --with-why` already seeds the introducing commit's own message as the note the window
+// renders, so the prototype exists. What it is worth cannot be settled by the `does` axis, because that
+// axis's answer key *is* that message. The `breaks` axis is a valid A/B — but at eight cases and two
+// readers it can only see a large effect, so the cheaper question comes first: **is there anything in the
+// note a reader could use?**
+//
+// Measured lexically, and labelled as lexical: a note that never names the code the defect is in cannot
+// have told anybody about it. The haystack is the defect's own identifiers — the compound names on the
+// lines the fix took back out — and the question is whether the note mentions any of them, or at least
+// the file they are in.
+//
+// The control is the fix's own message, where the same detector has to fire: the fix was written about
+// this defect. If it does not fire there, the proxy is blind to how people write commit messages and the
+// number below means nothing.
+function noteCeiling() {
+  const cases = manifest().cases.filter((entry) => entry.band === "agent");
+  const rows = [];
+  for (const entry of cases) {
+    const wanted = identifiers(entry.needles.map((needle) => needle.text).join("\n"));
+    const files = new Set(entry.needles.map((needle) => needle.file));
+    const message = (sha) => git(ROOT, "log", "-1", "--format=%B", sha);
+    const scan = (text) => {
+      const said = identifiers(text);
+      const names = [...wanted].filter((name) => said.has(name));
+      const paths = [...files].filter((file) => text.includes(file) || text.includes(file.split("/").pop()));
+      return { names, paths };
+    };
+    const note = scan(message(entry.intro));
+    const control = scan(message(entry.fix));
+    rows.push({ id: entry.id, needleNames: wanted.size, note, control });
+  }
+  const share = (pick) => rows.filter(pick).length;
+  const out = {
+    cases: rows.length,
+    noteNamesTheDefect: share((row) => row.note.names.length > 0),
+    noteNamesTheFile: share((row) => row.note.paths.length > 0),
+    controlNamesTheDefect: share((row) => row.control.names.length > 0),
+    controlNamesTheFile: share((row) => row.control.paths.length > 0),
+    casesWithNoNamesToFind: share((row) => row.needleNames === 0),
+    rows,
+  };
+  console.log(`${out.cases} agent-band cases. The note is the introducing commit's own message, which is what`
+    + " --with-why puts on the screen.\n");
+  console.log(`  the note names an identifier from the defect:   ${out.noteNamesTheDefect}/${out.cases}`);
+  console.log(`  the note at least names the defect's file:      ${out.noteNamesTheFile}/${out.cases}`);
+  console.log(`  CONTROL — the fix's own message names one:      ${out.controlNamesTheDefect}/${out.cases}`);
+  console.log(`  CONTROL — the fix's own message names the file:  ${out.controlNamesTheFile}/${out.cases}`);
+  console.log(`  cases whose defect has no compound name at all: ${out.casesWithNoNamesToFind}/${out.cases}`);
+  // Printed rather than summarised, because a count hides what the count is made of: two of the four hits
+  // below are the word `IntelliJ`, a product this repository's messages name constantly, which tells a
+  // reader nothing about the defect. The honest reading of the number is in the names, not the fraction.
+  console.log("\nwhat the note actually named:");
+  for (const row of rows.filter((entry) => entry.note.names.length)) {
+    console.log(`  ${row.id}: ${row.note.names.join(" ")}`);
+  }
+  return out;
+}
+
 function contamination() {
   const r = rubric();
   const cutoff = r.contamination.knowledgeCutoff;
@@ -591,6 +651,7 @@ function main() {
     if (leaks) process.exitCode = 1;
     return;
   }
+  if (command === "note-ceiling") { noteCeiling(); return; }
   if (command === "contamination") { contamination(); return; }
   if (command === "table") { table(rest.includes("--write")); return; }
   throw new Error(`unknown command ${command}`);
@@ -598,4 +659,4 @@ function main() {
 
 if (process.argv[1] && process.argv[1].endsWith("break-oracle.mjs")) main();
 
-export { caseOf, contamination, key, leak, material, rubric, table };
+export { caseOf, contamination, key, leak, material, noteCeiling, rubric, table };
