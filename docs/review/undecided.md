@@ -46,9 +46,10 @@ per file is the best of seven policies on whole changes at 54%. Reading rank one
 the whole half hour.
 
 The one piece of per-file state the window keeps is also where it is wrong. A file marked viewed removes
-every one of its ten hunks from F7's reach, including a second finding in hunk 6, while the ⌘5 row for that
-file keeps its rank, its reach number and its sentence unchanged. Across the production band, 84 hunks stand
-behind a defect in a file that has already been visited.
+every one of its ten hunks from F7's reach, including a second finding further down, while the ⌘5 row for
+that file keeps its rank, its reach number and its sentence unchanged. Over twenty such files the reader's
+107 F7 stops become 5, and across the production band 89 hunks stand behind a defect in a file that has
+already been visited.
 
 Against the claim: nothing in the tree detects one. The nearest runnable thing is a region — nine of them,
 in `docs/review/reading-protocol.md` — and the regions are detected from the diff, not from anybody's

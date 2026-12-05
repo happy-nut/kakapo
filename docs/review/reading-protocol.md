@@ -307,14 +307,43 @@ which I am not refitting on the same 37 cases it is scored on. The next corpus d
 kakapo has exactly one mechanism that marks a region dealt with, and it is file-granular and total. The
 measurement is a presence before an absence, in the same window with the same key:
 
-| case | file | hunks | finding in hunk | F7 reaches, no mark | F7 reaches, after the mark | ⌘5 row unchanged |
+| case | file | hunks | finding in hunk | F7 reaches, no mark | after the mark | ⌘5 row unchanged |
 | --- | --- | --- | --- | --- | --- | --- |
-| pr187 | `src/viewer.css` | 10 | 2 and 6 | **10** | **0** | yes |
+| `pr187` | src/viewer.css | 10 | 2, 6 | **10** | **0** | yes |
+| `pr183` | src/commands.ts | 2 | 7 | **2** | **0** | yes |
+| `pr178` | src/viewer.css | 5 | 3 | **5** | **1** | yes |
+| `pr177` | src/i18n.ts | 6 | 0, 3 | **6** | **0** | yes |
+| `pr177` | src/viewer/17-find-usages.js | 2 | 16 | **2** | **0** | yes |
+| `pr174` | src/app-main.ts | 9 | 0, 4 | **9** | **0** | yes |
+| `pr171` | src/app-main.ts | 4 | 0, 1 | **4** | **0** | yes |
+| `pr163` | src/analysis-index.ts | 2 | 0 | **2** | **1** | yes |
+| `pr160` | src/lsp.ts | 3 | 9, 10 | **3** | **0** | yes |
+| `pr155` | src/lsp.ts | 4 | 2, 3 | **4** | **0** | yes |
+| `pr153` | src/viewer/07-comments.js | 3 | 1 | **3** | **1** | yes |
+| `pr130` | src/viewer.css | 13 | 11 | **13** | **0** | yes |
+| `pr126` | src/app-main.ts | 9 | 1, 8 | **9** | **0** | yes |
+| `pr25` | src/shell-pages.ts | 2 | 0 | **2** | **1** | yes |
+| `pr23` | test/views.test.mjs | 6 | 0 | **6** | **1** | yes |
+| `pr18` | src/viewer/04-source-tree.js | 2 | 8 | **2** | **0** | yes |
+| `pr15` | src/app-main.ts | 6 | 4 | **6** | **0** | yes |
+| `pr15` | src/render.ts | 6 | 12 | **6** | **0** | yes |
+| `pr5` | src/app-main.ts | 8 | 6 | **8** | **0** | yes |
+| `pr5` | src/render.ts | 5 | 8 | **5** | **0** | yes |
 
-A reader who finds the defect in hunk 2 and ticks the file viewed — which is what the control is for — loses
-hunks 3 to 10, including the second finding in hunk 6, from both the screen and the keyboard. The exposure
-across the band: **20 of 34 agent-band cases put a finding in a file that has more than one hunk, and 84
-hunks sit behind a finding in those files.**
+A hunk number is the hunk's position in the whole diff, not in its file, which is why a two-hunk file can
+hold the finding at 16. The counts are of hunks **in that file**. The paths are each case's own revision and
+not this tree's — the one in pr25 has since gone — which is why they are not written as citations.
+
+**107 stops before the mark, 5 after**, over the 20 rows where F7 reached anything at all. The twenty-first,
+`pr184`'s `src/lsp.ts`, reached nothing even unmarked, so it measures nothing and is left out of the total
+rather than counted as a drop from zero to zero — a presence has to be shown before an absence means
+anything. In all 21 the file's body is hidden and **the ⌘5 row is unchanged**: same rank, same reach number,
+same sentence.
+
+A reader who finds the defect in one of those hunks and ticks the file viewed — which is what the control is
+for — loses the rest of the file from both the screen and the keyboard, the second finding among them. The
+exposure across the band: **21 of 37 agent-band cases put a finding in a file that has more than one hunk,
+and 89 hunks sit behind a finding in those files.**
 
 The second half of the measurement is the one that decides what to build: **⌘5's row for that file does not
 move, does not change its reach number and does not change its sentence.** The list that tells a reader what
@@ -433,8 +462,8 @@ lines, is spending the budget across the ranked files instead of down it.
 
 The thing to build is the terminator, because it is the half of the goal nothing in the window answers today
 and the one place the measurement found a 100% effect. ⌘5 has no notion of a row being dealt with. Marking a
-file viewed hides its whole body and takes every remaining hunk of it out of F7 — 10 of 10 measured on
-`pr187`, with 84 hunks sitting behind a finding across the band — and the panel's row for that file does not
+file viewed hides its whole body and takes every remaining hunk of it out of F7 — 107 stops down to 5 over
+twenty measured files, with 89 hunks sitting behind a finding across the band — and the panel's row does not
 move, does not change its number and does not change its sentence.
 
 So: give the reading order a visited state, and make a row that has been visited say so and sink; make the
@@ -444,6 +473,6 @@ disappearing from the screen. That is the whole of "know what you have not yet l
 place to measure it is the second finding, not the first.
 
 On the miss rate the claim is deliberately small: **9% to 6%, and I do not believe the corpus can tell those
-apart.** The reason to build it is the other number — 10 of 10 hunks removed from the reader's search by one
+apart.** The reason to build it is the other number — 107 hunks down to 5 removed from the reader's search by one
 mark, with no indication anywhere in the window — and the measurement that would show it working is a
 second-finding corpus, which does not exist yet.

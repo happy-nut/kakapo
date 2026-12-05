@@ -229,11 +229,12 @@ directory insists on, not an aside about them.
 
 ## What this does not measure
 
-- **A second finding.** Every case has one needle. The satisfaction-of-search measurement had to be built
-  by hand against `pr187` because the corpus cannot ask the question: marking a file viewed takes ten of
-  ten hunks out of F7's reach and leaves the ⌘5 row saying exactly what it said before. 20 of the 34
-  production cases put their defect in a file with more than one hunk, and 84 hunks stand behind those
-  defects.
+- **A second finding.** Every case has one needle, so the corpus cannot score coverage — a reader who has
+  seen the needle has nothing left to have missed. What could be measured is the mechanism rather than the
+  cost: over the twenty agent-band files that hold a finding and have more than one hunk, marking the file
+  viewed takes the reader's 107 F7 stops down to 5 and leaves every ⌘5 row saying exactly what it said
+  before. 21 of the 37 production cases put their defect in such a file, and 89 hunks stand behind those
+  defects. What that costs a reader is the number the corpus cannot produce.
 - **A reader who is not a model.** The break-score oracle reads with agents, scored against the change's
   own account. Two scorers agreed exactly 72.5% of the time and within one level always, which is the
   number to beat before a third scorer is worth hiring.

@@ -6974,5 +6974,493 @@
       "ms": 12616
     }
   ],
-  "failed": []
+  "failed": [],
+  "satisfaction": {
+    "build": "2fab7f20b122aa8c",
+    "exposedCases": 21,
+    "agentCases": 37,
+    "hunksBehindAFinding": 89,
+    "results": [
+      {
+        "id": "pr184",
+        "path": "src/lsp.ts",
+        "hunks": 3,
+        "findingHunks": [
+          1
+        ],
+        "hunksVisitedUnmarked": [],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/lsp.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 11 lines removed with nothing put back",
+        "presses": 844
+      },
+      {
+        "id": "pr187",
+        "path": "src/viewer.css",
+        "hunks": 10,
+        "findingHunks": [
+          2,
+          6
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/viewer.css"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 1 line removed with nothing put back",
+        "presses": 515
+      },
+      {
+        "id": "pr183",
+        "path": "src/commands.ts",
+        "hunks": 2,
+        "findingHunks": [
+          7
+        ],
+        "hunksVisitedUnmarked": [
+          7,
+          8
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/commands.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 2 lines removed with nothing put back",
+        "presses": 125
+      },
+      {
+        "id": "pr178",
+        "path": "src/viewer.css",
+        "hunks": 5,
+        "findingHunks": [
+          3
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "hunksVisitedAfterMark": [
+          0
+        ],
+        "hiddenWrappers": [
+          "src/viewer.css"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 118
+      },
+      {
+        "id": "pr177",
+        "path": "src/i18n.ts",
+        "hunks": 6,
+        "findingHunks": [
+          0,
+          3
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/i18n.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 481
+      },
+      {
+        "id": "pr177",
+        "path": "src/viewer/17-find-usages.js",
+        "hunks": 2,
+        "findingHunks": [
+          16
+        ],
+        "hunksVisitedUnmarked": [
+          15,
+          16
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/viewer/17-find-usages.js"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#5 reach=· no changed test names this file",
+        "presses": 481
+      },
+      {
+        "id": "pr174",
+        "path": "src/app-main.ts",
+        "hunks": 9,
+        "findingHunks": [
+          0,
+          4
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/app-main.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 17 lines removed with nothing put back",
+        "presses": 436
+      },
+      {
+        "id": "pr171",
+        "path": "src/app-main.ts",
+        "hunks": 4,
+        "findingHunks": [
+          0,
+          1
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/app-main.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 106
+      },
+      {
+        "id": "pr163",
+        "path": "src/analysis-index.ts",
+        "hunks": 2,
+        "findingHunks": [
+          0
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1
+        ],
+        "hunksVisitedAfterMark": [
+          0
+        ],
+        "hiddenWrappers": [
+          "src/analysis-index.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 122
+      },
+      {
+        "id": "pr160",
+        "path": "src/lsp.ts",
+        "hunks": 3,
+        "findingHunks": [
+          9,
+          10
+        ],
+        "hunksVisitedUnmarked": [
+          9,
+          10,
+          11
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/lsp.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 11 lines removed with nothing put back",
+        "presses": 540
+      },
+      {
+        "id": "pr155",
+        "path": "src/lsp.ts",
+        "hunks": 4,
+        "findingHunks": [
+          2,
+          3
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/lsp.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 186
+      },
+      {
+        "id": "pr153",
+        "path": "src/viewer/07-comments.js",
+        "hunks": 3,
+        "findingHunks": [
+          1
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2
+        ],
+        "hunksVisitedAfterMark": [
+          0
+        ],
+        "hiddenWrappers": [
+          "src/viewer/07-comments.js"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 1 line removed with nothing put back",
+        "presses": 183
+      },
+      {
+        "id": "pr130",
+        "path": "src/viewer.css",
+        "hunks": 13,
+        "findingHunks": [
+          11
+        ],
+        "hunksVisitedUnmarked": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/viewer.css"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#2 reach=· no changed test names this file · 17 lines removed with nothing put back",
+        "presses": 835
+      },
+      {
+        "id": "pr126",
+        "path": "src/app-main.ts",
+        "hunks": 9,
+        "findingHunks": [
+          1,
+          8
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/app-main.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#2 reach=· no changed test names this file · 5 lines removed with nothing put back",
+        "presses": 524
+      },
+      {
+        "id": "pr25",
+        "path": "src/shell-pages.ts",
+        "hunks": 2,
+        "findingHunks": [
+          0
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1
+        ],
+        "hunksVisitedAfterMark": [
+          0
+        ],
+        "hiddenWrappers": [
+          "src/shell-pages.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 2 lines removed with nothing put back",
+        "presses": 159
+      },
+      {
+        "id": "pr23",
+        "path": "test/views.test.mjs",
+        "hunks": 6,
+        "findingHunks": [
+          0
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hunksVisitedAfterMark": [
+          0
+        ],
+        "hiddenWrappers": [
+          "test/views.test.mjs"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "(no row)",
+        "presses": 105
+      },
+      {
+        "id": "pr18",
+        "path": "src/viewer/04-source-tree.js",
+        "hunks": 2,
+        "findingHunks": [
+          8
+        ],
+        "hunksVisitedUnmarked": [
+          8,
+          9
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/viewer/04-source-tree.js"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#3 reach=· no changed test names this file",
+        "presses": 207
+      },
+      {
+        "id": "pr15",
+        "path": "src/app-main.ts",
+        "hunks": 6,
+        "findingHunks": [
+          4
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/app-main.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file",
+        "presses": 626
+      },
+      {
+        "id": "pr15",
+        "path": "src/render.ts",
+        "hunks": 6,
+        "findingHunks": [
+          12
+        ],
+        "hunksVisitedUnmarked": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/render.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#3 reach=· no changed test names this file",
+        "presses": 626
+      },
+      {
+        "id": "pr5",
+        "path": "src/app-main.ts",
+        "hunks": 8,
+        "findingHunks": [
+          6
+        ],
+        "hunksVisitedUnmarked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/app-main.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#1 reach=· no changed test names this file · 88 lines removed with nothing put back",
+        "presses": 777
+      },
+      {
+        "id": "pr5",
+        "path": "src/render.ts",
+        "hunks": 5,
+        "findingHunks": [
+          8
+        ],
+        "hunksVisitedUnmarked": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "hunksVisitedAfterMark": [],
+        "hiddenWrappers": [
+          "src/render.ts"
+        ],
+        "readingRowUnchanged": true,
+        "readingRow": "#2 reach=· no changed test names this file · 20 lines removed with nothing put back",
+        "presses": 777
+      }
+    ]
+  }
 }

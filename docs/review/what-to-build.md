@@ -40,9 +40,9 @@ list from a complete one.
 
 **3. Give the panel a terminator.** It says how many rows it ranked and never says how many are left. A
 reader has no way to tell "I have read what matters" from "I ran out of time", and the one state the window
-does keep — a file marked viewed — removes ten of ten hunks from F7's reach while the ⌘5 row for that file
-keeps its rank, its reach number and its sentence unchanged. Across the production cases, 84 hunks stand
-behind a defect in a file that has already been visited.
+does keep — a file marked viewed — takes 107 of the reader's 107 F7 stops down to 5, measured over twenty
+files, while the ⌘5 row for each keeps its rank, its reach number and its sentence unchanged. Across the
+production cases, 89 hunks stand behind a defect in a file that has already been visited.
 
 *Costs the reader:* one line of chrome in a panel that already has a summary line, plus the concept of a
 visited row. It is the whole of "know what you have not looked at", and it is the only recommendation here
