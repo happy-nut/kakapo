@@ -170,6 +170,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
 | A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |
 | One viewed tick takes a file's whole body off the screen and out of F7's reach, except while the reader is still standing in it | `.claude/skills/verify-kakapo/viewed-mark.mjs` |
+| The reading keys are pressed on a real pull request fetched from GitHub, because a fixture of six files cannot ask whether they still work on the change they were built for | `.claude/skills/verify-kakapo/pr-keyboard-review.mjs` |
 
 `.claude/skills/verify-kakapo-idea` answers for the plugin what `verify-kakapo` answers for the app, and it
 installs `intellij-plugin/build/distributions/*.zip` rather than Gradle's `idea-sandbox`: the sandbox carries
@@ -184,6 +185,17 @@ CI does not have. That last one is why the round trip is a command and not
 a test file: put in `test/`, it fails on CI, and the only way to make it pass there is a skip, which is a gate
 that is green for the wrong reason. A Korean string is routinely half again as long as its English twin, so
 a toolbar measured only in English was not measured.
+
+The `pr-*` scripts in `verify-kakapo` are deliberate for a further reason: they clone this checkout, point
+`origin` at GitHub and fetch a pull request into it, so they need the network, `gh`, and a pull request that
+is still there. The one exception is `pr-first-screen.mjs` in its `plain` mode, which clones locally and
+edits a file — the cheap control has to stay available when the expensive run is not, or it is not a
+control. Nothing about them belongs in `npm test`, and a run that cannot reach GitHub fails in the fetch
+rather than inside a check about a keyboard. They take the link as an argument; `gh` is asked what the pull request is
+based on (or `KAKAPO_PR_BASE` names it), and git is asked how many files that base makes the change, so no
+number is written into them. What a given link can
+answer still depends on the link: a pull request with no outsized file cannot catch a reading order out on
+size, and the scripts say so and skip rather than fail.
 
 ## What the tools do that we cannot change
 
