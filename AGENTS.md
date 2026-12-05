@@ -170,6 +170,8 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
 | A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |
 | One viewed tick takes a file's whole body off the screen and out of F7's reach, except while the reader is still standing in it | `.claude/skills/verify-kakapo/viewed-mark.mjs` |
+| The reading keys are pressed on a real pull request of 166 files, because a fixture of six cannot ask whether they still work on the change they were built for | `.claude/skills/verify-kakapo/pr-keyboard-review.mjs` |
+| A pull-request window ticks no compare row, every compare chord takes the reader off the pull request, and `⌥L` is the only way back | `.claude/skills/verify-kakapo/pr-compare-back.mjs` |
 
 `.claude/skills/verify-kakapo-idea` answers for the plugin what `verify-kakapo` answers for the app, and it
 installs `intellij-plugin/build/distributions/*.zip` rather than Gradle's `idea-sandbox`: the sandbox carries

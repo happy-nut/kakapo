@@ -64,7 +64,21 @@ node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B i
 node .claude/skills/verify-kakapo/agent-notes.mjs                       # the Why card, the Answer, and where each one lands
 node .claude/skills/verify-kakapo/reading-order.mjs                     # ⌘5 ranks by reach, with a real server answering callers
 node .claude/skills/verify-kakapo/viewed-mark.mjs                       # what one viewed tick takes off the screen and out of F7
+node .claude/skills/verify-kakapo/pr-keyboard-review.mjs                # a real pull request, read with nothing but the keyboard
+node .claude/skills/verify-kakapo/pr-compare-modes.mjs                  # what each compare chord costs a pull-request window
+node .claude/skills/verify-kakapo/pr-compare-back.mjs                   # and the one key that gets the pull request back
+node .claude/skills/verify-kakapo/pr-first-screen.mjs                   # what is in front when the window finishes opening
+node .claude/skills/verify-kakapo/pr-navigation.mjs                     # F7, ⌘B and ⌥F7 on a real pull request
 ```
+
+`pr-keyboard-review.mjs` is the only one that does not build its fixture. It clones this checkout, points
+the clone at GitHub and opens a pull request link, because the reading keys were built for an agent-sized
+change and six fixture files cannot ask whether they still work on 166. Pass another link to review
+another pull request. Two things are worth knowing before reading its transcript, because a check that
+reads either one at the earlier moment reports a defect that is not there: the window paints
+`HEAD→Working tree` before the pull request's own diff replaces it, and `⌘5` lists every changed file at
+once with its reach still unknown (`·`), becoming an order only when `.quick-open-filter` drops
+`is-loading`.
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script
 that asks it about a file nobody opened gets `null` for every name, including ones that plainly exist.
