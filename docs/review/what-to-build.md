@@ -76,4 +76,5 @@ recommendation 1 arriving from the other side, not a new weight.
 ## What this still cannot decide
 
 Five questions came out of this round that no measurement in it answers, because they are not measurable
-without first choosing an answer. They are listed in the handover, not here.
+without first choosing an answer. `docs/review/undecided.md` names them, puts beside each one what was
+measured that bears on it, and says what either answer costs. It answers none of them.
