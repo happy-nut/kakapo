@@ -36,6 +36,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { exitAfterFlush } from "./lib/exit.mjs";
 
 export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 export const PROTOCOL = join(ROOT, "test", "fixtures", "reading-protocol.json");
@@ -796,8 +797,12 @@ function wilson(hits, total) {
 // perf/reading-order-<case>.json, holding either an array of rows or { rows: [...] } with at least a path
 // on each. Present files replace this script's offline order for that case and the disagreement is counted;
 // absent ones change nothing, so this is a no-op until the dump exists.
-function appRows(id) {
-  const at = join(ROOT, "perf", `reading-order-${id}.json`);
+// The wide run writes its own file, and reading the narrow one for a wide case is not a near miss: it
+// substitutes the file list ⌘5 showed for the narrowed change — which is close to the narrowing itself —
+// while every competing policy enumerates the whole commit. That scored ⌘5 at exactly its narrow numbers
+// (41%, 15/37, median 64) on a corpus with eleven more multi-file cases, and the tell was the identity.
+function appRows(id, wide) {
+  const at = join(ROOT, "perf", wide ? `reading-order-${id}-wide.json` : `reading-order-${id}.json`);
   if (!existsSync(at)) return null;
   const parsed = JSON.parse(readFileSync(at, "utf8"));
   const rows = Array.isArray(parsed) ? parsed : parsed.rows;
@@ -805,11 +810,16 @@ function appRows(id) {
   return rows.map((row) => String(row.path)).filter(Boolean);
 }
 
+// Which corpus this is comes off the data, never from a second argument. The first version took one, the
+// caller in `report` did not pass it, and the narrow app rows were folded into the wide cases: ⌘5 was scored
+// on the file list it showed for the narrowed change while every competitor enumerated the whole commit.
+// The numbers file says which build it is, so that is what decides.
 function foldInAppOrders(data) {
+  const wide = data.wide === true;
   const disagreed = [];
   let found = 0;
   for (const kase of data.cases) {
-    const order = appRows(kase.id);
+    const order = appRows(kase.id, wide);
     if (!order) continue;
     found += 1;
     if (order.join("\n") !== kase.reading.lsp.order.join("\n")) {
@@ -1019,5 +1029,8 @@ if (process.argv[1] && process.argv[1].endsWith("reading-protocol.mjs")) {
   await main();
   // node:test registers a root hook when test/helpers/dom.mjs is imported, and it prints a TAP summary on
   // exit. The table is the output of this script; exiting here keeps the two from being read as one.
-  process.exit(process.exitCode ?? 0);
+  //
+  // Through the drain, because a wide `report` captured through a pipe came back ending mid-word in the
+  // drift listing with exit 0 and no table at all. `scripts/lib/exit.mjs` says why.
+  await exitAfterFlush(process.exitCode ?? 0);
 }

@@ -3,6 +3,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { exitAfterFlush } from "./lib/exit.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -290,4 +291,4 @@ async function run() {
   return failed ? 1 : 0;
 }
 
-process.exit(await run());
+await exitAfterFlush(await run());

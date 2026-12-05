@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { exitAfterFlush } from "./lib/exit.mjs";
 import { removeWhenThisProcessEnds, scratchDirectory } from "./lib/scratch-dir.mjs";
 
 const CORPORA = {
@@ -38,14 +39,14 @@ const REPEATS = Number(process.env.CACHE_BENCH_REPEATS ?? 3);
 const [corpus, rawA, rawB] = process.argv.slice(2);
 if (!corpus || !rawA || !rawB) {
   console.error(`usage: node scripts/server-cache-bench.mjs <${Object.keys(CORPORA).join("|")}> <worktree-a> <worktree-b>`);
-  process.exit(2);
+  await exitAfterFlush(2);
 }
 const worktreeA = resolve(rawA);
 const worktreeB = resolve(rawB);
 const spec = CORPORA[corpus];
 if (!spec) {
   console.error(`no probe is written for the corpus "${corpus}"`);
-  process.exit(2);
+  await exitAfterFlush(2);
 }
 const family = spec.family;
 
@@ -244,4 +245,4 @@ report("two live servers, a cache each", apart);
 report("two live servers, one cache", together);
 if (refusedApart || refusedTogether) console.log(`refusals: a cache each ${refusedApart}, one cache ${refusedTogether}`);
 
-process.exit(misread || refusedTogether > refusedApart ? 1 : 0);
+await exitAfterFlush(misread || refusedTogether > refusedApart ? 1 : 0);

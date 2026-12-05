@@ -163,6 +163,8 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | What a reader looked at is counted in row space, and a hunk scrolled past is told from one never reached | `test/attention-telemetry.test.mjs` |
 | A reading order is measured against a reader's half-hour budget and a known defect, not against itself | `npm run review:bench` |
 | A reading protocol's regions are a file somebody can read, and the code that detects them agrees with it | `test/reading-protocol.test.mjs` |
+| A report scored against a corpus reads that corpus's own window rows, because the narrowed run's rows are close enough to the narrowing to flatter it | `test/reading-protocol.test.mjs` |
+| A script that prints its answer and then exits flushes first, and every other `process.exit` is named with the reason it need not | `test/script-exit.test.mjs` |
 | An answer about what a change might break is scored against that change's own account and the bug that followed | `test/break-oracle.test.mjs` |
 | A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
 | A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |

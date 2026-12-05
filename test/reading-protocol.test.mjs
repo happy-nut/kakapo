@@ -215,3 +215,24 @@ test("a file a policy never lists costs nothing and is never reached", () => {
   assert.equal(scoreCase(dropped, 100_000)["kakapo5 (lsp)"].hit, false,
     "and no budget ever will — this is the one miss a bigger budget cannot fix");
 });
+
+// Two corpora, two numbers files, and one of them is the narrowed condition. The report folds the real
+// window's ⌘5 rows in over the offline ranking, and which run's rows those are has to follow the numbers
+// file rather than a flag somebody remembers to pass. It did not, once: `report --wide true` read
+// `perf/reading-order-<case>.json` — the narrow window's rows — for every wide case, which scored ⌘5 on
+// something close to the narrowing itself while every competing policy walked the whole commit. The tell
+// was an identity no real measurement produces: ⌘5 came out at 41%, 15/37, median 64 in both tables, on
+// corpora with 25 and 36 multi-file cases.
+test("each numbers file declares which corpus it is, so the app's rows can be found", () => {
+  const narrow = JSON.parse(readFileSync(new URL("../perf/reading-protocol.json", import.meta.url), "utf8"));
+  const wide = JSON.parse(readFileSync(new URL("../perf/reading-protocol-wide.json", import.meta.url), "utf8"));
+  assert.equal(narrow.wide, false, "perf/reading-protocol.json is the narrowed corpus and says so");
+  assert.equal(wide.wide, true, "perf/reading-protocol-wide.json is the whole-commit corpus and says so");
+
+  // The presence before the absence: the two runs really do show different changes, so a report that read
+  // the wrong one would be reading a different set of files and not a rounding difference.
+  const byId = new Map(narrow.cases.map((kase) => [kase.id, kase]));
+  const wider = wide.cases.filter((kase) => (byId.get(kase.id)?.files.length ?? 0) < kase.files.length);
+  assert.ok(wider.length > 20,
+    `the wide build shows more files than the narrow one in ${wider.length} of ${wide.cases.length} cases`);
+});

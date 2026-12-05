@@ -4,6 +4,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { exitAfterFlush } from "./lib/exit.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -249,9 +250,9 @@ function selftest() {
 }
 
 const cmd = process.argv[2] ?? "run";
-if (cmd === "selftest") process.exit(selftest());
-else if (cmd === "run") process.exit(await run());
+if (cmd === "selftest") await exitAfterFlush(selftest());
+else if (cmd === "run") await exitAfterFlush(await run());
 else {
   process.stdout.write("usage: mermaid-smoke.mjs [run|selftest]\n");
-  process.exit(2);
+  await exitAfterFlush(2);
 }

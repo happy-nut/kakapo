@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync as write, mkdirSync } from "node:fs"
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { exitAfterFlush } from "./lib/exit.mjs";
 import { PORT, checkoutElectronPids, launchApp, portHolder, preflightPort, readyPage, sleep, stopApp }
   from "./lib/app-harness.mjs";
 
@@ -217,7 +218,7 @@ async function run() {
   return 1;
 }
 
-run().then((code) => process.exit(code), (err) => {
+run().then((code) => exitAfterFlush(code), (err) => {
   process.stderr.write(String(err && err.stack || err) + "\n");
-  process.exit(1);
+  return exitAfterFlush(1);
 });
