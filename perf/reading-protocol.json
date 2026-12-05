@@ -1,6 +1,7 @@
 {
-  "measuredAt": "2026-12-05T01:35:55.905Z",
-  "build": "eadfc400db28247d",
+  "measuredAt": "2026-12-05T02:10:38.485Z",
+  "wide": false,
+  "build": "2fab7f20b122aa8c",
   "budget": {
     "unit": "shown diff lines (added + removed), the same unit scripts/seed-corpus.mjs bands a case by",
     "headline": 400,
@@ -67,8 +68,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 1,
-          "outside": 165,
-          "callers": 195,
+          "outside": 206,
+          "callers": 236,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -87,8 +88,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 1,
-          "outside": 410,
-          "callers": 478,
+          "outside": 418,
+          "callers": 463,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -107,8 +108,8 @@
           "hunks": 5,
           "valueFlips": 0,
           "interiorHunks": 4,
-          "outside": 128,
-          "callers": 157,
+          "outside": 125,
+          "callers": 169,
           "answered": true,
           "guard": "",
           "removed": 18,
@@ -166,7 +167,7 @@
           "hunks": 4,
           "valueFlips": 0,
           "interiorHunks": 3,
-          "outside": 125,
+          "outside": 131,
           "callers": 134,
           "answered": true,
           "guard": "",
@@ -223,8 +224,8 @@
           "order": [
             "src/analysis.ts",
             "scripts/ui-text-audit.mjs",
-            "src/diff.ts",
             "src/viewer/16-semantic-peek.js",
+            "src/diff.ts",
             "scripts/copy-viewer-assets.mjs",
             "src/i18n.ts",
             "src/viewer.css"
@@ -233,46 +234,50 @@
             {
               "path": "src/analysis.ts",
               "symbol": "lineIndex",
-              "outside": 410,
-              "callers": 478,
+              "outside": 418,
+              "callers": 463,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 41010
+              "heuristic": true,
+              "weight": 41810
             },
             {
               "path": "scripts/ui-text-audit.mjs",
               "symbol": "name",
-              "outside": 165,
-              "callers": 195,
+              "outside": 206,
+              "callers": 236,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 16510
-            },
-            {
-              "path": "src/diff.ts",
-              "symbol": "base",
-              "outside": 128,
-              "callers": 157,
-              "answered": true,
-              "guard": "",
-              "removed": 18,
-              "scanned": true,
-              "weight": 12819
+              "heuristic": true,
+              "weight": 20610
             },
             {
               "path": "src/viewer/16-semantic-peek.js",
-              "symbol": "depth",
-              "outside": 125,
+              "symbol": "node",
+              "outside": 131,
               "callers": 134,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 12510
+              "heuristic": true,
+              "weight": 13110
+            },
+            {
+              "path": "src/diff.ts",
+              "symbol": "signature",
+              "outside": 125,
+              "callers": 169,
+              "answered": true,
+              "guard": "",
+              "removed": 18,
+              "scanned": true,
+              "heuristic": true,
+              "weight": 12519
             },
             {
               "path": "scripts/copy-viewer-assets.mjs",
@@ -283,6 +288,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2510
             },
             {
@@ -294,6 +300,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -305,11 +312,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 62,
-          "ms": 3903,
+          "ms": 3810,
           "busy": false
         },
         "index": {
@@ -326,13 +334,14 @@
             {
               "path": "src/viewer/16-semantic-peek.js",
               "symbol": "target",
-              "outside": 286,
-              "callers": 293,
+              "outside": 293,
+              "callers": 308,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 28610
+              "heuristic": true,
+              "weight": 29310
             },
             {
               "path": "scripts/copy-viewer-assets.mjs",
@@ -343,6 +352,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2510
             },
             {
@@ -354,6 +364,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2310
             },
             {
@@ -365,6 +376,7 @@
               "guard": "",
               "removed": 18,
               "scanned": true,
+              "heuristic": true,
               "weight": 19
             },
             {
@@ -376,6 +388,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -387,6 +400,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -398,138 +412,177 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 34,
-          "ms": 850,
+          "ms": 844,
           "busy": false
         }
       },
       "note": [],
-      "ms": 16241
+      "ms": 14296
     },
     {
-      "id": "pr189",
-      "pr": 189,
-      "band": "small",
+      "id": "pr192",
+      "pr": 192,
+      "band": "agent",
       "construction": "replay",
       "defect": "wrong",
-      "title": "One owner for the menu chords, nothing painted may move the code, and the review in the IDE",
+      "title": "0.0.5: copy and archive, a place to read the archive, and the format run instead of read",
       "shown": {
-        "files": 1,
-        "added": 33,
+        "files": 4,
+        "added": 130,
         "removed": 2,
-        "lines": 35,
-        "newFiles": 0
+        "lines": 132,
+        "newFiles": 2
       },
       "files": [
         {
-          "path": "src/viewer/08-dock.js",
+          "path": "AGENTS.md",
           "status": "modified",
-          "shown": 35,
-          "largestHunk": 27,
-          "hunks": 3,
+          "shown": 1,
+          "largestHunk": 1,
+          "hunks": 1,
           "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 22,
-          "callers": 32,
-          "answered": true,
+          "interiorHunks": 1,
+          "outside": 0,
+          "callers": 0,
+          "answered": false,
           "guard": "",
           "removed": 0,
           "scope": "production",
+          "prose": true,
+          "regions": [
+            "interior-hunk",
+            "changed-prose"
+          ]
+        },
+        {
+          "path": "test/intellij-plugin-shares-the-review.test.mjs",
+          "status": "modified",
+          "shown": 7,
+          "largestHunk": 7,
+          "hunks": 1,
+          "valueFlips": 1,
+          "interiorHunks": 1,
+          "outside": 0,
+          "callers": 0,
+          "answered": false,
+          "guard": "test/intellij-plugin-shares-the-review.test.mjs",
+          "removed": 0,
+          "scope": "test",
           "prose": false,
           "regions": [
-            "escaping-declaration",
-            "interior-hunk"
+            "changed-default",
+            "interior-hunk",
+            "changed-test"
+          ]
+        },
+        {
+          "path": "test/idea-plugin-chords.test.mjs",
+          "status": "added",
+          "shown": 54,
+          "largestHunk": 54,
+          "hunks": 1,
+          "valueFlips": 0,
+          "interiorHunks": 0,
+          "outside": 0,
+          "callers": 0,
+          "answered": false,
+          "guard": "test/idea-plugin-chords.test.mjs",
+          "removed": 0,
+          "scope": "test",
+          "prose": false,
+          "regions": [
+            "new-file",
+            "changed-test"
+          ]
+        },
+        {
+          "path": "test/idea-plugin-store.test.mjs",
+          "status": "added",
+          "shown": 70,
+          "largestHunk": 70,
+          "hunks": 1,
+          "valueFlips": 0,
+          "interiorHunks": 0,
+          "outside": 0,
+          "callers": 0,
+          "answered": false,
+          "guard": "test/idea-plugin-store.test.mjs",
+          "removed": 0,
+          "scope": "test",
+          "prose": false,
+          "regions": [
+            "new-file",
+            "changed-test"
           ]
         }
       ],
       "needles": [
         {
-          "path": "src/viewer/08-dock.js",
-          "offset": 1,
-          "text": "// The dock's ⌘A selects every card rather than the page's text, which the Edit menu's own selectAll would",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 2,
-          "text": "// take first, so the dock asks for the menu accelerators to be held. That hold is the whole window's: while",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
+          "path": "test/idea-plugin-chords.test.mjs",
           "offset": 3,
-          "text": "// it is on, ⌘V, ⌘X and ⌘Z reach nothing, because the page implements none of them. Holding it for as long",
-          "statedFile": "src/viewer/08-dock.js"
+          "text": "import { readFileSync } from \"node:fs\";",
+          "statedFile": "test/idea-plugin-chords.test.mjs"
         },
         {
-          "path": "src/viewer/08-dock.js",
+          "path": "test/idea-plugin-store.test.mjs",
           "offset": 4,
-          "text": "// as the dock is open therefore killed pasting everywhere — ⌘F's find box above all, which is where a",
-          "statedFile": "src/viewer/08-dock.js"
+          "text": "import { mkdtempSync, readFileSync, rmSync } from \"node:fs\";",
+          "statedFile": "test/idea-plugin-store.test.mjs"
         },
         {
-          "path": "src/viewer/08-dock.js",
-          "offset": 5,
-          "text": "// reader pastes what they are looking for. The dock does not take focus when it opens, so the hold cannot",
-          "statedFile": "src/viewer/08-dock.js"
+          "path": "test/idea-plugin-store.test.mjs",
+          "offset": 42,
+          "text": "assert.match(store, /fun gitDir\\(\\): Path\\?/, \"the git directory is resolved in one place\");",
+          "statedFile": "test/idea-plugin-store.test.mjs"
         },
         {
-          "path": "src/viewer/08-dock.js",
-          "offset": 6,
-          "text": "// follow the dock's own focus either; it follows the same line Quick Open draws, and lets go for exactly as",
-          "statedFile": "src/viewer/08-dock.js"
+          "path": "test/idea-plugin-store.test.mjs",
+          "offset": 43,
+          "text": "assert.match(store, /startsWith\\(\"gitdir:\"\\)/,",
+          "statedFile": "test/idea-plugin-store.test.mjs"
+        },
+        {
+          "path": "test/idea-plugin-store.test.mjs",
+          "offset": 45,
+          "text": "assert.doesNotMatch(store, /if \\(!Files\\.isDirectory\\(git\\)\\) return null/,",
+          "statedFile": "test/idea-plugin-store.test.mjs"
+        },
+        {
+          "path": "test/idea-plugin-store.test.mjs",
+          "offset": 46,
+          "text": "\"demanding a directory is what sent comments nowhere\");",
+          "statedFile": "test/idea-plugin-store.test.mjs"
         }
       ],
-      "droppedByReadingOrder": [],
+      "droppedByReadingOrder": [
+        "AGENTS.md",
+        "test/intellij-plugin-shares-the-review.test.mjs",
+        "test/idea-plugin-chords.test.mjs",
+        "test/idea-plugin-store.test.mjs"
+      ],
       "reading": {
         "lsp": {
-          "order": [
-            "src/viewer/08-dock.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "ae",
-              "outside": 22,
-              "callers": 32,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2210
-            }
-          ],
-          "calls": 15,
-          "ms": 22360,
+          "order": [],
+          "rows": [],
+          "calls": 4,
+          "ms": 87,
           "busy": false
         },
         "index": {
-          "order": [
-            "src/viewer/08-dock.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "ae",
-              "outside": 22,
-              "callers": 32,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2210
-            }
-          ],
-          "calls": 13,
-          "ms": 529,
+          "order": [],
+          "rows": [],
+          "calls": 4,
+          "ms": 84,
           "busy": false
         }
       },
       "note": [],
-      "ms": 30021
+      "ms": 5256
     },
     {
       "id": "pr184",
@@ -644,6 +697,7 @@
               "guard": "",
               "removed": 11,
               "scanned": true,
+              "heuristic": true,
               "weight": 23919
             },
             {
@@ -655,11 +709,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             }
           ],
           "calls": 25,
-          "ms": 4997,
+          "ms": 5228,
           "busy": false
         },
         "index": {
@@ -677,6 +732,7 @@
               "guard": "",
               "removed": 11,
               "scanned": true,
+              "heuristic": true,
               "weight": 23919
             },
             {
@@ -688,16 +744,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             }
           ],
           "calls": 23,
-          "ms": 533,
+          "ms": 416,
           "busy": false
         }
       },
       "note": [],
-      "ms": 19802
+      "ms": 17585
     },
     {
       "id": "pr186",
@@ -759,11 +816,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 310
             }
           ],
           "calls": 15,
-          "ms": 7075,
+          "ms": 5016,
           "busy": false
         },
         "index": {
@@ -780,16 +838,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 410
             }
           ],
           "calls": 13,
-          "ms": 317,
+          "ms": 304,
           "busy": false
         }
       },
       "note": [],
-      "ms": 14502
+      "ms": 11895
     },
     {
       "id": "pr187",
@@ -834,8 +893,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 1,
-          "outside": 125,
-          "callers": 130,
+          "outside": 124,
+          "callers": 129,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -890,13 +949,14 @@
             {
               "path": "src/viewer/13-goto.js",
               "symbol": "rows",
-              "outside": 125,
-              "callers": 130,
+              "outside": 124,
+              "callers": 129,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 12510
+              "heuristic": true,
+              "weight": 12410
             },
             {
               "path": "src/viewer.css",
@@ -907,11 +967,12 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": false,
               "weight": 11
             }
           ],
           "calls": 17,
-          "ms": 2216,
+          "ms": 1638,
           "busy": false
         },
         "index": {
@@ -929,6 +990,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 18110
             },
             {
@@ -940,114 +1002,17 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": false,
               "weight": 11
             }
           ],
           "calls": 17,
-          "ms": 676,
+          "ms": 503,
           "busy": false
         }
       },
       "note": [],
-      "ms": 16420
-    },
-    {
-      "id": "pr185",
-      "pr": 185,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "Give the Edit keys back while a caret is in a field",
-      "shown": {
-        "files": 1,
-        "added": 29,
-        "removed": 10,
-        "lines": 39,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer/08-dock.js",
-          "status": "modified",
-          "shown": 39,
-          "largestHunk": 15,
-          "hunks": 6,
-          "valueFlips": 0,
-          "interiorHunks": 5,
-          "outside": 39,
-          "callers": 41,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 22,
-          "text": "if (!dockHoldsMenu) { dockHoldsMenu = true; holdMenuShortcuts(true); }",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 28,
-          "text": "if (dockHoldsMenu) { dockHoldsMenu = false; holdMenuShortcuts(false); }",
-          "statedFile": "src/viewer/08-dock.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer/08-dock.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "openMergedView",
-              "outside": 39,
-              "callers": 41,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3910
-            }
-          ],
-          "calls": 16,
-          "ms": 11059,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer/08-dock.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "close",
-              "outside": 94,
-              "callers": 94,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 9410
-            }
-          ],
-          "calls": 9,
-          "ms": 493,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 18770
+      "ms": 11634
     },
     {
       "id": "pr183",
@@ -1072,8 +1037,8 @@
           "hunks": 7,
           "valueFlips": 0,
           "interiorHunks": 7,
-          "outside": 223,
-          "callers": 298,
+          "outside": 193,
+          "callers": 268,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -1156,13 +1121,14 @@
             {
               "path": "src/app-main.ts",
               "symbol": "options",
-              "outside": 223,
-              "callers": 298,
+              "outside": 193,
+              "callers": 268,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 22310
+              "heuristic": true,
+              "weight": 19310
             },
             {
               "path": "src/commands.ts",
@@ -1173,11 +1139,12 @@
               "guard": "",
               "removed": 2,
               "scanned": true,
+              "heuristic": true,
               "weight": 18812
             }
           ],
-          "calls": 26,
-          "ms": 16296,
+          "calls": 25,
+          "ms": 31028,
           "busy": false
         },
         "index": {
@@ -1189,13 +1156,14 @@
             {
               "path": "src/commands.ts",
               "symbol": "path",
-              "outside": 178,
-              "callers": 178,
+              "outside": 188,
+              "callers": 188,
               "answered": true,
               "guard": "",
               "removed": 2,
               "scanned": true,
-              "weight": 17812
+              "heuristic": true,
+              "weight": 18812
             },
             {
               "path": "src/app-main.ts",
@@ -1206,285 +1174,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 8810
             }
           ],
           "calls": 22,
-          "ms": 739,
+          "ms": 544,
           "busy": false
         }
       },
       "note": [],
-      "ms": 24910
-    },
-    {
-      "id": "pr182",
-      "pr": 182,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "Paste a stack trace and every frame becomes a link (⌘⇧S)",
-      "shown": {
-        "files": 2,
-        "added": 11,
-        "removed": 1,
-        "lines": 12,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/preload.cts",
-          "status": "modified",
-          "shown": 7,
-          "largestHunk": 5,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 2,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/shortcuts.ts",
-          "status": "modified",
-          "shown": 5,
-          "largestHunk": 3,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 2,
-          "outside": 27,
-          "callers": 153,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/preload.cts",
-          "offset": 3,
-          "text": "// Read, for IntelliJ's Compare with Clipboard. The renderer never gets the clipboard on its own — a",
-          "statedFile": "src/preload.cts"
-        },
-        {
-          "path": "src/preload.cts",
-          "offset": 4,
-          "text": "// file:// page cannot read it — and this is the only feature that asks, so it stays beside the write.",
-          "statedFile": "src/preload.cts"
-        },
-        {
-          "path": "src/preload.cts",
-          "offset": 6,
-          "text": "try { return clipboard.readText(); } catch { return \"\"; }",
-          "statedFile": "src/preload.cts"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/shortcuts.ts",
-            "src/preload.cts"
-          ],
-          "rows": [
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "i18n",
-              "outside": 27,
-              "callers": 153,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2710
-            },
-            {
-              "path": "src/preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 9,
-          "ms": 1173,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/preload.cts",
-            "src/shortcuts.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 6,
-          "ms": 392,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 6672
-    },
-    {
-      "id": "pr180",
-      "pr": 180,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "The usages popup branches into a call graph",
-      "shown": {
-        "files": 1,
-        "added": 32,
-        "removed": 1,
-        "lines": 33,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/diff.ts",
-          "status": "modified",
-          "shown": 33,
-          "largestHunk": 19,
-          "hunks": 3,
-          "valueFlips": 0,
-          "interiorHunks": 2,
-          "outside": 38,
-          "callers": 47,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/diff.ts",
-          "offset": 6,
-          "text": "const dot = path.lastIndexOf(\".\");",
-          "statedFile": "src/diff.ts"
-        },
-        {
-          "path": "src/diff.ts",
-          "offset": 7,
-          "text": "const ext = dot >= 0 ? path.slice(dot + 1).toLowerCase() : \"\";",
-          "statedFile": "src/diff.ts"
-        },
-        {
-          "path": "src/diff.ts",
-          "offset": 8,
-          "text": "switch (ext) {",
-          "statedFile": "src/diff.ts"
-        },
-        {
-          "path": "src/diff.ts",
-          "offset": 9,
-          "text": "case \"png\": return \"image/png\";",
-          "statedFile": "src/diff.ts"
-        },
-        {
-          "path": "src/diff.ts",
-          "offset": 11,
-          "text": "case \"jpeg\": return \"image/jpeg\";",
-          "statedFile": "src/diff.ts"
-        },
-        {
-          "path": "src/diff.ts",
-          "offset": 12,
-          "text": "case \"gif\": return \"image/gif\";",
-          "statedFile": "src/diff.ts"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/diff.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/diff.ts",
-              "symbol": "base",
-              "outside": 38,
-              "callers": 47,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3810
-            }
-          ],
-          "calls": 15,
-          "ms": 3217,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/diff.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/diff.ts",
-              "symbol": "ext",
-              "outside": 6,
-              "callers": 7,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 610
-            }
-          ],
-          "calls": 11,
-          "ms": 199,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 6693
+      "ms": 37799
     },
     {
       "id": "pr178",
@@ -1545,11 +1245,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 2,
-          "ms": 294,
+          "ms": 397,
           "busy": false
         },
         "index": {
@@ -1566,16 +1267,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 2,
-          "ms": 293,
+          "ms": 284,
           "busy": false
         }
       },
       "note": [],
-      "ms": 7080
+      "ms": 6504
     },
     {
       "id": "pr177",
@@ -1752,6 +1454,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 13910
             },
             {
@@ -1763,6 +1466,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2510
             },
             {
@@ -1774,6 +1478,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 210
             },
             {
@@ -1785,6 +1490,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 110
             },
             {
@@ -1796,11 +1502,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 43,
-          "ms": 4099,
+          "ms": 3168,
           "busy": false
         },
         "index": {
@@ -1821,6 +1528,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3610
             },
             {
@@ -1832,6 +1540,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -1843,6 +1552,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -1854,6 +1564,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -1865,16 +1576,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 23,
-          "ms": 668,
+          "ms": 581,
           "busy": false
         }
       },
       "note": [],
-      "ms": 16922
+      "ms": 14133
     },
     {
       "id": "pr175",
@@ -1960,11 +1672,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             }
           ],
           "calls": 15,
-          "ms": 4289,
+          "ms": 3855,
           "busy": false
         },
         "index": {
@@ -1981,16 +1694,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             }
           ],
           "calls": 13,
-          "ms": 305,
+          "ms": 296,
           "busy": false
         }
       },
       "note": [],
-      "ms": 11549
+      "ms": 9511
     },
     {
       "id": "pr174",
@@ -2015,8 +1729,8 @@
           "hunks": 9,
           "valueFlips": 0,
           "interiorHunks": 9,
-          "outside": 256,
-          "callers": 345,
+          "outside": 326,
+          "callers": 341,
           "answered": true,
           "guard": "",
           "removed": 17,
@@ -2077,8 +1791,8 @@
           "hunks": 2,
           "valueFlips": 0,
           "interiorHunks": 2,
-          "outside": 96,
-          "callers": 116,
+          "outside": 95,
+          "callers": 115,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -2097,8 +1811,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 0,
-          "outside": 249,
-          "callers": 281,
+          "outside": 263,
+          "callers": 268,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -2162,35 +1876,38 @@
             {
               "path": "src/app-main.ts",
               "symbol": "error",
-              "outside": 256,
-              "callers": 345,
+              "outside": 326,
+              "callers": 341,
               "answered": true,
               "guard": "",
               "removed": 17,
               "scanned": true,
-              "weight": 25619
+              "heuristic": true,
+              "weight": 32619
             },
             {
               "path": "src/github-pr.ts",
               "symbol": "number",
-              "outside": 249,
-              "callers": 281,
+              "outside": 263,
+              "callers": 268,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 24910
+              "heuristic": true,
+              "weight": 26310
             },
             {
               "path": "src/viewer/13-goto.js",
               "symbol": "input",
-              "outside": 96,
-              "callers": 116,
+              "outside": 95,
+              "callers": 115,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 9610
+              "heuristic": true,
+              "weight": 9510
             },
             {
               "path": "src/i18n.ts",
@@ -2201,6 +1918,7 @@
               "guard": "",
               "removed": 2,
               "scanned": true,
+              "heuristic": true,
               "weight": 1312
             },
             {
@@ -2212,11 +1930,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 43,
-          "ms": 14337,
+          "ms": 19409,
           "busy": false
         },
         "index": {
@@ -2231,35 +1950,38 @@
             {
               "path": "src/github-pr.ts",
               "symbol": "number",
-              "outside": 304,
-              "callers": 316,
+              "outside": 284,
+              "callers": 289,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 30410
+              "heuristic": true,
+              "weight": 28410
             },
             {
               "path": "src/app-main.ts",
               "symbol": "root",
-              "outside": 234,
-              "callers": 277,
+              "outside": 208,
+              "callers": 245,
               "answered": true,
               "guard": "",
               "removed": 17,
               "scanned": true,
-              "weight": 23419
+              "heuristic": true,
+              "weight": 20819
             },
             {
               "path": "src/viewer/13-goto.js",
               "symbol": "input",
-              "outside": 94,
-              "callers": 114,
+              "outside": 101,
+              "callers": 121,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 9410
+              "heuristic": true,
+              "weight": 10110
             },
             {
               "path": "src/i18n.ts",
@@ -2270,6 +1992,7 @@
               "guard": "",
               "removed": 2,
               "scanned": true,
+              "heuristic": true,
               "weight": 1312
             },
             {
@@ -2281,16 +2004,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 42,
-          "ms": 1910,
+          "ms": 1317,
           "busy": false
         }
       },
       "note": [],
-      "ms": 32773
+      "ms": 33730
     },
     {
       "id": "pr171",
@@ -2401,6 +2125,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -2412,11 +2137,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 25,
-          "ms": 25040,
+          "ms": 17803,
           "busy": false
         },
         "index": {
@@ -2434,6 +2160,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -2445,157 +2172,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 18,
-          "ms": 642,
+          "ms": 509,
           "busy": false
         }
       },
       "note": [],
-      "ms": 33400
-    },
-    {
-      "id": "pr168",
-      "pr": 168,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "a statement keyword was read as a method of that name",
-      "shown": {
-        "files": 2,
-        "added": 32,
-        "removed": 5,
-        "lines": 37,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/analysis-index.ts",
-          "status": "modified",
-          "shown": 24,
-          "largestHunk": 16,
-          "hunks": 3,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 247,
-          "callers": 274,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/15-semantic-navigation.js",
-          "status": "modified",
-          "shown": 13,
-          "largestHunk": 13,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 0,
-          "callers": 1,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/analysis-index.ts",
-          "offset": 9,
-          "text": "const DECLARATION_PATTERNS: Array<{ kind: string; re: RegExp; extensions?: Set<string> }> = [",
-          "statedFile": "src/analysis-index.ts"
-        },
-        {
-          "path": "src/viewer/15-semantic-navigation.js",
-          "offset": 11,
-          "text": "const forFile = RETURN_TYPE_BEFORE_NAME_EXTENSIONS.test(file.path) ? withReturnType : matchers;",
-          "statedFile": "src/viewer/15-semantic-navigation.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/analysis-index.ts",
-            "src/viewer/15-semantic-navigation.js"
-          ],
-          "rows": [
-            {
-              "path": "src/analysis-index.ts",
-              "symbol": "kind",
-              "outside": 247,
-              "callers": 274,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 24710
-            },
-            {
-              "path": "src/viewer/15-semantic-navigation.js",
-              "symbol": "RETURN_TYPE_BEFORE_NAME",
-              "outside": 0,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 23,
-          "ms": 5413,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/analysis-index.ts",
-            "src/viewer/15-semantic-navigation.js"
-          ],
-          "rows": [
-            {
-              "path": "src/analysis-index.ts",
-              "symbol": "record",
-              "outside": 293,
-              "callers": 315,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 29310
-            },
-            {
-              "path": "src/viewer/15-semantic-navigation.js",
-              "symbol": "RETURN_TYPE_BEFORE_NAME",
-              "outside": 0,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 20,
-          "ms": 713,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 12538
+      "ms": 23464
     },
     {
       "id": "pr166",
@@ -2669,11 +2256,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2210
             }
           ],
           "calls": 15,
-          "ms": 1772,
+          "ms": 1407,
           "busy": false
         },
         "index": {
@@ -2690,16 +2278,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 13,
-          "ms": 594,
+          "ms": 390,
           "busy": false
         }
       },
       "note": [],
-      "ms": 7837
+      "ms": 5729
     },
     {
       "id": "pr164",
@@ -2767,11 +2356,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 6110
             }
           ],
           "calls": 15,
-          "ms": 3622,
+          "ms": 2448,
           "busy": false
         },
         "index": {
@@ -2788,16 +2378,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 6810
             }
           ],
           "calls": 13,
-          "ms": 604,
+          "ms": 490,
           "busy": false
         }
       },
       "note": [],
-      "ms": 12365
+      "ms": 7931
     },
     {
       "id": "pr163",
@@ -2865,11 +2456,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 16810
             }
           ],
           "calls": 15,
-          "ms": 4526,
+          "ms": 2607,
           "busy": false
         },
         "index": {
@@ -2880,22 +2472,23 @@
             {
               "path": "src/analysis-index.ts",
               "symbol": "path",
-              "outside": 167,
-              "callers": 167,
+              "outside": 168,
+              "callers": 168,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 16710
+              "heuristic": true,
+              "weight": 16810
             }
           ],
           "calls": 13,
-          "ms": 498,
+          "ms": 407,
           "busy": false
         }
       },
       "note": [],
-      "ms": 11659
+      "ms": 7263
     },
     {
       "id": "pr161",
@@ -2940,8 +2533,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 0,
-          "outside": 57,
-          "callers": 65,
+          "outside": 44,
+          "callers": 52,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -2984,13 +2577,14 @@
             {
               "path": "src/review-bodies.ts",
               "symbol": "file",
-              "outside": 57,
-              "callers": 65,
+              "outside": 44,
+              "callers": 52,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 5710
+              "heuristic": true,
+              "weight": 4410
             },
             {
               "path": "src/diff.ts",
@@ -3001,11 +2595,12 @@
               "guard": "",
               "removed": 5,
               "scanned": true,
+              "heuristic": false,
               "weight": 15
             }
           ],
           "calls": 17,
-          "ms": 31113,
+          "ms": 7641,
           "busy": false
         },
         "index": {
@@ -3023,6 +2618,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 15510
             },
             {
@@ -3034,16 +2630,17 @@
               "guard": "",
               "removed": 5,
               "scanned": true,
+              "heuristic": false,
               "weight": 15
             }
           ],
           "calls": 17,
-          "ms": 645,
+          "ms": 494,
           "busy": false
         }
       },
       "note": [],
-      "ms": 43702
+      "ms": 12408
     },
     {
       "id": "pr160",
@@ -3088,8 +2685,8 @@
           "hunks": 4,
           "valueFlips": 0,
           "interiorHunks": 3,
-          "outside": 199,
-          "callers": 292,
+          "outside": 228,
+          "callers": 321,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -3165,11 +2762,23 @@
       "reading": {
         "lsp": {
           "order": [
-            "src/lsp.ts",
             "src/app-main.ts",
+            "src/lsp.ts",
             "src/analysis.ts"
           ],
           "rows": [
+            {
+              "path": "src/app-main.ts",
+              "symbol": "root",
+              "outside": 228,
+              "callers": 321,
+              "answered": true,
+              "guard": "",
+              "removed": 0,
+              "scanned": true,
+              "heuristic": true,
+              "weight": 22810
+            },
             {
               "path": "src/lsp.ts",
               "symbol": "value",
@@ -3179,18 +2788,8 @@
               "guard": "",
               "removed": 11,
               "scanned": true,
+              "heuristic": true,
               "weight": 22219
-            },
-            {
-              "path": "src/app-main.ts",
-              "symbol": "root",
-              "outside": 199,
-              "callers": 292,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 19910
             },
             {
               "path": "src/analysis.ts",
@@ -3201,31 +2800,21 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3410
             }
           ],
-          "calls": 32,
-          "ms": 19032,
+          "calls": 35,
+          "ms": 12044,
           "busy": false
         },
         "index": {
           "order": [
-            "src/app-main.ts",
             "src/lsp.ts",
+            "src/app-main.ts",
             "src/analysis.ts"
           ],
           "rows": [
-            {
-              "path": "src/app-main.ts",
-              "symbol": "root",
-              "outside": 266,
-              "callers": 325,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 26610
-            },
             {
               "path": "src/lsp.ts",
               "symbol": "value",
@@ -3235,7 +2824,20 @@
               "guard": "",
               "removed": 11,
               "scanned": true,
+              "heuristic": true,
               "weight": 22219
+            },
+            {
+              "path": "src/app-main.ts",
+              "symbol": "root",
+              "outside": 212,
+              "callers": 305,
+              "answered": true,
+              "guard": "",
+              "removed": 0,
+              "scanned": true,
+              "heuristic": true,
+              "weight": 21210
             },
             {
               "path": "src/analysis.ts",
@@ -3246,16 +2848,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3410
             }
           ],
           "calls": 31,
-          "ms": 880,
+          "ms": 514,
           "busy": false
         }
       },
       "note": [],
-      "ms": 49000
+      "ms": 22221
     },
     {
       "id": "pr156",
@@ -3300,8 +2903,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 0,
-          "outside": 284,
-          "callers": 294,
+          "outside": 281,
+          "callers": 303,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -3362,13 +2965,14 @@
             {
               "path": "src/viewer/15-semantic-navigation.js",
               "symbol": "match",
-              "outside": 284,
-              "callers": 294,
+              "outside": 281,
+              "callers": 303,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 28410
+              "heuristic": true,
+              "weight": 28110
             },
             {
               "path": "src/analysis-index.ts",
@@ -3379,11 +2983,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 21910
             }
           ],
           "calls": 25,
-          "ms": 11875,
+          "ms": 3038,
           "busy": false
         },
         "index": {
@@ -3395,13 +3000,14 @@
             {
               "path": "src/viewer/15-semantic-navigation.js",
               "symbol": "match",
-              "outside": 286,
-              "callers": 308,
+              "outside": 274,
+              "callers": 296,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 28610
+              "heuristic": true,
+              "weight": 27410
             },
             {
               "path": "src/analysis-index.ts",
@@ -3412,16 +3018,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 610
             }
           ],
           "calls": 23,
-          "ms": 876,
+          "ms": 395,
           "busy": false
         }
       },
       "note": [],
-      "ms": 37459
+      "ms": 9471
     },
     {
       "id": "pr155",
@@ -3555,6 +3162,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 5910
             },
             {
@@ -3566,6 +3174,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1610
             },
             {
@@ -3577,11 +3186,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1510
             }
           ],
           "calls": 31,
-          "ms": 17815,
+          "ms": 10093,
           "busy": false
         },
         "index": {
@@ -3594,13 +3204,14 @@
             {
               "path": "src/lsp.ts",
               "symbol": "result",
-              "outside": 126,
-              "callers": 168,
+              "outside": 170,
+              "callers": 210,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 12610
+              "heuristic": true,
+              "weight": 17010
             },
             {
               "path": "src/viewer/10-source-view.js",
@@ -3611,6 +3222,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 5910
             },
             {
@@ -3622,133 +3234,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1510
             }
           ],
           "calls": 30,
-          "ms": 1077,
+          "ms": 862,
           "busy": false
         }
       },
       "note": [],
-      "ms": 28595
-    },
-    {
-      "id": "pr152",
-      "pr": 152,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "chore(lsp): bump the Kotlin language server to 271.2085.0",
-      "shown": {
-        "files": 1,
-        "added": 35,
-        "removed": 7,
-        "lines": 42,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "status": "modified",
-          "shown": 42,
-          "largestHunk": 30,
-          "hunks": 2,
-          "valueFlips": 3,
-          "interiorHunks": 2,
-          "outside": 37,
-          "callers": 39,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "changed-default",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "offset": 4,
-          "text": "// 2026-09-16, 263.4702.0 (2026-09-13) by 2026-10-16, 263.6379.0 (2026-10-03) by 2026-11-01 — four to",
-          "statedFile": "scripts/install-language-servers.mjs"
-        },
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "offset": 5,
-          "text": "// seven weeks, so expect to bump this a few times a year rather than once. The expired binary exits 7",
-          "statedFile": "scripts/install-language-servers.mjs"
-        },
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "offset": 8,
-          "text": "kotlin: \"263.7084.0\",",
-          "statedFile": "scripts/install-language-servers.mjs"
-        },
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "offset": 29,
-          "text": "\"darwin-x64\": [\"kotlin-server-263.7084.0.sit\", \"b29c393a5e541153d03d626e7946268437e358a667a5f914a126dbb4007664b1\"],",
-          "statedFile": "scripts/install-language-servers.mjs"
-        },
-        {
-          "path": "scripts/install-language-servers.mjs",
-          "offset": 30,
-          "text": "\"darwin-arm64\": [\"kotlin-server-263.7084.0-aarch64.sit\", \"b403bf8a54bd458e3ba6731cf8abb3340be08b439c03576dfc02b13faf3694b8\"],",
-          "statedFile": "scripts/install-language-servers.mjs"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "scripts/install-language-servers.mjs"
-          ],
-          "rows": [
-            {
-              "path": "scripts/install-language-servers.mjs",
-              "symbol": "marker",
-              "outside": 37,
-              "callers": 39,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3710
-            }
-          ],
-          "calls": 15,
-          "ms": 6602,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "scripts/install-language-servers.mjs"
-          ],
-          "rows": [
-            {
-              "path": "scripts/install-language-servers.mjs",
-              "symbol": "marker",
-              "outside": 37,
-              "callers": 39,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3710
-            }
-          ],
-          "calls": 10,
-          "ms": 614,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 14759
+      "ms": 16935
     },
     {
       "id": "pr153",
@@ -3829,11 +3325,12 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 111
             }
           ],
           "calls": 15,
-          "ms": 27526,
+          "ms": 16404,
           "busy": false
         },
         "index": {
@@ -3850,1674 +3347,17 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 111
             }
           ],
           "calls": 15,
-          "ms": 552,
+          "ms": 294,
           "busy": false
         }
       },
       "note": [],
-      "ms": 35798
-    },
-    {
-      "id": "pr151",
-      "pr": 151,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(layout): a narrow window's file tree is as tall as the tree, not a third of the window",
-      "shown": {
-        "files": 1,
-        "added": 5,
-        "removed": 1,
-        "lines": 6,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer.css",
-          "status": "modified",
-          "shown": 6,
-          "largestHunk": 6,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer.css",
-          "offset": 5,
-          "text": "does in the wide layout; it is the same .sidebar-scroll. */",
-          "statedFile": "src/viewer.css"
-        },
-        {
-          "path": "src/viewer.css",
-          "offset": 6,
-          "text": ".sidebar { grid-row: 2; grid-column: 1; height: 35vh; border-right: 0; border-bottom: 1px solid var(--border); }",
-          "statedFile": "src/viewer.css"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 2,
-          "ms": 412,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 2,
-          "ms": 403,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 7003
-    },
-    {
-      "id": "pr149",
-      "pr": 149,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(comments): a handed-over comment reads as what was written, and comes back where it came from",
-      "shown": {
-        "files": 1,
-        "added": 68,
-        "removed": 3,
-        "lines": 71,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer/07-comments.js",
-          "status": "modified",
-          "shown": 71,
-          "largestHunk": 33,
-          "hunks": 4,
-          "valueFlips": 0,
-          "interiorHunks": 4,
-          "outside": 71,
-          "callers": 80,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/07-comments.js",
-          "offset": 55,
-          "text": "+ escapeHtml(t('archive.restore')) + '\">'",
-          "statedFile": "src/viewer/07-comments.js"
-        },
-        {
-          "path": "src/viewer/07-comments.js",
-          "offset": 57,
-          "text": "+ '<span class=\"archive-text\">' + escapeHtml(String(c.text || '').replace(/\\s+/g, ' ').slice(0, 90)) + '</span>'",
-          "statedFile": "src/viewer/07-comments.js"
-        },
-        {
-          "path": "src/viewer/07-comments.js",
-          "offset": 66,
-          "text": "// Put the reviewer where the comment is, since bringing it back is a decision to look at it again.",
-          "statedFile": "src/viewer/07-comments.js"
-        },
-        {
-          "path": "src/viewer/07-comments.js",
-          "offset": 67,
-          "text": "var back = reviewComments.filter(function (c) { return c.seq === seq; })[0];",
-          "statedFile": "src/viewer/07-comments.js"
-        },
-        {
-          "path": "src/viewer/07-comments.js",
-          "offset": 68,
-          "text": "if (back && back.path) openSourceAt(back.path, Math.max(0, back.line - 1), 0);",
-          "statedFile": "src/viewer/07-comments.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer/07-comments.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/07-comments.js",
-              "symbol": "records",
-              "outside": 71,
-              "callers": 80,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 7110
-            }
-          ],
-          "calls": 16,
-          "ms": 36386,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer/07-comments.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/07-comments.js",
-              "symbol": "panel",
-              "outside": 98,
-              "callers": 102,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 9810
-            }
-          ],
-          "calls": 15,
-          "ms": 607,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 45666
-    },
-    {
-      "id": "pr148",
-      "pr": 148,
-      "band": "huge",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "Seven open PRs land together: endpoints, Go to Declaration, a restarted language server, and a copy that keeps its blank lines",
-      "shown": {
-        "files": 11,
-        "added": 1880,
-        "removed": 17,
-        "lines": 1897,
-        "newFiles": 2
-      },
-      "files": [
-        {
-          "path": "scripts/copy-viewer-assets.mjs",
-          "status": "modified",
-          "shown": 2,
-          "largestHunk": 2,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 1,
-          "callers": 3,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/analysis.ts",
-          "status": "modified",
-          "shown": 286,
-          "largestHunk": 245,
-          "hunks": 4,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 75,
-          "callers": 143,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/i18n.ts",
-          "status": "modified",
-          "shown": 96,
-          "largestHunk": 27,
-          "hunks": 8,
-          "valueFlips": 0,
-          "interiorHunks": 8,
-          "outside": 0,
-          "callers": 0,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/lsp.ts",
-          "status": "modified",
-          "shown": 226,
-          "largestHunk": 97,
-          "hunks": 6,
-          "valueFlips": 0,
-          "interiorHunks": 5,
-          "outside": 151,
-          "callers": 220,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/shortcuts.ts",
-          "status": "modified",
-          "shown": 38,
-          "largestHunk": 29,
-          "hunks": 3,
-          "valueFlips": 2,
-          "interiorHunks": 3,
-          "outside": 26,
-          "callers": 108,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/03-quick-open.js",
-          "status": "modified",
-          "shown": 50,
-          "largestHunk": 24,
-          "hunks": 5,
-          "valueFlips": 0,
-          "interiorHunks": 5,
-          "outside": 33,
-          "callers": 115,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/05-keymap.js",
-          "status": "modified",
-          "shown": 40,
-          "largestHunk": 40,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 6,
-          "callers": 8,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "status": "modified",
-          "shown": 39,
-          "largestHunk": 30,
-          "hunks": 3,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 72,
-          "callers": 97,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/15-semantic-navigation.js",
-          "status": "modified",
-          "shown": 4,
-          "largestHunk": 4,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 63,
-          "callers": 80,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "status": "added",
-          "shown": 343,
-          "largestHunk": 343,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 39,
-          "callers": 41,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        },
-        {
-          "path": "src/viewer/16-structure.js",
-          "status": "added",
-          "shown": 773,
-          "largestHunk": 773,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 0,
-          "callers": 4,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "new-file"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 17,
-          "text": "import { execFileSync, spawn } from \"node:child_process\";",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 18,
-          "text": "import { mkdtempSync, mkdirSync, rmSync, writeFileSync as write, writeFileSync } from \"node:fs\";",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 21,
-          "text": "import { fileURLToPath } from \"node:url\";",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 23,
-          "text": "const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 25,
-          "text": "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 27,
-          "text": "function checkoutElectronPids() {",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/lsp.ts",
-            "src/analysis.ts",
-            "src/viewer/11-render-http.js",
-            "src/viewer/15-semantic-navigation.js",
-            "scripts/navigation-smoke.mjs",
-            "src/viewer/03-quick-open.js",
-            "src/shortcuts.ts",
-            "src/viewer/05-keymap.js",
-            "scripts/copy-viewer-assets.mjs",
-            "src/i18n.ts",
-            "src/viewer/16-structure.js"
-          ],
-          "rows": [
-            {
-              "path": "src/lsp.ts",
-              "symbol": "result",
-              "outside": 151,
-              "callers": 220,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 15110
-            },
-            {
-              "path": "src/analysis.ts",
-              "symbol": "locations",
-              "outside": 75,
-              "callers": 143,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 7510
-            },
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "rows",
-              "outside": 72,
-              "callers": 97,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 7210
-            },
-            {
-              "path": "src/viewer/15-semantic-navigation.js",
-              "symbol": "key",
-              "outside": 63,
-              "callers": 80,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 6310
-            },
-            {
-              "path": "scripts/navigation-smoke.mjs",
-              "symbol": "encoding",
-              "outside": 39,
-              "callers": 41,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3910
-            },
-            {
-              "path": "src/viewer/03-quick-open.js",
-              "symbol": "query",
-              "outside": 33,
-              "callers": 115,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3310
-            },
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "i18n",
-              "outside": 26,
-              "callers": 108,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2610
-            },
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "SHORTCUT_ACTIONS",
-              "outside": 6,
-              "callers": 8,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 610
-            },
-            {
-              "path": "scripts/copy-viewer-assets.mjs",
-              "symbol": "VIEWER_SLICES",
-              "outside": 1,
-              "callers": 3,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 110
-            },
-            {
-              "path": "src/i18n.ts",
-              "symbol": "\"monaco.typeNotFound\"",
-              "outside": 0,
-              "callers": 0,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/16-structure.js",
-              "symbol": "structureCache",
-              "outside": 0,
-              "callers": 4,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 101,
-          "ms": 5275,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/lsp.ts",
-            "src/viewer/11-render-http.js",
-            "scripts/navigation-smoke.mjs",
-            "src/analysis.ts",
-            "src/viewer/03-quick-open.js",
-            "scripts/copy-viewer-assets.mjs",
-            "src/i18n.ts",
-            "src/shortcuts.ts",
-            "src/viewer/05-keymap.js",
-            "src/viewer/15-semantic-navigation.js",
-            "src/viewer/16-structure.js"
-          ],
-          "rows": [
-            {
-              "path": "src/lsp.ts",
-              "symbol": "result",
-              "outside": 142,
-              "callers": 206,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 14210
-            },
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "rows",
-              "outside": 67,
-              "callers": 82,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 6710
-            },
-            {
-              "path": "scripts/navigation-smoke.mjs",
-              "symbol": "git",
-              "outside": 59,
-              "callers": 64,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 5910
-            },
-            {
-              "path": "src/analysis.ts",
-              "symbol": "index",
-              "outside": 56,
-              "callers": 86,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 5610
-            },
-            {
-              "path": "src/viewer/03-quick-open.js",
-              "symbol": "query",
-              "outside": 36,
-              "callers": 63,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3610
-            },
-            {
-              "path": "scripts/copy-viewer-assets.mjs",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/i18n.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/15-semantic-navigation.js",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/16-structure.js",
-              "symbol": "structureCache",
-              "outside": 0,
-              "callers": 4,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 68,
-          "ms": 1573,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 35714
-    },
-    {
-      "id": "pr140",
-      "pr": 140,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(compare): say the revision is gone, instead of blaming every file for it",
-      "shown": {
-        "files": 1,
-        "added": 1,
-        "removed": 1,
-        "lines": 2,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/types.ts",
-          "status": "modified",
-          "shown": 2,
-          "largestHunk": 2,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 38,
-          "callers": 42,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/types.ts",
-          "offset": 2,
-          "text": "skippedKind?: \"missing\" | \"missingRevision\" | \"imageLarge\" | \"binary\" | \"large\" | \"budget\" | \"notFile\" | \"unreadable\";",
-          "statedFile": "src/types.ts"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/types.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/types.ts",
-              "symbol": "SourceFile",
-              "outside": 38,
-              "callers": 42,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3810
-            }
-          ],
-          "calls": 8,
-          "ms": 2008,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/types.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/types.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 5,
-          "ms": 416,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 8403
-    },
-    {
-      "id": "pr139",
-      "pr": 139,
-      "band": "huge",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "Search Everywhere, IntelliJ's name matcher, Extend Selection — and the offset bugs they found",
-      "shown": {
-        "files": 10,
-        "added": 1698,
-        "removed": 12,
-        "lines": 1710,
-        "newFiles": 2
-      },
-      "files": [
-        {
-          "path": "scripts/copy-viewer-assets.mjs",
-          "status": "modified",
-          "shown": 2,
-          "largestHunk": 2,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 1,
-          "callers": 3,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/analysis.ts",
-          "status": "modified",
-          "shown": 286,
-          "largestHunk": 245,
-          "hunks": 4,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 89,
-          "callers": 96,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/i18n.ts",
-          "status": "modified",
-          "shown": 96,
-          "largestHunk": 27,
-          "hunks": 8,
-          "valueFlips": 0,
-          "interiorHunks": 8,
-          "outside": 0,
-          "callers": 0,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/shortcuts.ts",
-          "status": "modified",
-          "shown": 38,
-          "largestHunk": 29,
-          "hunks": 3,
-          "valueFlips": 2,
-          "interiorHunks": 3,
-          "outside": 26,
-          "callers": 108,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer.css",
-          "status": "modified",
-          "shown": 49,
-          "largestHunk": 49,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/00-shortcuts.js",
-          "status": "modified",
-          "shown": 33,
-          "largestHunk": 33,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 36,
-          "callers": 42,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/03-quick-open.js",
-          "status": "modified",
-          "shown": 50,
-          "largestHunk": 24,
-          "hunks": 5,
-          "valueFlips": 0,
-          "interiorHunks": 5,
-          "outside": 40,
-          "callers": 113,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/05-keymap.js",
-          "status": "modified",
-          "shown": 40,
-          "largestHunk": 40,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 6,
-          "callers": 8,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "status": "added",
-          "shown": 343,
-          "largestHunk": 343,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 40,
-          "callers": 41,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        },
-        {
-          "path": "src/viewer/16-structure.js",
-          "status": "added",
-          "shown": 773,
-          "largestHunk": 773,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 0,
-          "callers": 4,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "new-file"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 230,
-          "text": "// ---- ⌥↓ / ⌥↑: step by symbol ------------------------------------------------------------------",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 232,
-          "text": "await page.key(\"ArrowDown\", \"ArrowDown\", 40, 1);",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 232,
-          "text": "await page.key(\"ArrowDown\", \"ArrowDown\", 40, 1);",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 236,
-          "text": "await page.key(\"ArrowUp\", \"ArrowUp\", 38, 1);",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 238,
-          "text": "check(\"⌥↓ steps to the next symbol, ⌥↑ back\", downOnce !== downTwice && backUp === downOnce,",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        },
-        {
-          "path": "scripts/navigation-smoke.mjs",
-          "offset": 303,
-          "text": "// ---- ⌘⌥H: the call hierarchy, from the real server -------------------------------------------",
-          "statedFile": "scripts/navigation-smoke.mjs"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/analysis.ts",
-            "scripts/navigation-smoke.mjs",
-            "src/viewer/03-quick-open.js",
-            "src/viewer/00-shortcuts.js",
-            "src/shortcuts.ts",
-            "src/viewer/05-keymap.js",
-            "scripts/copy-viewer-assets.mjs",
-            "src/i18n.ts",
-            "src/viewer.css",
-            "src/viewer/16-structure.js"
-          ],
-          "rows": [
-            {
-              "path": "src/analysis.ts",
-              "symbol": "method",
-              "outside": 89,
-              "callers": 96,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 8910
-            },
-            {
-              "path": "scripts/navigation-smoke.mjs",
-              "symbol": "encoding",
-              "outside": 40,
-              "callers": 41,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 4010
-            },
-            {
-              "path": "src/viewer/03-quick-open.js",
-              "symbol": "query",
-              "outside": 40,
-              "callers": 113,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 4010
-            },
-            {
-              "path": "src/viewer/00-shortcuts.js",
-              "symbol": "now",
-              "outside": 36,
-              "callers": 42,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3610
-            },
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "i18n",
-              "outside": 26,
-              "callers": 108,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2610
-            },
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "SHORTCUT_ACTIONS",
-              "outside": 6,
-              "callers": 8,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 610
-            },
-            {
-              "path": "scripts/copy-viewer-assets.mjs",
-              "symbol": "VIEWER_SLICES",
-              "outside": 1,
-              "callers": 3,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 110
-            },
-            {
-              "path": "src/i18n.ts",
-              "symbol": "\"monaco.typeNotFound\"",
-              "outside": 0,
-              "callers": 0,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/16-structure.js",
-              "symbol": "structureCache",
-              "outside": 0,
-              "callers": 4,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 90,
-          "ms": 4797,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/analysis.ts",
-            "scripts/navigation-smoke.mjs",
-            "src/viewer/03-quick-open.js",
-            "src/viewer/00-shortcuts.js",
-            "scripts/copy-viewer-assets.mjs",
-            "src/i18n.ts",
-            "src/shortcuts.ts",
-            "src/viewer.css",
-            "src/viewer/05-keymap.js",
-            "src/viewer/16-structure.js"
-          ],
-          "rows": [
-            {
-              "path": "src/analysis.ts",
-              "symbol": "index",
-              "outside": 71,
-              "callers": 101,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 7110
-            },
-            {
-              "path": "scripts/navigation-smoke.mjs",
-              "symbol": "git",
-              "outside": 54,
-              "callers": 54,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 5410
-            },
-            {
-              "path": "src/viewer/03-quick-open.js",
-              "symbol": "query",
-              "outside": 50,
-              "callers": 110,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 5010
-            },
-            {
-              "path": "src/viewer/00-shortcuts.js",
-              "symbol": "now",
-              "outside": 41,
-              "callers": 45,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 4110
-            },
-            {
-              "path": "scripts/copy-viewer-assets.mjs",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/i18n.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/shortcuts.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/viewer/16-structure.js",
-              "symbol": "structureCache",
-              "outside": 0,
-              "callers": 4,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 59,
-          "ms": 1450,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 33090
-    },
-    {
-      "id": "pr138",
-      "pr": 138,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "perf(viewer): stop a caret move from relaying out the whole table",
-      "shown": {
-        "files": 1,
-        "added": 6,
-        "removed": 1,
-        "lines": 7,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer/10-source-view.js",
-          "status": "modified",
-          "shown": 7,
-          "largestHunk": 6,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 2,
-          "outside": 9,
-          "callers": 10,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 3,
-          "text": "// While a big file is still filling in (renderSourceTable), the authoritative row order is the model, not",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 4,
-          "text": "// the DOM — asking the DOM would step only within the painted window. It is also the cheaper answer: this",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 5,
-          "text": "// runs on every arrow key, and scanning every row of a 30k-line file to move one line never made sense.",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 6,
-          "text": "var model = typeof sourceFill !== 'undefined' && sourceFill ? sourceFill.rowStarts : null;",
-          "statedFile": "src/viewer/10-source-view.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer/10-source-view.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "model",
-              "outside": 9,
-              "callers": 10,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 910
-            }
-          ],
-          "calls": 12,
-          "ms": 23569,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer/10-source-view.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "model",
-              "outside": 9,
-              "callers": 10,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 910
-            }
-          ],
-          "calls": 9,
-          "ms": 442,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 29587
-    },
-    {
-      "id": "pr137",
-      "pr": 137,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "perf(viewer): a caret move costs what moved, not what the file holds",
-      "shown": {
-        "files": 2,
-        "added": 57,
-        "removed": 7,
-        "lines": 64,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer/10-source-view.js",
-          "status": "modified",
-          "shown": 3,
-          "largestHunk": 3,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 77,
-          "callers": 88,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "status": "modified",
-          "shown": 61,
-          "largestHunk": 61,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 83,
-          "callers": 84,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 1,
-          "text": "// A big file builds its rows as the reader reaches them, so the line a jump names may not exist yet.",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 2,
-          "text": "// Every \"go to this line\" in the app ends up here, which makes this the one place that has to build it.",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "offset": 3,
-          "text": "buildSourceRowFor(boundedLine);",
-          "statedFile": "src/viewer/10-source-view.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 10,
-          "text": "// The row a reader is being SENT to, built if it is not there yet. Rows below the window arrive as the",
-          "statedFile": "src/viewer/11-render-http.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 11,
-          "text": "// reader reaches them, so a jump — a definition, a comment, Go to line — can name one that does not exist.",
-          "statedFile": "src/viewer/11-render-http.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 12,
-          "text": "// Every such jump passes through setSourceCursor, which is the one place that has to make it exist, and",
-          "statedFile": "src/viewer/11-render-http.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer/11-render-http.js",
-            "src/viewer/10-source-view.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "body",
-              "outside": 83,
-              "callers": 84,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 8310
-            },
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "setSourceCursor",
-              "outside": 77,
-              "callers": 88,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 7710
-            }
-          ],
-          "calls": 19,
-          "ms": 34756,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer/11-render-http.js",
-            "src/viewer/10-source-view.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "body",
-              "outside": 106,
-              "callers": 106,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10610
-            },
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 17,
-          "ms": 645,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 42508
+      "ms": 21512
     },
     {
       "id": "pr136",
@@ -5562,8 +3402,8 @@
           "valueFlips": 0,
           "interiorHunks": 1,
           "outside": 0,
-          "callers": 0,
-          "answered": false,
+          "callers": 2,
+          "answered": true,
           "guard": "",
           "removed": 0,
           "scope": "production",
@@ -5628,22 +3468,24 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
               "path": "src/viewer/17-file-find.js",
-              "symbol": "",
+              "symbol": "sourceFindRow",
               "outside": 0,
-              "callers": 0,
-              "answered": false,
+              "callers": 2,
+              "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 18,
-          "ms": 17973,
+          "ms": 29530,
           "busy": false
         },
         "index": {
@@ -5655,13 +3497,14 @@
             {
               "path": "src/viewer/11-render-http.js",
               "symbol": "from",
-              "outside": 168,
-              "callers": 181,
+              "outside": 172,
+              "callers": 185,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 16810
+              "heuristic": true,
+              "weight": 17210
             },
             {
               "path": "src/viewer/17-file-find.js",
@@ -5672,16 +3515,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 17,
-          "ms": 521,
+          "ms": 437,
           "busy": false
         }
       },
       "note": [],
-      "ms": 26001
+      "ms": 35123
     },
     {
       "id": "pr135",
@@ -5770,6 +3614,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             },
             {
@@ -5781,11 +3626,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1610
             }
           ],
           "calls": 25,
-          "ms": 8080,
+          "ms": 5997,
           "busy": false
         },
         "index": {
@@ -5803,6 +3649,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3710
             },
             {
@@ -5814,760 +3661,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1610
             }
           ],
           "calls": 23,
-          "ms": 420,
+          "ms": 313,
           "busy": false
         }
       },
       "note": [],
-      "ms": 18295
-    },
-    {
-      "id": "pr134",
-      "pr": 134,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix: colour markdown and shell in the diff, and open a definition inside an archive",
-      "shown": {
-        "files": 3,
-        "added": 50,
-        "removed": 6,
-        "lines": 56,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/library-source.ts",
-          "status": "modified",
-          "shown": 4,
-          "largestHunk": 2,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 1,
-          "callers": 1,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/lsp.ts",
-          "status": "modified",
-          "shown": 6,
-          "largestHunk": 4,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 21,
-          "callers": 30,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/util.ts",
-          "status": "modified",
-          "shown": 46,
-          "largestHunk": 46,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 104,
-          "callers": 114,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/library-source.ts",
-          "offset": 2,
-          "text": "import { formatBytes, hashText, isLikelyBinary, languageForPath, readTextFile } from \"./util.js\";",
-          "statedFile": "src/library-source.ts"
-        },
-        {
-          "path": "src/util.ts",
-          "offset": 44,
-          "text": "const head = buf.subarray(0, n);",
-          "statedFile": "src/util.ts"
-        },
-        {
-          "path": "src/util.ts",
-          "offset": 45,
-          "text": "if (bomEncodingOf(head)) return false; // a BOM says text, whatever NULs its encoding needs",
-          "statedFile": "src/util.ts"
-        },
-        {
-          "path": "src/util.ts",
-          "offset": 46,
-          "text": "return head.includes(0);",
-          "statedFile": "src/util.ts"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/util.ts",
-            "src/lsp.ts",
-            "src/library-source.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/util.ts",
-              "symbol": "body",
-              "outside": 104,
-              "callers": 114,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10410
-            },
-            {
-              "path": "src/lsp.ts",
-              "symbol": "text",
-              "outside": 21,
-              "callers": 30,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2110
-            },
-            {
-              "path": "src/library-source.ts",
-              "symbol": "readLibrarySourceFile",
-              "outside": 1,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 110
-            }
-          ],
-          "calls": 19,
-          "ms": 2116,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/util.ts",
-            "src/lsp.ts",
-            "src/library-source.ts"
-          ],
-          "rows": [
-            {
-              "path": "src/util.ts",
-              "symbol": "body",
-              "outside": 99,
-              "callers": 109,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 9910
-            },
-            {
-              "path": "src/lsp.ts",
-              "symbol": "text",
-              "outside": 51,
-              "callers": 63,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 5110
-            },
-            {
-              "path": "src/library-source.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 15,
-          "ms": 545,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 8974
-    },
-    {
-      "id": "pr132",
-      "pr": 132,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(viewer): the colour that stopped at ten thousand lines",
-      "shown": {
-        "files": 1,
-        "added": 5,
-        "removed": 1,
-        "lines": 6,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/viewer/11-render-http.js",
-          "status": "modified",
-          "shown": 6,
-          "largestHunk": 4,
-          "hunks": 2,
-          "valueFlips": 0,
-          "interiorHunks": 2,
-          "outside": 0,
-          "callers": 3,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 1,
-          "text": "// Past ~10k lines, skip syntax highlighting: tokenizing every line is ~half the render cost (measured",
-          "statedFile": "src/viewer/11-render-http.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 2,
-          "text": "// ~4.5ms/1000 lines) and blocks the renderer, while plain escaped rows keep the exact same line structure",
-          "statedFile": "src/viewer/11-render-http.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 3,
-          "text": "// comments/caret/search/find anchor on — only color is lost, the way editors drop highlighting past a size.",
-          "statedFile": "src/viewer/11-render-http.js"
-        },
-        {
-          "path": "src/viewer/11-render-http.js",
-          "offset": 4,
-          "text": "const renderLanguage = lines.length > 10000 ? 'text' : (file.language || 'text');",
-          "statedFile": "src/viewer/11-render-http.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/viewer/11-render-http.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "renderSourceTable",
-              "outside": 0,
-              "callers": 3,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 10,
-          "ms": 14456,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/viewer/11-render-http.js"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/11-render-http.js",
-              "symbol": "renderLanguage",
-              "outside": 0,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 8,
-          "ms": 489,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 20709
-    },
-    {
-      "id": "pr131",
-      "pr": 131,
-      "band": "huge",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(ux): the menu that answered for a different branch, the dialog that let go of the keyboard, and the jump that went nowhere",
-      "shown": {
-        "files": 8,
-        "added": 903,
-        "removed": 397,
-        "lines": 1300,
-        "newFiles": 2
-      },
-      "files": [
-        {
-          "path": "src/app-main.ts",
-          "status": "modified",
-          "shown": 314,
-          "largestHunk": 70,
-          "hunks": 8,
-          "valueFlips": 1,
-          "interiorHunks": 7,
-          "outside": 187,
-          "callers": 208,
-          "answered": true,
-          "guard": "",
-          "removed": 88,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/render.ts",
-          "status": "modified",
-          "shown": 58,
-          "largestHunk": 35,
-          "hunks": 5,
-          "valueFlips": 9,
-          "interiorHunks": 4,
-          "outside": 1,
-          "callers": 1,
-          "answered": true,
-          "guard": "",
-          "removed": 20,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer.css",
-          "status": "modified",
-          "shown": 181,
-          "largestHunk": 61,
-          "hunks": 11,
-          "valueFlips": 0,
-          "interiorHunks": 10,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 77,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "removal-without-replacement",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/01-core.js",
-          "status": "modified",
-          "shown": 102,
-          "largestHunk": 102,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 11,
-          "callers": 56,
-          "answered": true,
-          "guard": "",
-          "removed": 2,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/09-views-update.js",
-          "status": "modified",
-          "shown": 33,
-          "largestHunk": 24,
-          "hunks": 4,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 1,
-          "callers": 6,
-          "answered": true,
-          "guard": "",
-          "removed": 4,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/10-source-view.js",
-          "status": "modified",
-          "shown": 176,
-          "largestHunk": 99,
-          "hunks": 6,
-          "valueFlips": 0,
-          "interiorHunks": 6,
-          "outside": 23,
-          "callers": 67,
-          "answered": true,
-          "guard": "",
-          "removed": 99,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "status": "added",
-          "shown": 399,
-          "largestHunk": 399,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 4,
-          "callers": 8,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        },
-        {
-          "path": "src/viewer/15-analysis-status.js",
-          "status": "added",
-          "shown": 37,
-          "largestHunk": 37,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 25,
-          "callers": 49,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 255,
-          "text": "var isNewer = function (a, b) {",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 256,
-          "text": "var pa = String(a).split('.'), pb = String(b).split('.');",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 257,
-          "text": "for (var i = 0; i < 3; i++) {",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 258,
-          "text": "var x = parseInt(pa[i], 10) || 0, y = parseInt(pb[i], 10) || 0;",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 259,
-          "text": "if (x > y) return true;",
-          "statedFile": "src/viewer/08-dock.js"
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "offset": 260,
-          "text": "if (x < y) return false;",
-          "statedFile": "src/viewer/08-dock.js"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/app-main.ts",
-            "src/viewer/15-analysis-status.js",
-            "src/viewer/10-source-view.js",
-            "src/viewer/01-core.js",
-            "src/viewer/08-dock.js",
-            "src/render.ts",
-            "src/viewer/09-views-update.js",
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/app-main.ts",
-              "symbol": "path",
-              "outside": 187,
-              "callers": 208,
-              "answered": true,
-              "guard": "",
-              "removed": 88,
-              "scanned": true,
-              "weight": 18719
-            },
-            {
-              "path": "src/viewer/15-analysis-status.js",
-              "symbol": "label",
-              "outside": 25,
-              "callers": 49,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2510
-            },
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "file",
-              "outside": 23,
-              "callers": 67,
-              "answered": true,
-              "guard": "",
-              "removed": 99,
-              "scanned": true,
-              "weight": 2319
-            },
-            {
-              "path": "src/viewer/01-core.js",
-              "symbol": "file",
-              "outside": 11,
-              "callers": 56,
-              "answered": true,
-              "guard": "",
-              "removed": 2,
-              "scanned": true,
-              "weight": 1112
-            },
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "dockMaximized",
-              "outside": 4,
-              "callers": 8,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 410
-            },
-            {
-              "path": "src/render.ts",
-              "symbol": "renderNotGitRepoHtml",
-              "outside": 1,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 20,
-              "scanned": true,
-              "weight": 119
-            },
-            {
-              "path": "src/viewer/09-views-update.js",
-              "symbol": "previous",
-              "outside": 1,
-              "callers": 6,
-              "answered": true,
-              "guard": "",
-              "removed": 4,
-              "scanned": true,
-              "weight": 114
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 77,
-              "scanned": true,
-              "weight": 19
-            }
-          ],
-          "calls": 73,
-          "ms": 18708,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/app-main.ts",
-            "src/viewer/15-analysis-status.js",
-            "src/viewer/10-source-view.js",
-            "src/viewer/08-dock.js",
-            "src/viewer/01-core.js",
-            "src/viewer/09-views-update.js",
-            "src/render.ts",
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/app-main.ts",
-              "symbol": "path",
-              "outside": 189,
-              "callers": 210,
-              "answered": true,
-              "guard": "",
-              "removed": 88,
-              "scanned": true,
-              "weight": 18919
-            },
-            {
-              "path": "src/viewer/15-analysis-status.js",
-              "symbol": "label",
-              "outside": 25,
-              "callers": 49,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 2510
-            },
-            {
-              "path": "src/viewer/10-source-view.js",
-              "symbol": "response",
-              "outside": 24,
-              "callers": 46,
-              "answered": true,
-              "guard": "",
-              "removed": 99,
-              "scanned": true,
-              "weight": 2419
-            },
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "ae",
-              "outside": 18,
-              "callers": 28,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 1810
-            },
-            {
-              "path": "src/viewer/01-core.js",
-              "symbol": "file",
-              "outside": 11,
-              "callers": 56,
-              "answered": true,
-              "guard": "",
-              "removed": 2,
-              "scanned": true,
-              "weight": 1112
-            },
-            {
-              "path": "src/viewer/09-views-update.js",
-              "symbol": "previous",
-              "outside": 1,
-              "callers": 6,
-              "answered": true,
-              "guard": "",
-              "removed": 4,
-              "scanned": true,
-              "weight": 114
-            },
-            {
-              "path": "src/render.ts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 20,
-              "scanned": true,
-              "weight": 19
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 77,
-              "scanned": true,
-              "weight": 19
-            }
-          ],
-          "calls": 65,
-          "ms": 965,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 49852
+      "ms": 12840
     },
     {
       "id": "pr130",
@@ -6746,6 +3850,7 @@
               "guard": "",
               "removed": 10,
               "scanned": true,
+              "heuristic": true,
               "weight": 19519
             },
             {
@@ -6757,6 +3862,7 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": false,
               "weight": 111
             },
             {
@@ -6768,6 +3874,7 @@
               "guard": "",
               "removed": 10,
               "scanned": true,
+              "heuristic": true,
               "weight": 19
             },
             {
@@ -6779,6 +3886,7 @@
               "guard": "",
               "removed": 17,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             },
             {
@@ -6790,11 +3898,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 36,
-          "ms": 3496,
+          "ms": 2201,
           "busy": false
         },
         "index": {
@@ -6815,6 +3924,7 @@
               "guard": "",
               "removed": 10,
               "scanned": true,
+              "heuristic": true,
               "weight": 19519
             },
             {
@@ -6826,6 +3936,7 @@
               "guard": "",
               "removed": 10,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             },
             {
@@ -6837,6 +3948,7 @@
               "guard": "",
               "removed": 17,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             },
             {
@@ -6848,6 +3960,7 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": false,
               "weight": 11
             },
             {
@@ -6859,16 +3972,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 25,
-          "ms": 507,
+          "ms": 457,
           "busy": false
         }
       },
       "note": [],
-      "ms": 26641
+      "ms": 16367
     },
     {
       "id": "pr129",
@@ -6960,11 +4074,12 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 5411
             }
           ],
           "calls": 15,
-          "ms": 3428,
+          "ms": 2209,
           "busy": false
         },
         "index": {
@@ -6981,16 +4096,17 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 1611
             }
           ],
           "calls": 13,
-          "ms": 401,
+          "ms": 394,
           "busy": false
         }
       },
       "note": [],
-      "ms": 12149
+      "ms": 7803
     },
     {
       "id": "pr128",
@@ -7015,8 +4131,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 0,
-          "outside": 86,
-          "callers": 88,
+          "outside": 79,
+          "callers": 79,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -7076,17 +4192,18 @@
             {
               "path": "src/http-files.ts",
               "symbol": "base",
-              "outside": 86,
-              "callers": 88,
+              "outside": 79,
+              "callers": 79,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 8610
+              "heuristic": true,
+              "weight": 7910
             }
           ],
           "calls": 15,
-          "ms": 2775,
+          "ms": 2155,
           "busy": false
         },
         "index": {
@@ -7097,22 +4214,23 @@
             {
               "path": "src/http-files.ts",
               "symbol": "base",
-              "outside": 70,
-              "callers": 70,
+              "outside": 100,
+              "callers": 102,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 7010
+              "heuristic": true,
+              "weight": 10010
             }
           ],
           "calls": 13,
-          "ms": 524,
+          "ms": 393,
           "busy": false
         }
       },
       "note": [],
-      "ms": 10169
+      "ms": 7184
     },
     {
       "id": "pr127",
@@ -7174,11 +4292,12 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 5411
             }
           ],
           "calls": 15,
-          "ms": 3091,
+          "ms": 2335,
           "busy": false
         },
         "index": {
@@ -7195,16 +4314,17 @@
               "guard": "",
               "removed": 1,
               "scanned": true,
+              "heuristic": true,
               "weight": 1611
             }
           ],
           "calls": 13,
-          "ms": 397,
+          "ms": 398,
           "busy": false
         }
       },
       "note": [],
-      "ms": 11594
+      "ms": 8314
     },
     {
       "id": "pr126",
@@ -7250,8 +4370,8 @@
           "hunks": 7,
           "valueFlips": 3,
           "interiorHunks": 7,
-          "outside": 229,
-          "callers": 229,
+          "outside": 228,
+          "callers": 228,
           "answered": true,
           "guard": "",
           "removed": 62,
@@ -7335,13 +4455,14 @@
             {
               "path": "src/viewer/07-comments.js",
               "symbol": "path",
-              "outside": 229,
-              "callers": 229,
+              "outside": 228,
+              "callers": 228,
               "answered": true,
               "guard": "",
               "removed": 62,
               "scanned": true,
-              "weight": 22919
+              "heuristic": true,
+              "weight": 22819
             },
             {
               "path": "src/comments-file.ts",
@@ -7352,6 +4473,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 13510
             },
             {
@@ -7363,11 +4485,12 @@
               "guard": "",
               "removed": 5,
               "scanned": true,
+              "heuristic": true,
               "weight": 315
             }
           ],
           "calls": 35,
-          "ms": 30315,
+          "ms": 37124,
           "busy": false
         },
         "index": {
@@ -7380,13 +4503,14 @@
             {
               "path": "src/viewer/07-comments.js",
               "symbol": "path",
-              "outside": 217,
-              "callers": 217,
+              "outside": 228,
+              "callers": 228,
               "answered": true,
               "guard": "",
               "removed": 62,
               "scanned": true,
-              "weight": 21719
+              "heuristic": true,
+              "weight": 22819
             },
             {
               "path": "src/comments-file.ts",
@@ -7397,6 +4521,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 13510
             },
             {
@@ -7408,16 +4533,17 @@
               "guard": "",
               "removed": 5,
               "scanned": true,
+              "heuristic": false,
               "weight": 15
             }
           ],
           "calls": 27,
-          "ms": 846,
+          "ms": 689,
           "busy": false
         }
       },
       "note": [],
-      "ms": 46083
+      "ms": 48473
     },
     {
       "id": "pr125",
@@ -7442,8 +4568,8 @@
           "hunks": 2,
           "valueFlips": 0,
           "interiorHunks": 2,
-          "outside": 302,
-          "callers": 339,
+          "outside": 275,
+          "callers": 312,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -7545,13 +4671,14 @@
             {
               "path": "src/search.ts",
               "symbol": "value",
-              "outside": 302,
-              "callers": 339,
+              "outside": 275,
+              "callers": 312,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 30210
+              "heuristic": true,
+              "weight": 27510
             },
             {
               "path": "src/viewer/14-project-layout.js",
@@ -7562,6 +4689,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 7510
             },
             {
@@ -7573,11 +4701,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3110
             }
           ],
           "calls": 35,
-          "ms": 9207,
+          "ms": 5467,
           "busy": false
         },
         "index": {
@@ -7596,6 +4725,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 7510
             },
             {
@@ -7607,6 +4737,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3110
             },
             {
@@ -7618,16 +4749,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 3110
             }
           ],
           "calls": 32,
-          "ms": 1264,
+          "ms": 887,
           "busy": false
         }
       },
       "note": [],
-      "ms": 22514
+      "ms": 14143
     },
     {
       "id": "pr124",
@@ -7740,6 +4872,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 9210
             },
             {
@@ -7751,11 +4884,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1510
             }
           ],
           "calls": 25,
-          "ms": 4095,
+          "ms": 2839,
           "busy": false
         },
         "index": {
@@ -7773,6 +4907,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 9210
             },
             {
@@ -7784,107 +4919,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 1510
             }
           ],
           "calls": 23,
-          "ms": 965,
+          "ms": 642,
           "busy": false
         }
       },
       "note": [],
-      "ms": 14914
-    },
-    {
-      "id": "pr34",
-      "pr": 34,
-      "band": "small",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "fix(terminal): a jamo cut off by an SGR joins its syllable before xterm draws it",
-      "shown": {
-        "files": 1,
-        "added": 33,
-        "removed": 0,
-        "lines": 33,
-        "newFiles": 0
-      },
-      "files": [
-        {
-          "path": "src/preload.cts",
-          "status": "modified",
-          "shown": 33,
-          "largestHunk": 33,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/preload.cts",
-          "offset": 29,
-          "text": "ipcRenderer.on(\"kakapo:pty-data\", (_event, msg: { id: number; data: string }) => cb(msg));",
-          "statedFile": "src/preload.cts"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/preload.cts"
-          ],
-          "rows": [
-            {
-              "path": "src/preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 4,
-          "ms": 294,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/preload.cts"
-          ],
-          "rows": [
-            {
-              "path": "src/preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 4,
-          "ms": 200,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 4347
+      "ms": 9747
     },
     {
       "id": "pr26",
@@ -8024,8 +5069,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 1,
-          "outside": 113,
-          "callers": 150,
+          "outside": 109,
+          "callers": 146,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -8179,18 +5224,20 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 13010
             },
             {
               "path": "src/viewer/06-diff-caret.js",
               "symbol": "rows",
-              "outside": 113,
-              "callers": 150,
+              "outside": 109,
+              "callers": 146,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 11310
+              "heuristic": true,
+              "weight": 10910
             },
             {
               "path": "src/viewer/08-dock.js",
@@ -8201,6 +5248,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 7310
             },
             {
@@ -8212,6 +5260,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2910
             },
             {
@@ -8223,6 +5272,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8234,6 +5284,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8245,6 +5296,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8256,6 +5308,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8267,6 +5320,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8278,6 +5332,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8289,11 +5344,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 76,
-          "ms": 4030,
+          "ms": 3041,
           "busy": false
         },
         "index": {
@@ -8320,6 +5376,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 11410
             },
             {
@@ -8331,6 +5388,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 7310
             },
             {
@@ -8342,6 +5400,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2910
             },
             {
@@ -8353,6 +5412,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8364,6 +5424,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8375,6 +5436,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8386,6 +5448,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8397,6 +5460,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8408,6 +5472,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8419,6 +5484,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -8430,16 +5496,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 45,
-          "ms": 672,
+          "ms": 619,
           "busy": false
         }
       },
       "note": [],
-      "ms": 16102
+      "ms": 12160
     },
     {
       "id": "pr25",
@@ -8503,11 +5570,12 @@
               "guard": "",
               "removed": 2,
               "scanned": true,
+              "heuristic": false,
               "weight": 212
             }
           ],
           "calls": 8,
-          "ms": 3269,
+          "ms": 2575,
           "busy": false
         },
         "index": {
@@ -8524,225 +5592,84 @@
               "guard": "",
               "removed": 2,
               "scanned": true,
+              "heuristic": true,
               "weight": 3212
             }
           ],
           "calls": 15,
-          "ms": 437,
+          "ms": 407,
           "busy": false
         }
       },
       "note": [],
-      "ms": 10290
+      "ms": 7883
     },
     {
-      "id": "pr19",
-      "pr": 19,
-      "band": "huge",
+      "id": "pr23",
+      "pr": 23,
+      "band": "agent",
       "construction": "replay",
       "defect": "wrong",
-      "title": "feat(workspace): Orca-style rail redesign, custom context menu, shell-page refactor",
+      "title": "build(deps-dev): bump dompurify from 3.4.12 to 3.4.13",
       "shown": {
-        "files": 3,
-        "added": 1006,
-        "removed": 60,
-        "lines": 1066,
-        "newFiles": 1
+        "files": 1,
+        "added": 64,
+        "removed": 39,
+        "lines": 103,
+        "newFiles": 0
       },
       "files": [
         {
-          "path": "src/app-main.ts",
+          "path": "test/views.test.mjs",
           "status": "modified",
-          "shown": 958,
-          "largestHunk": 439,
-          "hunks": 11,
-          "valueFlips": 0,
-          "interiorHunks": 10,
-          "outside": 0,
-          "callers": 2,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/05-keymap.js",
-          "status": "modified",
-          "shown": 57,
-          "largestHunk": 42,
-          "hunks": 3,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 104,
-          "callers": 121,
-          "answered": true,
-          "guard": "",
-          "removed": 6,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/hub-preload.cts",
-          "status": "added",
-          "shown": 51,
-          "largestHunk": 51,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
+          "shown": 103,
+          "largestHunk": 36,
+          "hunks": 6,
+          "valueFlips": 10,
+          "interiorHunks": 6,
           "outside": 0,
           "callers": 0,
           "answered": false,
-          "guard": "",
+          "guard": "test/views.test.mjs",
           "removed": 0,
-          "scope": "production",
+          "scope": "test",
           "prose": false,
           "regions": [
-            "new-file"
+            "changed-default",
+            "interior-hunk",
+            "changed-test"
           ]
         }
       ],
       "needles": [
         {
-          "path": "src/app-main.ts",
-          "offset": 3,
-          "text": "import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, protocol, shell, WebContentsView } from \"electron\";",
-          "statedFile": "src/app-main.ts"
-        },
-        {
-          "path": "src/app-main.ts",
-          "offset": 59,
-          "text": "const HUB_WIDTH = 52;",
-          "statedFile": "src/app-main.ts"
-        },
-        {
-          "path": "src/app-main.ts",
-          "offset": 64,
-          "text": "const HUB_EXPANDED = HUB_WIDTH + 264;",
-          "statedFile": "src/app-main.ts"
-        },
-        {
-          "path": "src/app-main.ts",
-          "offset": 68,
-          "text": "const TITLEBAR_H = 38;",
-          "statedFile": "src/app-main.ts"
-        },
-        {
-          "path": "src/app-main.ts",
-          "offset": 225,
-          "text": "// The workspace tile context menu is a NATIVE menu, not an HTML one. The HTML menu lived on the shell page,",
-          "statedFile": "src/app-main.ts"
-        },
-        {
-          "path": "src/app-main.ts",
-          "offset": 226,
-          "text": "// which renders BEHIND the review views, so it had to hide every view to be seen — blanking the main panel.",
-          "statedFile": "src/app-main.ts"
+          "path": "test/views.test.mjs",
+          "offset": 4,
+          "text": "assert.match(js, /DOMPurify 3\\.4\\.12/, \"the audited sanitizer is embedded beside the parser\");",
+          "statedFile": "test/views.test.mjs"
         }
       ],
-      "droppedByReadingOrder": [],
+      "droppedByReadingOrder": [
+        "test/views.test.mjs"
+      ],
       "reading": {
         "lsp": {
-          "order": [
-            "src/viewer/05-keymap.js",
-            "src/app-main.ts",
-            "src/hub-preload.cts"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "toggle",
-              "outside": 104,
-              "callers": 121,
-              "answered": true,
-              "guard": "",
-              "removed": 6,
-              "scanned": true,
-              "weight": 10416
-            },
-            {
-              "path": "src/app-main.ts",
-              "symbol": "ReviewSurface",
-              "outside": 0,
-              "callers": 2,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/hub-preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 24,
-          "ms": 30945,
+          "order": [],
+          "rows": [],
+          "calls": 6,
+          "ms": 98,
           "busy": false
         },
         "index": {
-          "order": [
-            "src/viewer/05-keymap.js",
-            "src/app-main.ts",
-            "src/hub-preload.cts"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer/05-keymap.js",
-              "symbol": "toggle",
-              "outside": 104,
-              "callers": 121,
-              "answered": true,
-              "guard": "",
-              "removed": 6,
-              "scanned": true,
-              "weight": 10416
-            },
-            {
-              "path": "src/app-main.ts",
-              "symbol": "ReviewSurface",
-              "outside": 0,
-              "callers": 2,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            },
-            {
-              "path": "src/hub-preload.cts",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 23,
-          "ms": 621,
+          "order": [],
+          "rows": [],
+          "calls": 6,
+          "ms": 93,
           "busy": false
         }
       },
       "note": [],
-      "ms": 53038
+      "ms": 4817
     },
     {
       "id": "pr18",
@@ -8808,8 +5735,8 @@
           "hunks": 2,
           "valueFlips": 0,
           "interiorHunks": 2,
-          "outside": 107,
-          "callers": 125,
+          "outside": 117,
+          "callers": 135,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -8891,13 +5818,14 @@
             {
               "path": "src/viewer/04-source-tree.js",
               "symbol": "rows",
-              "outside": 107,
-              "callers": 125,
+              "outside": 117,
+              "callers": 135,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 10710
+              "heuristic": true,
+              "weight": 11710
             },
             {
               "path": "src/render.ts",
@@ -8908,6 +5836,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 110
             },
             {
@@ -8919,6 +5848,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8930,11 +5860,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 24,
-          "ms": 4373,
+          "ms": 3504,
           "busy": false
         },
         "index": {
@@ -8948,13 +5879,14 @@
             {
               "path": "src/viewer/04-source-tree.js",
               "symbol": "rows",
-              "outside": 124,
-              "callers": 142,
+              "outside": 126,
+              "callers": 144,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 12410
+              "heuristic": true,
+              "weight": 12610
             },
             {
               "path": "src/render.ts",
@@ -8965,6 +5897,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8976,6 +5909,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -8987,360 +5921,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 19,
-          "ms": 440,
+          "ms": 408,
           "busy": false
         }
       },
       "note": [],
-      "ms": 14635
-    },
-    {
-      "id": "pr11",
-      "pr": 11,
-      "band": "huge",
-      "construction": "replay",
-      "defect": "wrong",
-      "title": "feat(review): patch-set compare — base selector + Cmd+9 commit-range diff (#11)",
-      "shown": {
-        "files": 6,
-        "added": 637,
-        "removed": 363,
-        "lines": 1000,
-        "newFiles": 2
-      },
-      "files": [
-        {
-          "path": "src/render.ts",
-          "status": "modified",
-          "shown": 285,
-          "largestHunk": 219,
-          "hunks": 6,
-          "valueFlips": 19,
-          "interiorHunks": 5,
-          "outside": 1,
-          "callers": 1,
-          "answered": true,
-          "guard": "",
-          "removed": 224,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "removal-without-replacement",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer.css",
-          "status": "modified",
-          "shown": 329,
-          "largestHunk": 49,
-          "hunks": 19,
-          "valueFlips": 1,
-          "interiorHunks": 19,
-          "outside": 0,
-          "callers": 0,
-          "answered": false,
-          "guard": "",
-          "removed": 20,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "removal-without-replacement",
-            "changed-default",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/08-dock.js",
-          "status": "modified",
-          "shown": 21,
-          "largestHunk": 11,
-          "hunks": 3,
-          "valueFlips": 0,
-          "interiorHunks": 3,
-          "outside": 93,
-          "callers": 129,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/viewer/09-views-update.js",
-          "status": "modified",
-          "shown": 2,
-          "largestHunk": 2,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 1,
-          "outside": 0,
-          "callers": 2,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "interior-hunk"
-          ]
-        },
-        {
-          "path": "src/app-review-ipc.ts",
-          "status": "added",
-          "shown": 140,
-          "largestHunk": 140,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 105,
-          "callers": 162,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        },
-        {
-          "path": "src/render-tree.ts",
-          "status": "added",
-          "shown": 223,
-          "largestHunk": 223,
-          "hunks": 1,
-          "valueFlips": 0,
-          "interiorHunks": 0,
-          "outside": 37,
-          "callers": 40,
-          "answered": true,
-          "guard": "",
-          "removed": 0,
-          "scope": "production",
-          "prose": false,
-          "regions": [
-            "escaping-declaration",
-            "new-file"
-          ]
-        }
-      ],
-      "needles": [
-        {
-          "path": "src/app-review-ipc.ts",
-          "offset": 12,
-          "text": "options: { root: string; base?: string; staged: boolean };",
-          "statedFile": "src/app-review-ipc.ts"
-        },
-        {
-          "path": "src/app-review-ipc.ts",
-          "offset": 48,
-          "text": "const materialized = materializeDeferredSourceFile(state.options.root, record);",
-          "statedFile": "src/app-review-ipc.ts"
-        },
-        {
-          "path": "src/render-tree.ts",
-          "offset": 29,
-          "text": "return '<div class=\"empty-nav\">No changed files</div>';",
-          "statedFile": "src/render-tree.ts"
-        },
-        {
-          "path": "src/render.ts",
-          "offset": 37,
-          "text": "`<div class=\"sidebar-footer\"><span class=\"app-version\" aria-label=\"Kakapo${packageVersion ? \" v\" + escapeAttr(packageVersion) : \"\"}\">${brandMark}${packageVersion ? '<span class=\"app-version-text\">v' + escapeHtml(packageVersion) + \"</span>\" : \"\"}</span>${input.app ? `<span id=\"analysis-status\" class=\"analysis-status is-idle\" data-phase=\"idle\" data-generation=\"0\" title=\"Code analysis has not started\"><span class=\"analysis-status-dot\" aria-hidden=\"true\"></span><span class=\"analysis-status-loader\" aria-hidden=\"true\">${brandMark}</span><span class=\"analysis-status-label\">Analysis idle</span></span>` : \"\"}<span id=\"app-update-flag\" class=\"app-update-flag hidden\" data-i18n=\"sidebar.updateAvailable\" data-i18n-title=\"settings.updateAvailable\" title=\"Update available\">update available</span></div>`,",
-          "statedFile": "src/render.ts"
-        },
-        {
-          "path": "src/viewer.css",
-          "offset": 9,
-          "text": ".analysis-status-loader { display: none; flex: none; width: 24px; height: 24px; }",
-          "statedFile": "src/viewer.css"
-        },
-        {
-          "path": "src/viewer.css",
-          "offset": 10,
-          "text": ".analysis-status-loader .kakapo-mark { width: 24px; height: 24px; }",
-          "statedFile": "src/viewer.css"
-        }
-      ],
-      "droppedByReadingOrder": [],
-      "reading": {
-        "lsp": {
-          "order": [
-            "src/app-review-ipc.ts",
-            "src/viewer/08-dock.js",
-            "src/render-tree.ts",
-            "src/render.ts",
-            "src/viewer.css",
-            "src/viewer/09-views-update.js"
-          ],
-          "rows": [
-            {
-              "path": "src/app-review-ipc.ts",
-              "symbol": "state",
-              "outside": 105,
-              "callers": 162,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10510
-            },
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "status",
-              "outside": 93,
-              "callers": 129,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 9310
-            },
-            {
-              "path": "src/render-tree.ts",
-              "symbol": "changed",
-              "outside": 37,
-              "callers": 40,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 3710
-            },
-            {
-              "path": "src/render.ts",
-              "symbol": "renderNotGitRepoHtml",
-              "outside": 1,
-              "callers": 1,
-              "answered": true,
-              "guard": "",
-              "removed": 224,
-              "scanned": true,
-              "weight": 119
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 20,
-              "scanned": true,
-              "weight": 19
-            },
-            {
-              "path": "src/viewer/09-views-update.js",
-              "symbol": "showDiffView",
-              "outside": 0,
-              "callers": 2,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 50,
-          "ms": 4217,
-          "busy": false
-        },
-        "index": {
-          "order": [
-            "src/app-review-ipc.ts",
-            "src/render-tree.ts",
-            "src/viewer/08-dock.js",
-            "src/render.ts",
-            "src/viewer.css",
-            "src/viewer/09-views-update.js"
-          ],
-          "rows": [
-            {
-              "path": "src/app-review-ipc.ts",
-              "symbol": "state",
-              "outside": 138,
-              "callers": 163,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 13810
-            },
-            {
-              "path": "src/render-tree.ts",
-              "symbol": "rows",
-              "outside": 125,
-              "callers": 138,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 12510
-            },
-            {
-              "path": "src/viewer/08-dock.js",
-              "symbol": "status",
-              "outside": 93,
-              "callers": 129,
-              "answered": true,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 9310
-            },
-            {
-              "path": "src/render.ts",
-              "symbol": "brandMark",
-              "outside": 0,
-              "callers": 3,
-              "answered": true,
-              "guard": "",
-              "removed": 224,
-              "scanned": true,
-              "weight": 19
-            },
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 20,
-              "scanned": true,
-              "weight": 19
-            },
-            {
-              "path": "src/viewer/09-views-update.js",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 0,
-              "scanned": true,
-              "weight": 10
-            }
-          ],
-          "calls": 37,
-          "ms": 638,
-          "busy": false
-        }
-      },
-      "note": [],
-      "ms": 25677
+      "ms": 11145
     },
     {
       "id": "pr15",
@@ -9444,7 +6035,7 @@
           "valueFlips": 0,
           "interiorHunks": 4,
           "outside": 0,
-          "callers": 2,
+          "callers": 0,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -9534,6 +6125,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10010
             },
             {
@@ -9545,6 +6137,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 6210
             },
             {
@@ -9556,6 +6149,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 110
             },
             {
@@ -9567,6 +6161,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             },
             {
@@ -9578,22 +6173,24 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
               "path": "src/viewer/08-dock.js",
               "symbol": "mm",
               "outside": 0,
-              "callers": 2,
+              "callers": 0,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 51,
-          "ms": 12417,
+          "ms": 9234,
           "busy": false
         },
         "index": {
@@ -9615,6 +6212,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 11710
             },
             {
@@ -9626,6 +6224,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10010
             },
             {
@@ -9637,6 +6236,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 4610
             },
             {
@@ -9648,6 +6248,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -9659,6 +6260,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             },
             {
@@ -9670,16 +6272,17 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": false,
               "weight": 10
             }
           ],
           "calls": 35,
-          "ms": 712,
+          "ms": 642,
           "busy": false
         }
       },
       "note": [],
-      "ms": 28146
+      "ms": 20183
     },
     {
       "id": "pr14",
@@ -9724,7 +6327,7 @@
           "valueFlips": 0,
           "interiorHunks": 0,
           "outside": 194,
-          "callers": 202,
+          "callers": 194,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -9801,11 +6404,12 @@
               "path": "src/app-terminal-ipc.ts",
               "symbol": "state",
               "outside": 194,
-              "callers": 202,
+              "callers": 194,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 19410
             },
             {
@@ -9817,6 +6421,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10010
             },
             {
@@ -9828,11 +6433,12 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10
             }
           ],
           "calls": 35,
-          "ms": 3008,
+          "ms": 2164,
           "busy": false
         },
         "index": {
@@ -9851,6 +6457,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 19410
             },
             {
@@ -9862,6 +6469,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 10010
             },
             {
@@ -9873,108 +6481,136 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 4810
             }
           ],
           "calls": 33,
-          "ms": 619,
+          "ms": 509,
           "busy": false
         }
       },
       "note": [],
-      "ms": 12471
+      "ms": 9734
     },
     {
-      "id": "pr13",
-      "pr": 13,
-      "band": "small",
+      "id": "pr6",
+      "pr": 6,
+      "band": "agent",
       "construction": "replay",
       "defect": "wrong",
-      "title": "fix(review): merged-panel Cmd+A/Cmd+C select-all-and-copy-all",
+      "title": "ci(release): ship Linux tarballs + macOS dmg, drop npm publish",
       "shown": {
-        "files": 1,
-        "added": 34,
-        "removed": 21,
-        "lines": 55,
-        "newFiles": 0
+        "files": 2,
+        "added": 110,
+        "removed": 3,
+        "lines": 113,
+        "newFiles": 1
       },
       "files": [
         {
-          "path": "src/viewer.css",
+          "path": "test/USER_FLOWS.md",
           "status": "modified",
-          "shown": 55,
-          "largestHunk": 45,
-          "hunks": 5,
-          "valueFlips": 0,
-          "interiorHunks": 3,
+          "shown": 8,
+          "largestHunk": 8,
+          "hunks": 1,
+          "valueFlips": 1,
+          "interiorHunks": 1,
           "outside": 0,
           "callers": 0,
           "answered": false,
-          "guard": "",
-          "removed": 3,
-          "scope": "production",
+          "guard": "test/USER_FLOWS.md",
+          "removed": 0,
+          "scope": "test",
+          "prose": true,
+          "regions": [
+            "changed-default",
+            "interior-hunk",
+            "changed-test",
+            "changed-prose"
+          ]
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "status": "added",
+          "shown": 105,
+          "largestHunk": 105,
+          "hunks": 1,
+          "valueFlips": 0,
+          "interiorHunks": 0,
+          "outside": 0,
+          "callers": 0,
+          "answered": false,
+          "guard": "test/packaging.test.mjs",
+          "removed": 0,
+          "scope": "test",
           "prose": false,
           "regions": [
-            "removal-without-replacement",
-            "interior-hunk"
+            "new-file",
+            "changed-test"
           ]
         }
       ],
       "needles": [
         {
-          "path": "src/viewer.css",
-          "offset": 52,
-          "text": ".mc-merged-select-all .mc-merged-preview { background: color-mix(in srgb, var(--active) 20%, transparent); }",
-          "statedFile": "src/viewer.css"
+          "path": "test/packaging.test.mjs",
+          "offset": 84,
+          "text": "test(\"Linux release workflow tests, packages, boots, and publishes both native architectures\", () => {",
+          "statedFile": "test/packaging.test.mjs"
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "offset": 88,
+          "text": "const publish = readFileSync(join(repoRoot, \".github\", \"workflows\", \"publish.yml\"), \"utf8\");",
+          "statedFile": "test/packaging.test.mjs"
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "offset": 100,
+          "text": "assert.match(autoRelease, /needs: \\[auto-release, linux-release\\]/);",
+          "statedFile": "test/packaging.test.mjs"
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "offset": 101,
+          "text": "assert.match(publish, /linux-release:[\\s\\S]*uses: \\.\\/\\.github\\/workflows\\/linux\\.yml/);",
+          "statedFile": "test/packaging.test.mjs"
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "offset": 102,
+          "text": "assert.match(publish, /publish:[\\s\\S]*needs: linux-release/);",
+          "statedFile": "test/packaging.test.mjs"
+        },
+        {
+          "path": "test/packaging.test.mjs",
+          "offset": 103,
+          "text": "assert.match(publish, /release_tag:\\s*\\$\\{\\{ inputs\\.release_tag \\}\\}/);",
+          "statedFile": "test/packaging.test.mjs"
         }
       ],
-      "droppedByReadingOrder": [],
+      "droppedByReadingOrder": [
+        "test/USER_FLOWS.md",
+        "test/packaging.test.mjs"
+      ],
       "reading": {
         "lsp": {
-          "order": [
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 3,
-              "scanned": true,
-              "weight": 13
-            }
-          ],
-          "calls": 7,
-          "ms": 613,
+          "order": [],
+          "rows": [],
+          "calls": 5,
+          "ms": 84,
           "busy": false
         },
         "index": {
-          "order": [
-            "src/viewer.css"
-          ],
-          "rows": [
-            {
-              "path": "src/viewer.css",
-              "symbol": "",
-              "outside": 0,
-              "callers": 0,
-              "answered": false,
-              "guard": "",
-              "removed": 3,
-              "scanned": true,
-              "weight": 13
-            }
-          ],
-          "calls": 7,
-          "ms": 427,
+          "order": [],
+          "rows": [],
+          "calls": 5,
+          "ms": 81,
           "busy": false
         }
       },
       "note": [],
-      "ms": 7539
+      "ms": 3907
     },
     {
       "id": "pr5",
@@ -9999,8 +6635,8 @@
           "hunks": 8,
           "valueFlips": 1,
           "interiorHunks": 7,
-          "outside": 177,
-          "callers": 189,
+          "outside": 203,
+          "callers": 215,
           "answered": true,
           "guard": "",
           "removed": 88,
@@ -10043,8 +6679,8 @@
           "hunks": 1,
           "valueFlips": 0,
           "interiorHunks": 0,
-          "outside": 12,
-          "callers": 12,
+          "outside": 4,
+          "callers": 8,
           "answered": true,
           "guard": "",
           "removed": 0,
@@ -10100,24 +6736,26 @@
             {
               "path": "src/app-main.ts",
               "symbol": "path",
-              "outside": 177,
-              "callers": 189,
+              "outside": 203,
+              "callers": 215,
               "answered": true,
               "guard": "",
               "removed": 88,
               "scanned": true,
-              "weight": 17719
+              "heuristic": true,
+              "weight": 20319
             },
             {
               "path": "src/viewer/08-dock.js",
-              "symbol": "h",
-              "outside": 12,
-              "callers": 12,
+              "symbol": "dockMaximized",
+              "outside": 4,
+              "callers": 8,
               "answered": true,
               "guard": "",
               "removed": 0,
               "scanned": true,
-              "weight": 1210
+              "heuristic": true,
+              "weight": 410
             },
             {
               "path": "src/render.ts",
@@ -10128,11 +6766,12 @@
               "guard": "",
               "removed": 20,
               "scanned": true,
+              "heuristic": false,
               "weight": 119
             }
           ],
           "calls": 31,
-          "ms": 12294,
+          "ms": 9555,
           "busy": false
         },
         "index": {
@@ -10151,6 +6790,7 @@
               "guard": "",
               "removed": 88,
               "scanned": true,
+              "heuristic": true,
               "weight": 20319
             },
             {
@@ -10162,6 +6802,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 2210
             },
             {
@@ -10173,16 +6814,17 @@
               "guard": "",
               "removed": 20,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             }
           ],
           "calls": 27,
-          "ms": 453,
+          "ms": 431,
           "busy": false
         }
       },
       "note": [],
-      "ms": 27642
+      "ms": 20985
     },
     {
       "id": "pr4",
@@ -10272,6 +6914,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 7310
             },
             {
@@ -10283,11 +6926,12 @@
               "guard": "",
               "removed": 20,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             }
           ],
           "calls": 17,
-          "ms": 1804,
+          "ms": 1612,
           "busy": false
         },
         "index": {
@@ -10305,6 +6949,7 @@
               "guard": "",
               "removed": 0,
               "scanned": true,
+              "heuristic": true,
               "weight": 12710
             },
             {
@@ -10316,22 +6961,18 @@
               "guard": "",
               "removed": 20,
               "scanned": true,
+              "heuristic": false,
               "weight": 19
             }
           ],
           "calls": 15,
-          "ms": 415,
+          "ms": 332,
           "busy": false
         }
       },
       "note": [],
-      "ms": 15840
+      "ms": 12616
     }
   ],
-  "failed": [
-    {
-      "id": "pr133",
-      "why": "Node.js v22.23.4"
-    }
-  ]
+  "failed": []
 }

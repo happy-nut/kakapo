@@ -1,10 +1,14 @@
 // Is kakapo's ⌘5 a good reading protocol? Scored the way a reading study is scored: against cases whose
 // findings are known, as a miss rate.
 //
-//   node scripts/reading-protocol.mjs regions            the protocol's regions, and what detects each one
-//   node scripts/reading-protocol.mjs measure [--band agent] [--only pr156] [--lanes 3] [--wait 90000]
-//   node scripts/reading-protocol.mjs report [--budget 400] [--band agent]
-//   node scripts/reading-protocol.mjs satisfaction [--n 20] [--only pr187]
+//   node scripts/reading-protocol.mjs regions       the protocol's regions, and what detects each one
+//   node scripts/reading-protocol.mjs measure       [--band agent] [--only pr6,pr23] [--wide true]
+//                                                   [--lanes 3] [--wait 180000]
+//   node scripts/reading-protocol.mjs report        [--budget 400] [--band agent] [--wide true]
+//   node scripts/reading-protocol.mjs satisfaction  [--only pr187] [--n 5]
+//
+// KAKAPO_PROTOCOL_HEAP sets the per-case child's heap in MB (default 4096); a wide case needs 12288. Run
+// `satisfaction` one case per process — twenty in one reached the heap limit and produced no table at all.
 //
 // `measure` builds every case of test/fixtures/seeded-defects.json, opens the real review page for it in
 // jsdom, presses ⌘5, and writes perf/reading-protocol.json. `report` prints the table from that file and
@@ -291,15 +295,12 @@ export function scoreAll(cases, budget) {
 // The run.
 // ---------------------------------------------------------------------------------------------------
 
-// `lazy: false` is not a performance choice, it is the only configuration this harness can load. With
-// lazyLoad off and a diff over shouldLazyRender's threshold (60 files or 4,000 hunk lines), 01-core.js runs
-// setupLazyDiff() at its line 498, which reaches paintDiffSemanticTokens and reads `sourceByPath` — a `let`
-// declared 289 lines further down the same slice. That is a temporal dead zone: the page throws at load and
-// every slice after 01-core never runs, ⌘5 included. The shipped app passes lazyLoad: true and materializes
-// bodies in a promise, after the bundle has finished, so it never reaches it. Forcing lazy off keeps every
-// file rendered eagerly and leaves the reading order unchanged, since it is built from the change-set island
-// rather than from what has been painted.
-const DIFF_OPTIONS = { base: "HEAD", staged: false, includeUntracked: true, context: 12, lazy: false };
+// A wide diff over shouldLazyRender's threshold (60 files or 4,000 hunk lines) used to throw at load:
+// 01-core.js called setupLazyDiff() at top level, the chain reached paintDiffSemanticTokens, and that read
+// `sourceByPath` before its own `let` 289 lines further down the same slice. This harness carried
+// `lazy: false` to route around it. The bundle now defers both halves of that boot past the dead zone, so
+// the lazy path is measured as the app runs it and the workaround is gone.
+const DIFF_OPTIONS = { base: "HEAD", staged: false, includeUntracked: true, context: 12 };
 
 async function measureOne(entry, deps, options = {}) {
   const { loadViewer, ProjectAnalysis, buildDiffReview, readUnifiedDiff, parseUnifiedDiff, seed } = deps;
@@ -522,7 +523,10 @@ async function measureOneCommand(argv) {
     nodeModules: true, waitMs: Number(argv.wait ?? 180_000), wide: argv.wide === "true",
   });
   measured.ms = Date.now() - started;
-  process.stdout.write(CASE_MARKER + JSON.stringify(measured));
+  // A case's JSON is far over a pipe's 64KB buffer, so this write is asynchronous and process.exit() below
+  // would drop its tail. One wide case came back as "unterminated string at position 65513" and read like
+  // the app failing; it was this. Wait for the drain before anyone exits.
+  await new Promise((done) => process.stdout.write(CASE_MARKER + JSON.stringify(measured), done));
 }
 
 async function measure(argv) {
@@ -648,8 +652,11 @@ async function satisfaction(argv) {
     + `than one hunk. ${atRisk} hunks sit behind a finding in those files: that is what one viewed mark `
     + "takes off the screen and out of F7.\n");
 
-  const picked = argv.only
-    ? exposed.filter((entry) => entry.id === argv.only)
+  // One process per case when driven from a loop: twenty cases of two jsdom windows each reached the heap
+  // limit nineteen minutes in and produced no table at all.
+  const only = argv.only ? new Set(String(argv.only).split(",")) : null;
+  const picked = only
+    ? exposed.filter((entry) => only.has(entry.id))
     : exposed.slice(0, Number(argv.n ?? 3));
   const results = [];
   for (const entry of picked) {
@@ -719,7 +726,12 @@ async function satisfaction(argv) {
   // Merged into the numbers file rather than printed and lost, so the satisfaction finding survives the run
   // the way the policy table does. Read-modify-write, because `measure` owns the rest of that file.
   const current = JSON.parse(readFileSync(NUMBERS, "utf8"));
-  current.satisfaction = { build, exposedCases: exposed.length, agentCases: band.length, hunksBehindAFinding: atRisk, results };
+  // Merged by case, so a run of one does not throw away the rows a previous run measured.
+  const kept = current.satisfaction?.build === build
+    ? (current.satisfaction.results ?? []).filter((row) => !results.some((fresh) => fresh.id === row.id))
+    : [];
+  current.satisfaction = { build, exposedCases: exposed.length, agentCases: band.length,
+    hunksBehindAFinding: atRisk, results: [...kept, ...results] };
   writeFileSync(NUMBERS, `${JSON.stringify(current, null, 2)}\n`);
   console.error(`satisfaction -> ${NUMBERS}`);
   return results;
