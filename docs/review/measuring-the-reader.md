@@ -83,3 +83,64 @@ Three facts about this window decide its shape, and each one cost a wrong measur
 Coverage accumulates in row space, not pixels: a sample resolves the viewport to the changed rows inside it
 by binary search over one cached geometry pass. Pixel intervals are meaningless across a re-render, and the
 diff DOM is far too large to hand an observer per line.
+
+## What the devices said, the first time they were run
+
+`perf/review-bench-baseline.json` is this table. Re-run `npm run review:bench` and compare against it.
+
+37 agent-band cases, 150 changed lines of budget, the real app driven over CDP. The number is how often
+the defect was never in front of the reader before the budget ran out.
+
+| reading order | all 37 | the 25 with more than one file | the 12 with one |
+| --- | --- | --- | --- |
+| alphabetical | 11% | 8% | 17% |
+| ⌘5's order, 40 lines per file, round-robin | 14% | 12% | 17% |
+| the window's own order | 16% | 16% | 17% |
+| jump to the next hunk nobody looked at | 24% | 12% | 50% |
+| ⌘5's reading order | 32% | 36% | 25% |
+| alphabetical, reversed | 32% | 40% | 17% |
+| one hunk per file, ⌘5's order | 32% | 16% | 67% |
+
+Four things to read out of it, in the order they matter.
+
+**The alphabet's win is withdrawn by its own control.** Reversing it should cost about what random costs if
+the order were a principle. It costs more than ⌘5 does — 40% against 36% on the cases where an order can
+differ. A one-sided gain that does not reverse is the signature of "the files that hold defects sort early
+in this repository", not of "reading in this order finds more". `src/app-main.ts` beats ⌘5; the alphabet
+does not. The reading-protocol study reached the same place from the other side: at a 400-line budget
+nothing separates at all, not even putting the defect's file first, because over half the agent-band cases
+are read to the end regardless.
+
+**What separates ⌘5 from every other order is its refusal, not its ranking.** `readingProductionPaths()`
+drops every changed test and every changed document before ranking anything, and on the three corpus cases
+whose defect lives in one of those, the panel renders empty — not "ranks it last", nothing to read at all.
+Adding those three cases gives every competing policy exactly three more wins and not one reversal, and at a
+3,200-line budget — more than any agent-band case contains — every policy is at 0% except ⌘5, which stays at
+8%. That is a miss no budget can fix.
+
+**The loss inside a file is spending, not ordering.** `rounds` is ⌘5's own ranking, read forty lines at a
+time, round-robin: 32% to 14%, and case by case it finds the defect where ⌘5 does not nine times against
+two (sign test, one-sided p = 0.033, two-sided 0.065). Jumping to the next unseen hunk is the same idea
+taken too far — best across files at 12%, worst inside one at 50%, because a jump spends the budget on
+fragments.
+
+**One answer the panel gives is worth having and was mostly not being given.** Before the call-hierarchy
+fix, 80 of 92 ranked rows carried no reach at all and said "nothing in this project calls it"; after it, 29
+of 92. The miss rate did not move with it — 24% to 26% on the same 34 cases, inside one case of noise,
+with the window's own order unchanged at 18% as the control. The fix made the panel stop claiming an
+absence it had not established. It did not make the reader find more, and saying so is the point of having
+an oracle at all.
+
+## What this does not measure
+
+- **A second finding.** Every case has one needle. The satisfaction-of-search measurement had to be built
+  by hand against `pr187` because the corpus cannot ask the question: marking a file viewed takes ten of
+  ten hunks out of F7's reach and leaves the ⌘5 row saying exactly what it said before. 20 of the 34
+  production cases put their defect in a file with more than one hunk, and 84 hunks stand behind those
+  defects.
+- **A reader who is not a model.** The break-score oracle reads with agents, scored against the change's
+  own account. Two scorers agreed exactly 72.5% of the time and within one level always, which is the
+  number to beat before a third scorer is worth hiring.
+- **A defect of omission in prose.** The corpus derives cases whose defect is a changed test or a changed
+  document, but only where a later fix repaired one. A README that described a default the code did not
+  have is a defect this repository shipped and this corpus cannot build.
