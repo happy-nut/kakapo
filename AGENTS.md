@@ -169,6 +169,7 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | A ceiling measured off commit messages is only read where the message written about the defect fires the same detector | `test/break-oracle.test.mjs` |
 | A diff that escapes the reading order stays named as a hiding place until somebody closes it deliberately | `test/escaping-diffs.test.mjs`, `npm run escape:corpus` |
 | A server that sees no caller inside its own project is not this window saying nothing calls it | `.claude/skills/verify-kakapo/reach-answer.mjs` |
+| One viewed tick takes a file's whole body off the screen and out of F7's reach, except while the reader is still standing in it | `.claude/skills/verify-kakapo/viewed-mark.mjs` |
 
 `.claude/skills/verify-kakapo-idea` answers for the plugin what `verify-kakapo` answers for the app, and it
 installs `intellij-plugin/build/distributions/*.zip` rather than Gradle's `idea-sandbox`: the sandbox carries

@@ -345,6 +345,14 @@ for — loses the rest of the file from both the screen and the keyboard, the se
 exposure across the band: **21 of 37 agent-band cases put a finding in a file that has more than one hunk,
 and 89 hunks sit behind a finding in those files.**
 
+**Driven in the real window, with one refinement jsdom could not show.**
+`.claude/skills/verify-kakapo/viewed-mark.mjs` builds a four-hunk file, walks it with F7, ticks the
+checkbox the user ticks, and walks it again: 4 hunks reached before, **0 after**, all 166 rows off the
+screen, and the ⌘5 row byte-identical. The refinement is that while the marked file is still the one the
+reader is standing in, its body stays painted — `.d2h-file-wrapper.file-viewed.mc-active-diff` in
+`src/viewer.css` keeps it — so the mark does not pull the code out from under their own caret. It takes
+effect when they step away, which is also when they stop being able to find it.
+
 The second half of the measurement is the one that decides what to build: **⌘5's row for that file does not
 move, does not change its reach number and does not change its sentence.** The list that tells a reader what
 to read next has no idea the file has been dealt with, and nothing in the window brings a reader back to the

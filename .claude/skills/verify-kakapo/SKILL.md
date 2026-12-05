@@ -63,6 +63,7 @@ node .claude/skills/verify-kakapo/statement-keywords.mjs                # synchr
 node .claude/skills/verify-kakapo/peek-popup.mjs                        # ⌘B is a flat list; ⌘⇧Y owns the callers question
 node .claude/skills/verify-kakapo/agent-notes.mjs                       # the Why card, the Answer, and where each one lands
 node .claude/skills/verify-kakapo/reading-order.mjs                     # ⌘5 ranks by reach, with a real server answering callers
+node .claude/skills/verify-kakapo/viewed-mark.mjs                       # what one viewed tick takes off the screen and out of F7
 ```
 
 The renderer's own scan (`findSymbolDefinition`) reads only the files it has materialised, so a script
