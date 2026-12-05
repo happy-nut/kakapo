@@ -1,0 +1,2561 @@
+{
+  "cases": [
+    {
+      "id": "pr196",
+      "pr": 196,
+      "title": "feat(review): a reading order for the changed files, and citations that land on what they name",
+      "date": "2026-11-30",
+      "fix": "f51355247c49036507b726cd6ea6dc2c1a44df00",
+      "intro": "ec8fc07529b2b5e38078c52072df0677eace4911",
+      "introSubject": "The usages popup branches into a call graph (#180)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/copy-viewer-assets.mjs",
+        "scripts/ui-text-audit.mjs",
+        "src/analysis.ts",
+        "src/diff.ts",
+        "src/i18n.ts",
+        "src/viewer.css",
+        "src/viewer/16-semantic-peek.js"
+      ],
+      "needles": [
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "    name: \"usages \\u00b7 call graph\","
+        },
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "    open: \"openSemanticPeek('formatBytesForDisplay', [{ path: 'src/render-http-response.ts', lineIndex: 118, column: 9, text: '  return formatBytesForDisplay(response.size);' }], { ok: true, engine: 'lsp', confidence: 'semantic' }, 'references');\""
+        },
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "      + \"semanticPeekRoot = { name: 'formatBytesForDisplay', loc: { path: 'src/render-http-response.ts', lineIndex: 118, column: 9 } };\""
+        },
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "      + \"semanticPeekTrail = [{ name: 'formatBytesForDisplay', loc: {}, active: 0, loading: false, items: [\""
+        },
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "      + \"{ path: 'src/render-http-response.ts', lineIndex: 58, column: 16, name: 'renderHttpResponseFileRow', text: '  return formatBytesForDisplay(response.size) + name;', callSites: [{ lineIndex: 118, column: 9 }, { lineIndex: 119, column: 9 }] },\""
+        },
+        {
+          "file": "scripts/ui-text-audit.mjs",
+          "text": "      + \"{ path: 'src/render-http-response.ts', lineIndex: 247, column: 16, name: 'renderImageCapabilityNote', text: '  return formatBytesForDisplay(capability.size);', callSites: [{ lineIndex: 274, column: 9 }] }] },\""
+        }
+      ],
+      "shown": {
+        "files": 7,
+        "added": 386,
+        "removed": 35,
+        "lines": 421,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr189",
+      "pr": 189,
+      "title": "One owner for the menu chords, nothing painted may move the code, and the review in the IDE",
+      "date": "2026-11-24",
+      "fix": "1755fa7c234a5cfe2fdfcb44b0db3bc45dafe91c",
+      "intro": "b68d33438d9ab9e95e74f32ff6ab34ea5df04beb",
+      "introSubject": "Give the Edit keys back while a caret is in a field (#185)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/08-dock.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// The dock's ⌘A selects every card rather than the page's text, which the Edit menu's own selectAll would"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// take first, so the dock asks for the menu accelerators to be held. That hold is the whole window's: while"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// it is on, ⌘V, ⌘X and ⌘Z reach nothing, because the page implements none of them. Holding it for as long"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// as the dock is open therefore killed pasting everywhere — ⌘F's find box above all, which is where a"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// reader pastes what they are looking for. The dock does not take focus when it opens, so the hold cannot"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "// follow the dock's own focus either; it follows the same line Quick Open draws, and lets go for exactly as"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 33,
+        "removed": 2,
+        "lines": 35,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr184",
+      "pr": 184,
+      "title": "Ship a JDK, not a JRE, so Java reading survives a real build",
+      "date": "2026-11-24",
+      "fix": "f7e8734767fa84f6653f678663f38b56d8fc74f6",
+      "intro": "87979e7d10b0baa7602abd4fb4941a35022bdccf",
+      "introSubject": "feat: deepen semantic review workflows",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/install-language-servers.mjs",
+        "src/lsp.ts"
+      ],
+      "needles": [
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  \"darwin-x64\": [\"OpenJDK21U-jre_x64_mac_hotspot_21.0.11_10.tar.gz\", \"b341fb8ed5b70d49066b98176bc98e30f55082192403deb60e0cd5948b6e7923\", \"https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jre_x64_mac_hotspot_21.0.11_10.tar.gz\"],"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  \"darwin-arm64\": [\"OpenJDK21U-jre_aarch64_mac_hotspot_21.0.11_10.tar.gz\", \"4b7a8cd23102c251c8b8be42a9a5f1263fb337cf1037f6f64b25f3070efe4b76\", \"https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.11_10.tar.gz\"],"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  if (!java) throw new Error(\"Temurin JRE archive did not contain bin/java\");"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "    java: join(base, \"java\", \"jre\", \"bin\", \"java\"),"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "const INITIALIZE_TIMEOUT_MS = 20_000;"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "    const javaHome = join(base, \"jre\");"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 798,
+        "removed": 42,
+        "lines": 840,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr186",
+      "pr": 186,
+      "title": "Copy the caret's line when nothing is selected",
+      "date": "2026-11-24",
+      "fix": "a16c91611675bc9b4db7211675b22348e7985b13",
+      "intro": "1335eb1a4b878f1b095eb8a8a08e88360f9bb097",
+      "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
+      "construction": "omit",
+      "defect": "missing",
+      "paths": [
+        "src/viewer/05-keymap.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/05-keymap.js",
+          "text": "  ensureDiffCursor();"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 470,
+        "removed": 0,
+        "lines": 470,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr187",
+      "pr": 187,
+      "title": "The author column opens at each pane's own edge, not in the spine",
+      "date": "2026-11-24",
+      "fix": "29f7dbdca83a623eed50ca35da32d18cafd159fe",
+      "intro": "87979e7d10b0baa7602abd4fb4941a35022bdccf",
+      "introSubject": "feat: deepen semantic review workflows",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer.css",
+        "src/viewer/13-goto.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer.css",
+          "text": ".mc-diff-blame-loading .d2h-file-side-diff:first-child .mc-diff-gutter-layer { left: calc(100cqw - 164px); }"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": "  grid-template-columns: max-content minmax(0, 1fr);"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": "  padding-left: 8px;"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": "  text-align: left;"
+        },
+        {
+          "file": "src/viewer/13-goto.js",
+          "text": "  item.innerHTML = sideName === 'old' ? lineHtml + blameHtml : blameHtml + lineHtml;"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 491,
+        "removed": 20,
+        "lines": 511,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr185",
+      "pr": 185,
+      "title": "Give the Edit keys back while a caret is in a field",
+      "date": "2026-11-24",
+      "fix": "b68d33438d9ab9e95e74f32ff6ab34ea5df04beb",
+      "intro": "18f8b8e61a9aca1b320066045d39b67f85f49565",
+      "introSubject": "fix(viewer): the keys that fired and said nothing",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/08-dock.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "  if (!dockHoldsMenu) { dockHoldsMenu = true; holdMenuShortcuts(true); }"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "    if (dockHoldsMenu) { dockHoldsMenu = false; holdMenuShortcuts(false); }"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 29,
+        "removed": 10,
+        "lines": 39,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr183",
+      "pr": 183,
+      "title": "Move AGENTS.md's rules into checks, and cut it from 474 lines to 164",
+      "date": "2026-11-23",
+      "fix": "45865d2de8da6183bae7fab77ebbe208540db8bb",
+      "intro": "1d3bc96fb5bd7ab6fc10b09f1e49f2b4f362063d",
+      "introSubject": "feat: open any path, and put kakapo in Applications",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/commands.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/commands.ts",
+          "text": "    if (rawArgs[0] === \"install-app\") { runInstallApp(); return; }"
+        },
+        {
+          "file": "src/commands.ts",
+          "text": "    if (rawArgs[0] === \"uninstall-app\") { runUninstallApp(); return; }"
+        },
+        {
+          "file": "src/commands.ts",
+          "text": "  const base = readOption(args, \"--base\");"
+        },
+        {
+          "file": "src/commands.ts",
+          "text": "  if (base !== undefined) appArgs.push(\"--base\", base);"
+        },
+        {
+          "file": "src/commands.ts",
+          "text": "  const context = readOption(args, \"--context\");"
+        },
+        {
+          "file": "src/commands.ts",
+          "text": "  appArgs.push(\"--context\", context ?? String(DEFAULT_DIFF_CONTEXT));"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 102,
+        "removed": 19,
+        "lines": 121,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr182",
+      "pr": 182,
+      "title": "Paste a stack trace and every frame becomes a link (⌘⇧S)",
+      "date": "2026-11-23",
+      "fix": "630137a3e7110511dce8a8fe7088acf51b116a9f",
+      "intro": "48fdc7e1632c3b1ed278bed27c2f484ff6beefaa",
+      "introSubject": "feat(reading): semantic-token highlighting, and Compare with Clipboard as the patch it is",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/preload.cts",
+        "src/shortcuts.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/preload.cts",
+          "text": "  // Read, for IntelliJ's Compare with Clipboard. The renderer never gets the clipboard on its own — a"
+        },
+        {
+          "file": "src/preload.cts",
+          "text": "  // file:// page cannot read it — and this is the only feature that asks, so it stays beside the write."
+        },
+        {
+          "file": "src/preload.cts",
+          "text": "    try { return clipboard.readText(); } catch { return \"\"; }"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 11,
+        "removed": 1,
+        "lines": 12,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr180",
+      "pr": 180,
+      "title": "The usages popup branches into a call graph",
+      "date": "2026-11-22",
+      "fix": "ec8fc07529b2b5e38078c52072df0677eace4911",
+      "intro": "8b82cfebb21f49534b9e1e2985c0f5644af55246",
+      "introSubject": "feat(viewer): rich source previews, big-repo perf, per-kind prompt contracts",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/diff.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/diff.ts",
+          "text": "  const dot = path.lastIndexOf(\".\");"
+        },
+        {
+          "file": "src/diff.ts",
+          "text": "  const ext = dot >= 0 ? path.slice(dot + 1).toLowerCase() : \"\";"
+        },
+        {
+          "file": "src/diff.ts",
+          "text": "  switch (ext) {"
+        },
+        {
+          "file": "src/diff.ts",
+          "text": "    case \"png\": return \"image/png\";"
+        },
+        {
+          "file": "src/diff.ts",
+          "text": "    case \"jpeg\": return \"image/jpeg\";"
+        },
+        {
+          "file": "src/diff.ts",
+          "text": "    case \"gif\": return \"image/gif\";"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 32,
+        "removed": 1,
+        "lines": 33,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr178",
+      "pr": 178,
+      "title": "An import is not a usage, and a label never wraps inside a word",
+      "date": "2026-11-21",
+      "fix": "36f510fe99977bd04fdc6ba5c0c491768297a03a",
+      "intro": "72adc7e3d541a0f039f3e0d8595af00df52c5bdc",
+      "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer.css"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer.css",
+          "text": ".quick-open.quick-usages .quick-open-search-options { flex-wrap: wrap; }"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 115,
+        "removed": 1,
+        "lines": 116,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr177",
+      "pr": 177,
+      "title": "Cmd+Down is Edit Source, and find usages groups by path segment",
+      "date": "2026-11-20",
+      "fix": "5b646d455db09500bc985fc9a3301caf371c3cb9",
+      "intro": "72adc7e3d541a0f039f3e0d8595af00df52c5bdc",
+      "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/i18n.ts",
+        "src/render.ts",
+        "src/shortcuts.ts",
+        "src/viewer/04-source-tree.js",
+        "src/viewer/17-find-usages.js"
+      ],
+      "needles": [
+        {
+          "file": "src/i18n.ts",
+          "text": "    \"usagegroup.directory\": \"Directory: {path}\","
+        },
+        {
+          "file": "src/i18n.ts",
+          "text": "    \"usagegroup.directory\": \"디렉터리: {path}\","
+        },
+        {
+          "file": "src/viewer/17-find-usages.js",
+          "text": "var usageGrouping = { scope: false, type: true, module: true, flatten: true, directory: false, file: true };"
+        },
+        {
+          "file": "src/viewer/17-find-usages.js",
+          "text": "      id: 'directory',"
+        },
+        {
+          "file": "src/viewer/17-find-usages.js",
+          "text": "      keyOf: function (row) { return usageDirectoryOf(row.path); },"
+        },
+        {
+          "file": "src/viewer/17-find-usages.js",
+          "text": "      orderOf: function () { return 0; },"
+        }
+      ],
+      "shown": {
+        "files": 5,
+        "added": 428,
+        "removed": 43,
+        "lines": 471,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr175",
+      "pr": 175,
+      "title": "Zoom is a row in the shortcut table, and the installer keeps only the archives its pins name",
+      "date": "2026-11-20",
+      "fix": "f9762e26719193c607ab5caaa0d72759326b6ac1",
+      "intro": "87979e7d10b0baa7602abd4fb4941a35022bdccf",
+      "introSubject": "feat: deepen semantic review workflows",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/install-language-servers.mjs"
+      ],
+      "needles": [
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "const RUSTUP_ARCHIVES = Object.freeze({"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  const [rustTarget, rustupChecksum] = RUSTUP_ARCHIVES[target];"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  const jdtName = `jdt-language-server-${SERVER_VERSIONS.jdtls}.tar.gz`;"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  const jdtUrl = `https://download.eclipse.org/jdtls/milestones/1.60.0/${jdtName}`;"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  const jdtArchive = await download(jdtUrl, \"e94c303d8198f977930803582738771fd18c52c5492878410bf222b1aa81ef1d\", cache);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 370,
+        "removed": 0,
+        "lines": 370,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr174",
+      "pr": 174,
+      "title": "Review a pull request from a link, and keep worktrees out of the welcome screen",
+      "date": "2026-11-20",
+      "fix": "f2df51725fe6de5fbd77adee36465a177715f5c3",
+      "intro": "0798cb0f9d9d6a3c3569b6a1f950e6cccbf242b2",
+      "introSubject": "feat: read a pull request by its link, compare against a branch tip, and stop swallowing writes",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/git.ts",
+        "src/github-pr.ts",
+        "src/i18n.ts",
+        "src/viewer/13-goto.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "import { localRevisionFor, lookupPullRequest, parsePullRequestRef, remoteSlug } from \"./github-pr.js\";"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "    const text = typeof payload?.text === \"string\" ? payload.text : \"\";"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "    const root = state.options.root;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "    const ref = parsePullRequestRef(text, remoteSlug(root));"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "    if (!ref) return { ok: false, error: \"pr-unreadable\" };"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "    const found = lookupPullRequest(root, ref);"
+        }
+      ],
+      "shown": {
+        "files": 5,
+        "added": 368,
+        "removed": 58,
+        "lines": 426,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr171",
+      "pr": 171,
+      "title": "a language-server cache sweep that reclaimed nothing",
+      "date": "2026-11-20",
+      "fix": "157d15d73a3045ac5524b6648dc6935871694936",
+      "intro": "7451f67296876ce52170e406fa0fa8d505c4848e",
+      "introSubject": "perf(analysis): a sibling worktree now opens on what the first one already worked out (#160)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/server-cache.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "import { reclaimServerCaches } from \"./server-cache.js\";"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "      if (reclaimed.length) console.error(`[kakapo] reclaimed ${reclaimed.length} language-server caches unused for 30 days`);"
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "import { mkdirSync, readdirSync, statSync, utimesSync } from \"node:fs\";"
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "const RECLAIM_UNUSED_DAYS = 30;"
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "const RECLAIM_PER_RUN = 24;"
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "  const stale: string[] = [];"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 98,
+        "removed": 4,
+        "lines": 102,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr168",
+      "pr": 168,
+      "title": "a statement keyword was read as a method of that name",
+      "date": "2026-11-20",
+      "fix": "fa80907668a0f506d5963429e66239e08923fad0",
+      "intro": "85560393a1cdf35029af7074ff66e7134964e7d9",
+      "introSubject": "fix(navigation): the heuristic index could not read a C#/Java method whose return type comes before its name (#163)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/analysis-index.ts",
+        "src/viewer/15-semantic-navigation.js"
+      ],
+      "needles": [
+        {
+          "file": "src/analysis-index.ts",
+          "text": "const DECLARATION_PATTERNS: Array<{ kind: string; re: RegExp; extensions?: Set<string> }> = ["
+        },
+        {
+          "file": "src/viewer/15-semantic-navigation.js",
+          "text": "    const forFile = RETURN_TYPE_BEFORE_NAME_EXTENSIONS.test(file.path) ? withReturnType : matchers;"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 32,
+        "removed": 5,
+        "lines": 37,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr166",
+      "pr": 166,
+      "title": "sorbet, kotlin-lsp and phpactor: three cache scopes decided by measurement",
+      "date": "2026-11-19",
+      "fix": "451b4afa060775eacc8e1da66eafe4ef71e3d12d",
+      "intro": "7451f67296876ce52170e406fa0fa8d505c4848e",
+      "introSubject": "perf(analysis): a sibling worktree now opens on what the first one already worked out (#160)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/server-cache.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/server-cache.ts",
+          "text": "  ruby: \"worktree\","
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "  for (const [family, directory] of Object.entries(SERVER_CACHE_DIRECTORIES)) {"
+        },
+        {
+          "file": "src/server-cache.ts",
+          "text": "    if (SERVER_CACHE_SCOPES[family] === \"shared\") continue;"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 86,
+        "removed": 0,
+        "lines": 86,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr164",
+      "pr": 164,
+      "title": "drive the real app over the index clangd leaves in the project",
+      "date": "2026-11-19",
+      "fix": "dab61c5403ed4e9b958bc290e20df7f7c35d5258",
+      "intro": "e707be7572de92b7b70c649f1e9ee486869c51d1",
+      "introSubject": "test(navigation): a table of what kakapo does against what IntelliJ does",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/lib/app-harness.mjs"
+      ],
+      "needles": [
+        {
+          "file": "scripts/lib/app-harness.mjs",
+          "text": "export function launchApp(repo) {"
+        },
+        {
+          "file": "scripts/lib/app-harness.mjs",
+          "text": "  const child = spawn(\"node\", [join(ROOT, \"bin/kakapo.js\"), repo, \"--foreground\"], {"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 195,
+        "removed": 0,
+        "lines": 195,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr163",
+      "pr": 163,
+      "title": "fix(navigation): the heuristic index could not read a C#/Java method whose return type comes before its name",
+      "date": "2026-11-19",
+      "fix": "85560393a1cdf35029af7074ff66e7134964e7d9",
+      "intro": "b3294e713d87185d890899b77bb896a2ac7f41f6",
+      "introSubject": "perf: the index that covers the warm-up window was built during it",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/analysis-index.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  const python = extname(path).toLowerCase() === \".py\";"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "    const record = declarationFromLine(path, code, lineIndex, lines[lineIndex], enumIndent >= 0 && indent > enumIndent);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 83,
+        "removed": 37,
+        "lines": 120,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr161",
+      "pr": 161,
+      "title": "an index clangd wrote into the project no longer shows up as a change",
+      "date": "2026-11-19",
+      "fix": "bf0f6dcc94d90251f8fd4b4eaae38ca1c970fada",
+      "intro": "5c1a7621d70c2dca5be3529ae6783e3a3dfed6fa",
+      "introSubject": "feat: strip kakapo to an ultralight diff reader",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/diff.ts",
+        "src/review-bodies.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/review-bodies.ts",
+          "text": "import { canonicalWorkspaceRoot, git } from \"./git.js\";"
+        },
+        {
+          "file": "src/review-bodies.ts",
+          "text": "    ? git(root, [\"ls-files\", \"--others\", \"--exclude-standard\", \"--\", \".\"])"
+        },
+        {
+          "file": "src/review-bodies.ts",
+          "text": "        .split(\"\\n\").filter(Boolean)"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 143,
+        "removed": 5,
+        "lines": 148,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr160",
+      "pr": 160,
+      "title": "perf(analysis): a sibling worktree now opens on what the first one already worked out",
+      "date": "2026-11-19",
+      "fix": "7451f67296876ce52170e406fa0fa8d505c4848e",
+      "intro": "87979e7d10b0baa7602abd4fb4941a35022bdccf",
+      "introSubject": "feat: deepen semantic review workflows",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/analysis.ts",
+        "src/app-main.ts",
+        "src/lsp.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/lsp.ts",
+          "text": "import { createHash } from \"node:crypto\";"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "import { tmpdir } from \"node:os\";"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "function projectCacheKey(root: string): string {"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "  return createHash(\"sha256\").update(resolve(root)).digest(\"hex\").slice(0, 16);"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "        GOCACHE: join(tmpdir(), \"kakapo-go\", projectCacheKey(context.root), \"build\"),"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "        GOMODCACHE: join(tmpdir(), \"kakapo-go\", projectCacheKey(context.root), \"modules\"),"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 483,
+        "removed": 51,
+        "lines": 534,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr156",
+      "pr": 156,
+      "title": "fix(navigation): ⌘B offered call sites as declarations, and kept them after the server answered",
+      "date": "2026-11-19",
+      "fix": "13a24b438192a40e08fa9e0413f2fa8b7d21f9d4",
+      "intro": "426618e6f7af1116150d3576184f592f8e553b24",
+      "introSubject": "feat: release Kakapo 0.2.0",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/analysis-index.ts",
+        "src/viewer/15-semantic-navigation.js"
+      ],
+      "needles": [
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  { kind: \"function\", re: /^\\s*(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?function\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  { kind: \"type\", re: /^\\s*(?:export\\s+)?(interface|type|enum)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  { kind: \"variable\", re: /^\\s*(?:export\\s+)?(?:const|let|var|val)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  { kind: \"function\", re: /^\\s*(?:(?:public|private|protected|internal|abstract|final|open|override|suspend|inline|operator|static|async)\\s+)*(?:fun|def|fn|func)\\s+([A-Za-z_$][A-Za-z0-9_$]*)/ },"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "  { kind: \"method\", re: /^\\s*(?:(?:public|private|protected|internal|abstract|final|open|override|suspend|inline|operator|static|async)\\s+)*([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\([^)]*\\)\\s*(?::\\s*[^=]+)?\\s*(?:\\{|=>)/ },"
+        },
+        {
+          "file": "src/analysis-index.ts",
+          "text": "    const name = match[2] && [\"class\", \"interface\", \"object\", \"enum\", \"trait\", \"struct\", \"type\"].includes(match[1]) ? match[2] : match[1];"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 528,
+        "removed": 0,
+        "lines": 528,
+        "newFiles": 2
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr155",
+      "pr": 155,
+      "title": "feat(highlight): both views now keep what the language server told them",
+      "date": "2026-11-19",
+      "fix": "d9d063c2826009ca62655aa0c140c09cf669b276",
+      "intro": "48fdc7e1632c3b1ed278bed27c2f484ff6beefaa",
+      "introSubject": "feat(reading): semantic-token highlighting, and Compare with Clipboard as the patch it is",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/lsp.ts",
+        "src/viewer/10-source-view.js",
+        "src/viewer/11-render-http.js"
+      ],
+      "needles": [
+        {
+          "file": "src/lsp.ts",
+          "text": "      tokens.push({ lineIndex: Math.max(0, line), startColumn: Math.max(0, column), length, type });"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "              tokenModifiers: [],"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "        const provider = (result as { capabilities?: { semanticTokensProvider?: { legend?: { tokenTypes?: unknown } } } })"
+        },
+        {
+          "file": "src/lsp.ts",
+          "text": "          ?.capabilities?.semanticTokensProvider;"
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "var SEMANTIC_TOKEN_CLASS = {"
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  namespace: 'tok-type', type: 'tok-type', class: 'tok-type', enum: 'tok-type', interface: 'tok-type',"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 178,
+        "removed": 2,
+        "lines": 180,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr152",
+      "pr": 152,
+      "title": "chore(lsp): bump the Kotlin language server to 271.2085.0",
+      "date": "2026-11-16",
+      "fix": "47541c733e898c45d20341314b321b35ab3e6753",
+      "intro": "18f8b8e61a9aca1b320066045d39b67f85f49565",
+      "introSubject": "fix(viewer): the keys that fired and said nothing",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/install-language-servers.mjs"
+      ],
+      "needles": [
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  // 2026-09-16, 263.4702.0 (2026-09-13) by 2026-10-16, 263.6379.0 (2026-10-03) by 2026-11-01 — four to"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  // seven weeks, so expect to bump this a few times a year rather than once. The expired binary exits 7"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  kotlin: \"263.7084.0\","
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  \"darwin-x64\": [\"kotlin-server-263.7084.0.sit\", \"b29c393a5e541153d03d626e7946268437e358a667a5f914a126dbb4007664b1\"],"
+        },
+        {
+          "file": "scripts/install-language-servers.mjs",
+          "text": "  \"darwin-arm64\": [\"kotlin-server-263.7084.0-aarch64.sit\", \"b403bf8a54bd458e3ba6731cf8abb3340be08b439c03576dfc02b13faf3694b8\"],"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 35,
+        "removed": 7,
+        "lines": 42,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr153",
+      "pr": 153,
+      "title": "fix(comments): undoing a hand-off takes the comment out of the archive, not just back into the review",
+      "date": "2026-11-16",
+      "fix": "e379812775dd62d527a123797b9d46c636a15d8f",
+      "intro": "0290a902cb098df8c24e1b20e409f01277c7da65",
+      "introSubject": "feat(review): unify questions/change requests into one merged panel",
+      "construction": "omit",
+      "defect": "missing",
+      "paths": [
+        "src/viewer/07-comments.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "function undoLastCommentRemoval() {"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  var batch = commentUndoStack.pop();"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  if (!batch || !batch.length) return false;"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  reviewComments = reviewComments.concat(batch);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 90,
+        "removed": 91,
+        "lines": 181,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr151",
+      "pr": 151,
+      "title": "fix(layout): a narrow window's file tree is as tall as the tree, not a third of the window",
+      "date": "2026-11-16",
+      "fix": "9e37ed5aa278a6755514ee5aab3d7d54a7d7be2d",
+      "intro": "139c7be503030c4fd75a795d77a393355af8db59",
+      "introSubject": "fix(layout): narrowing the window hid the diff behind the file list",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer.css"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer.css",
+          "text": "     does in the wide layout; it is the same .sidebar-scroll. */"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": "  .sidebar { grid-row: 2; grid-column: 1; height: 35vh; border-right: 0; border-bottom: 1px solid var(--border); }"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 5,
+        "removed": 1,
+        "lines": 6,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr149",
+      "pr": 149,
+      "title": "fix(comments): a handed-over comment reads as what was written, and comes back where it came from",
+      "date": "2026-11-16",
+      "fix": "8bc29f0901dd154136106c0eb42c24c5d81f1734",
+      "intro": "88898788f76a94f774ed4457a922386e26971399",
+      "introSubject": "feat(merged): copying a review archives it instead of clearing it",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/07-comments.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "        + escapeHtml(t('archive.restore')) + '\">'"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "        + '<span class=\"archive-text\">' + escapeHtml(String(c.text || '').replace(/\\s+/g, ' ').slice(0, 90)) + '</span>'"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  // Put the reviewer where the comment is, since bringing it back is a decision to look at it again."
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  var back = reviewComments.filter(function (c) { return c.seq === seq; })[0];"
+        },
+        {
+          "file": "src/viewer/07-comments.js",
+          "text": "  if (back && back.path) openSourceAt(back.path, Math.max(0, back.line - 1), 0);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 68,
+        "removed": 3,
+        "lines": 71,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr148",
+      "pr": 148,
+      "title": "Seven open PRs land together: endpoints, Go to Declaration, a restarted language server, and a copy that keeps its blank lines",
+      "date": "2026-11-16",
+      "fix": "16bf2d24e48df6eccf1012d4946f22dfc991f0b0",
+      "intro": "ec3e34e184f2676019ed8cb7b4ded0fd957f8cae",
+      "introSubject": "feat(nav): port IntelliJ's navigation, and verify it where jsdom cannot",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/copy-viewer-assets.mjs",
+        "scripts/navigation-smoke.mjs",
+        "src/analysis.ts",
+        "src/i18n.ts",
+        "src/lsp.ts",
+        "src/shortcuts.ts",
+        "src/viewer/03-quick-open.js",
+        "src/viewer/05-keymap.js",
+        "src/viewer/11-render-http.js",
+        "src/viewer/15-semantic-navigation.js",
+        "src/viewer/16-structure.js"
+      ],
+      "needles": [
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "import { execFileSync, spawn } from \"node:child_process\";"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "import { mkdtempSync, mkdirSync, rmSync, writeFileSync as write, writeFileSync } from \"node:fs\";"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "import { fileURLToPath } from \"node:url\";"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "function checkoutElectronPids() {"
+        }
+      ],
+      "shown": {
+        "files": 11,
+        "added": 1880,
+        "removed": 17,
+        "lines": 1897,
+        "newFiles": 2
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr140",
+      "pr": 140,
+      "title": "fix(compare): say the revision is gone, instead of blaming every file for it",
+      "date": "2026-11-11",
+      "fix": "5a100de08dc523027fb08d1758b6ef50d2c9ae8b",
+      "intro": "cfd2243ad9a7a39cf6657ab3f1a427a07d58db17",
+      "introSubject": "fix(compare): the launch this app is mostly used through",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/types.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/types.ts",
+          "text": "  skippedKind?: \"missing\" | \"missingRevision\" | \"imageLarge\" | \"binary\" | \"large\" | \"budget\" | \"notFile\" | \"unreadable\";"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 1,
+        "removed": 1,
+        "lines": 2,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr139",
+      "pr": 139,
+      "title": "Search Everywhere, IntelliJ's name matcher, Extend Selection — and the offset bugs they found",
+      "date": "2026-11-11",
+      "fix": "b68099b401b689d42021b272a7f1ee5ad0edfd7b",
+      "intro": "ec3e34e184f2676019ed8cb7b4ded0fd957f8cae",
+      "introSubject": "feat(nav): port IntelliJ's navigation, and verify it where jsdom cannot",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "scripts/copy-viewer-assets.mjs",
+        "scripts/navigation-smoke.mjs",
+        "src/analysis.ts",
+        "src/i18n.ts",
+        "src/shortcuts.ts",
+        "src/viewer.css",
+        "src/viewer/00-shortcuts.js",
+        "src/viewer/03-quick-open.js",
+        "src/viewer/05-keymap.js",
+        "src/viewer/16-structure.js"
+      ],
+      "needles": [
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    // ---- ⌥↓ / ⌥↑: step by symbol ------------------------------------------------------------------"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    await page.key(\"ArrowDown\", \"ArrowDown\", 40, 1);"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    await page.key(\"ArrowDown\", \"ArrowDown\", 40, 1);"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    await page.key(\"ArrowUp\", \"ArrowUp\", 38, 1);"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    check(\"⌥↓ steps to the next symbol, ⌥↑ back\", downOnce !== downTwice && backUp === downOnce,"
+        },
+        {
+          "file": "scripts/navigation-smoke.mjs",
+          "text": "    // ---- ⌘⌥H: the call hierarchy, from the real server -------------------------------------------"
+        }
+      ],
+      "shown": {
+        "files": 10,
+        "added": 1698,
+        "removed": 12,
+        "lines": 1710,
+        "newFiles": 2
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr138",
+      "pr": 138,
+      "title": "perf(viewer): stop a caret move from relaying out the whole table",
+      "date": "2026-11-07",
+      "fix": "6cafafc6d89ae54ba737981092027db8f0b7d88c",
+      "intro": "f61363ccc59786187ba1b450ac4617d0fc4a5958",
+      "introSubject": "perf(source): paint the window around the caret first, fill the rest in after",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/10-source-view.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  // While a big file is still filling in (renderSourceTable), the authoritative row order is the model, not"
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  // the DOM — asking the DOM would step only within the painted window. It is also the cheaper answer: this"
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  // runs on every arrow key, and scanning every row of a 30k-line file to move one line never made sense."
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  var model = typeof sourceFill !== 'undefined' && sourceFill ? sourceFill.rowStarts : null;"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 6,
+        "removed": 1,
+        "lines": 7,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr137",
+      "pr": 137,
+      "title": "perf(viewer): a caret move costs what moved, not what the file holds",
+      "date": "2026-11-07",
+      "fix": "eeb2b8a036362b50543ceb6db3b8895dc469d37f",
+      "intro": "81d24fdec8d2b8071304395e55a1a2d19300bbcb",
+      "introSubject": "perf(viewer): build a big file's rows where the reader is, not to the end (#136)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/10-source-view.js",
+        "src/viewer/11-render-http.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  // A big file builds its rows as the reader reaches them, so the line a jump names may not exist yet."
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  // Every \"go to this line\" in the app ends up here, which makes this the one place that has to build it."
+        },
+        {
+          "file": "src/viewer/10-source-view.js",
+          "text": "  buildSourceRowFor(boundedLine);"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "// The row a reader is being SENT to, built if it is not there yet. Rows below the window arrive as the"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "// reader reaches them, so a jump — a definition, a comment, Go to line — can name one that does not exist."
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "// Every such jump passes through setSourceCursor, which is the one place that has to make it exist, and"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 57,
+        "removed": 7,
+        "lines": 64,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr136",
+      "pr": 136,
+      "title": "perf(viewer): build a big file's rows where the reader is, not to the end",
+      "date": "2026-11-07",
+      "fix": "81d24fdec8d2b8071304395e55a1a2d19300bbcb",
+      "intro": "f61363ccc59786187ba1b450ac4617d0fc4a5958",
+      "introSubject": "perf(source): paint the window around the caret first, fill the rest in after",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/11-render-http.js",
+        "src/viewer/17-file-find.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "// Comments and the blame gutter decorate rows, and they ran when only the window existed. Re-run them once"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "// the rest has arrived rather than teaching each one to wait."
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "    const spacer = body.querySelector('.source-spacer');"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "    if (!spacer) { sourceFill = undefined; return; }"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "    expandSourceSpacer(spacer, sourceProgressiveLimits().chunkRows);"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "    if (body.querySelector('.source-spacer')) { scheduleSourceFill(); return; }"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 166,
+        "removed": 9,
+        "lines": 175,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr135",
+      "pr": 135,
+      "title": "fix(viewer): keep an open library file when the project index arrives",
+      "date": "2026-11-07",
+      "fix": "d20eb32db1218af5fea709c67dd4f7673867931f",
+      "intro": "1335eb1a4b878f1b095eb8a8a08e88360f9bb097",
+      "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/01-core.js",
+        "src/viewer/09-views-update.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/01-core.js",
+          "text": "let sourceByPath = new Map(sourceFiles.map((file) => [file.path, file]));"
+        },
+        {
+          "file": "src/viewer/09-views-update.js",
+          "text": "  sourceByPath = new Map(sourceFiles.map(function (f) { return [f.path, f]; }));"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 726,
+        "removed": 0,
+        "lines": 726,
+        "newFiles": 2
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr134",
+      "pr": 134,
+      "title": "fix: colour markdown and shell in the diff, and open a definition inside an archive",
+      "date": "2026-11-07",
+      "fix": "12c71f0ae7efaf881d8a9fdf551e70462c75afab",
+      "intro": "8f165e5afacc92798d156f2d5bb4c9e6380c38c5",
+      "introSubject": "fix(source): a UTF-16 text file was refused as binary, whatever its extension",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/library-source.ts",
+        "src/lsp.ts",
+        "src/util.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/library-source.ts",
+          "text": "import { formatBytes, hashText, isLikelyBinary, languageForPath, readTextFile } from \"./util.js\";"
+        },
+        {
+          "file": "src/util.ts",
+          "text": "    const head = buf.subarray(0, n);"
+        },
+        {
+          "file": "src/util.ts",
+          "text": "    if (bomEncodingOf(head)) return false; // a BOM says text, whatever NULs its encoding needs"
+        },
+        {
+          "file": "src/util.ts",
+          "text": "    return head.includes(0);"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 50,
+        "removed": 6,
+        "lines": 56,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr133",
+      "pr": 133,
+      "title": "fix(viewer): the rename nobody could find, the comment box with no way out, and a test that bet on the clock",
+      "date": "2026-11-05",
+      "fix": "9d72d9fd0ebc177cf7a1b0082a13b574e7da1543",
+      "intro": "1335eb1a4b878f1b095eb8a8a08e88360f9bb097",
+      "introSubject": "feat(app+viewer): activity rail, git branch chip, recent speed-search, ⌘-symbol shortcuts",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/build.ts",
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/01-core.js",
+        "src/viewer/02-diff-nav.js",
+        "src/viewer/03-quick-open.js",
+        "src/viewer/04-source-tree.js",
+        "src/viewer/05-keymap.js",
+        "src/viewer/06-diff-caret.js",
+        "src/viewer/07-comments.js",
+        "src/viewer/09-views-update.js",
+        "src/viewer/10-source-view.js",
+        "src/viewer/11-render-http.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/01-core.js",
+          "text": "  var fileName = ((wrapper.querySelector('.d2h-file-name') || {}).textContent || '').trim();"
+        },
+        {
+          "file": "src/viewer/01-core.js",
+          "text": "    const fileName = wrapper.querySelector('.d2h-file-name')?.textContent?.trim() || '';"
+        },
+        {
+          "file": "src/viewer/01-core.js",
+          "text": "    const fileName = wrapper.querySelector('.d2h-file-name')?.textContent?.trim() || '';"
+        },
+        {
+          "file": "src/viewer/02-diff-nav.js",
+          "text": "  const openPath = document.getElementById('source-viewer')?.dataset.openPath || '';"
+        },
+        {
+          "file": "src/viewer/03-quick-open.js",
+          "text": "  quickActive = Math.min(quickActive, Math.max(quickItems.length - 1, 0));"
+        },
+        {
+          "file": "src/viewer/03-quick-open.js",
+          "text": "    quickResults.innerHTML = '<div class=\"quick-open-empty\">' + escapeHtml(t('quickopen.noFiles')) + '</div>';"
+        }
+      ],
+      "shown": {
+        "files": 14,
+        "added": 4673,
+        "removed": 102,
+        "lines": 4775,
+        "newFiles": 10
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr132",
+      "pr": 132,
+      "title": "fix(viewer): the colour that stopped at ten thousand lines",
+      "date": "2026-11-03",
+      "fix": "78b374e68cbe96902ed74d02d12e721fd9059d07",
+      "intro": "99aef5d46dbeaa237dc195264ee91c745227da98",
+      "introSubject": "perf(viewer): skip syntax highlighting for very large source files (>10k lines)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/11-render-http.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "  // Past ~10k lines, skip syntax highlighting: tokenizing every line is ~half the render cost (measured"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "  // ~4.5ms/1000 lines) and blocks the renderer, while plain escaped rows keep the exact same line structure"
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "  // comments/caret/search/find anchor on — only color is lost, the way editors drop highlighting past a size."
+        },
+        {
+          "file": "src/viewer/11-render-http.js",
+          "text": "  const renderLanguage = lines.length > 10000 ? 'text' : (file.language || 'text');"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 5,
+        "removed": 1,
+        "lines": 6,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr131",
+      "pr": 131,
+      "title": "fix(ux): the menu that answered for a different branch, the dialog that let go of the keyboard, and the jump that went nowhere",
+      "date": "2026-11-02",
+      "fix": "e4a304bf91b96a81eb2027ffe314f7d4b895ecca",
+      "intro": "7a3d27b07e7e424e35079eead9d50fcad51de3b5",
+      "introSubject": "feat: add semantic code review workspace",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/01-core.js",
+        "src/viewer/08-dock.js",
+        "src/viewer/09-views-update.js",
+        "src/viewer/10-source-view.js",
+        "src/viewer/15-analysis-status.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "  var isNewer = function (a, b) {"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "    var pa = String(a).split('.'), pb = String(b).split('.');"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "    for (var i = 0; i < 3; i++) {"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "      var x = parseInt(pa[i], 10) || 0, y = parseInt(pb[i], 10) || 0;"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "      if (x > y) return true;"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "      if (x < y) return false;"
+        }
+      ],
+      "shown": {
+        "files": 8,
+        "added": 903,
+        "removed": 397,
+        "lines": 1300,
+        "newFiles": 2
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr130",
+      "pr": 130,
+      "title": "The find bar: the keyboard it could lose, and IntelliJ's find-toolbar options it never had",
+      "date": "2026-10-27",
+      "fix": "e1f80e606327388faf85469274de4da2051b18c6",
+      "intro": "14bac51ccb014020d6d1d8ebf582cbff2785e95d",
+      "introSubject": "feat: strengthen desktop review and navigation",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/i18n.ts",
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/03-quick-open.js",
+        "src/viewer/17-file-find.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer.css",
+          "text": "  width: min(360px, calc(100vw - 24px));"
+        },
+        {
+          "file": "src/viewer/17-file-find.js",
+          "text": "  var width = Math.min(360, Math.max(220, window.innerWidth - 24));"
+        },
+        {
+          "file": "src/viewer/17-file-find.js",
+          "text": "  var query = fileFindInput.value.toLocaleLowerCase();"
+        },
+        {
+          "file": "src/viewer/17-file-find.js",
+          "text": "    var shown = (container.textContent || '').toLocaleLowerCase();"
+        },
+        {
+          "file": "src/viewer/17-file-find.js",
+          "text": "    var start = result.kind === 'diff' ? result.column : shown.indexOf(query);"
+        },
+        {
+          "file": "src/viewer/17-file-find.js",
+          "text": "    if (start < 0 || shown.slice(start, start + query.length) !== query) start = shown.indexOf(query);"
+        }
+      ],
+      "shown": {
+        "files": 5,
+        "added": 697,
+        "removed": 128,
+        "lines": 825,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr129",
+      "pr": 129,
+      "title": "fix(http): the multipart body and the Digest header were both assembled by hand, and neither was checked",
+      "date": "2026-10-27",
+      "fix": "70a61db83677d122b1258b1dc0a91ee5f8fb71f4",
+      "intro": "f746d06ee3b5de45b6166e00ba8cc3b9475bca05",
+      "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/server.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/server.ts",
+          "text": "    for (const part of request.bodyParts) {"
+        },
+        {
+          "file": "src/server.ts",
+          "text": "const md5 = (value: string): string => createHash(\"md5\").update(value, \"utf8\").digest(\"hex\");"
+        },
+        {
+          "file": "src/server.ts",
+          "text": " * RFC 2617 Digest, with the qop=\"auth\" extension every server that still offers Digest actually uses."
+        },
+        {
+          "file": "src/server.ts",
+          "text": " * MD5 is not a choice here — it is what the scheme specifies, and the alternative is not supporting the"
+        },
+        {
+          "file": "src/server.ts",
+          "text": " * `Authorization: Digest user pass` line IntelliJ's own .http files are written with."
+        },
+        {
+          "file": "src/server.ts",
+          "text": "  const algorithm = (challenge.algorithm ?? \"MD5\").toUpperCase();"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 176,
+        "removed": 23,
+        "lines": 199,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr128",
+      "pr": 128,
+      "title": "fix(http): the cookie jar was missing every rule about when not to send a cookie",
+      "date": "2026-10-27",
+      "fix": "40e0633d27fea07a6f79b1ccaade48f62d1bd4d7",
+      "intro": "f746d06ee3b5de45b6166e00ba8cc3b9475bca05",
+      "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/http-files.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/http-files.ts",
+          "text": "type Cookie = { domain: string; path: string; name: string; value: string; expires: number };"
+        },
+        {
+          "file": "src/http-files.ts",
+          "text": "/** IntelliJ's own jar format — `# domain path name value date` — so the file stays readable and editable. */"
+        },
+        {
+          "file": "src/http-files.ts",
+          "text": "    const [domain, path, name, value, date] = trimmed.split(/\\t/);"
+        },
+        {
+          "file": "src/http-files.ts",
+          "text": "    cookies.push({ domain, path: path || \"/\", name, value: value ?? \"\", expires: Number(date) || -1 });"
+        },
+        {
+          "file": "src/http-files.ts",
+          "text": "  return \"# domain\\tpath\\tname\\tvalue\\tdate (-1 never expires)\\n\""
+        },
+        {
+          "file": "src/http-files.ts",
+          "text": "    + cookies.map((c) => [c.domain, c.path, c.name, c.value, String(c.expires)].join(\"\\t\")).join(\"\\n\") + \"\\n\";"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 191,
+        "removed": 0,
+        "lines": 191,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr127",
+      "pr": 127,
+      "title": "fix(http): a redirect to another host was handed the reviewer's credentials",
+      "date": "2026-10-27",
+      "fix": "2f71c86146a2ee1a4d424dcce7595d35153a7b49",
+      "intro": "f746d06ee3b5de45b6166e00ba8cc3b9475bca05",
+      "introSubject": "feat(http): port IntelliJ's HTTP Client into the .http runner",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/server.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/server.ts",
+          "text": "      if (request.auth?.type === \"basic\") headers.Authorization = basicHeader(request.auth.user, request.auth.password);"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 176,
+        "removed": 23,
+        "lines": 199,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr126",
+      "pr": 126,
+      "title": "fix(comments): the shared notes file was never wired up, and a renumbered reply lost its parent",
+      "date": "2026-10-26",
+      "fix": "12f75fa6d0f5fe9b35f2e9b8621a52d2a8ef133d",
+      "intro": "5805243e3864d6305eab0f4eaf2e9f0e1d4ca91a",
+      "introSubject": "refactor(review): one store — a comment is a comment, whoever wrote it",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/comments-file.ts",
+        "src/viewer/07-comments.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "  // The review conversation (see comments-file.ts): this window's comments.jsonl path, the last-seen"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "  // mtime+size, and the poll timer that picks up whatever an agent appended — all independent of --watch."
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "  commentsFile?: string;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "  commentsSig?: string;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "  state.commentsFile = commentsFilePath(state.options.root); // new repo -> that worktree's own thread"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "  state.commentsSig = undefined;"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 340,
+        "removed": 178,
+        "lines": 518,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr125",
+      "pr": 125,
+      "title": "fix: five bugs where the code asked the wrong question",
+      "date": "2026-10-26",
+      "fix": "3367544f48dbafb3a9ab02d8fa4c7891c6417441",
+      "intro": "72adc7e3d541a0f039f3e0d8595af00df52c5bdc",
+      "introSubject": "feat(nav): modules and test sources, and the rest of the usage view's grouping stack",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/project-layout.ts",
+        "src/search.ts",
+        "src/viewer/14-project-layout.js"
+      ],
+      "needles": [
+        {
+          "file": "src/project-layout.ts",
+          "text": "    if (!/\\.iml$/i.test(relative)) continue;"
+        },
+        {
+          "file": "src/project-layout.ts",
+          "text": "      if (!folder) continue;"
+        },
+        {
+          "file": "src/project-layout.ts",
+          "text": "    const patterns = (pnpm.match(/^\\s*-\\s*['\"]?([^'\"\\n#]+)['\"]?\\s*$/gm) ?? [])"
+        },
+        {
+          "file": "src/project-layout.ts",
+          "text": "      .map((line) => line.replace(/^\\s*-\\s*['\"]?/, \"\").replace(/['\"]?\\s*$/, \"\").trim());"
+        },
+        {
+          "file": "src/project-layout.ts",
+          "text": "    const members = patterns.flatMap((pattern) => expandMemberPattern(root, pattern));"
+        },
+        {
+          "file": "src/project-layout.ts",
+          "text": "  const cargoWorkspace = /\\[workspace\\][^[]*?members\\s*=\\s*\\[([^\\]]*)\\]/s.exec(cargo);"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 656,
+        "removed": 0,
+        "lines": 656,
+        "newFiles": 2
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr124",
+      "pr": 124,
+      "title": "fix(viewer): the source view came up empty with more than one tab — and say when an answer is provisional",
+      "date": "2026-10-26",
+      "fix": "818cf45e776733b204bc1e2fb975d49efa1e610d",
+      "intro": "339593b4471f7fa4485ca01d1e8f1f668b71f2cd",
+      "introSubject": "feat(nav): the usage view's UI, and IntelliJ's File Colors",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer/14-project-layout.js",
+        "src/viewer/17-find-usages.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "var PROJECT_TEST_FOLDER_MARK = '<svg class=\"folder-mark\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\">'"
+        },
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "  + '<polygon fill=\"#F26522\" points=\"9.25 10.75 12.75 14.25 5.75 14.25\" transform=\"rotate(-90 9.25 12.5)\"/></svg>';"
+        },
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "var PROJECT_MODULE_FOLDER_MARK = '<svg class=\"folder-mark\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\">'"
+        },
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "  + '<polygon fill=\"#40B6E0\" points=\"10 16 16 16 16 10 10 10\"/></svg>';"
+        },
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "var PROJECT_MODULE_GROUP_FOLDER_MARK = '<svg class=\"folder-mark\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\">'"
+        },
+        {
+          "file": "src/viewer/14-project-layout.js",
+          "text": "  + '<polygon fill=\"#40B6E0\" points=\"9 16 12 16 12 13 9 13\"/><polygon fill=\"#40B6E0\" points=\"9 12 12 12 12 9 9 9\"/></svg>';"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 192,
+        "removed": 12,
+        "lines": 204,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr34",
+      "pr": 34,
+      "title": "fix(terminal): a jamo cut off by an SGR joins its syllable before xterm draws it",
+      "date": "2026-08-28",
+      "fix": "bd102349f592a6c1817079b58e6d39e3f17490bb",
+      "intro": "ea38eeaedd3ec119e03a7324b4d110e42c216f3b",
+      "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/preload.cts"
+      ],
+      "needles": [
+        {
+          "file": "src/preload.cts",
+          "text": "    ipcRenderer.on(\"kakapo:pty-data\", (_event, msg: { id: number; data: string }) => cb(msg));"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 33,
+        "removed": 0,
+        "lines": 33,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr26",
+      "pr": 26,
+      "title": "Merge develop into main: Explain walkthroughs, terminal fixes, merge-driven releases",
+      "date": "2026-08-13",
+      "fix": "a5bb8fd511b8bcb66b74a75bd765992f0fb542b8",
+      "intro": "1f8e2320c9e49bee51a39a4a86a95a368ed1b321",
+      "introSubject": "feat(review): agent answers to comments + Cmd+F7 comment navigation (#14)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/answers-ipc.ts",
+        "src/app-main.ts",
+        "src/app-terminal-ipc.ts",
+        "src/i18n.ts",
+        "src/preload.cts",
+        "src/viewer.css",
+        "src/viewer/05-keymap.js",
+        "src/viewer/06-diff-caret.js",
+        "src/viewer/07-comments.js",
+        "src/viewer/08-dock.js",
+        "src/viewer/19-terminal.js"
+      ],
+      "needles": [
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "import type { IpcMain, IpcMainEvent, IpcMainInvokeEvent } from \"electron\";"
+        },
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "import { mkdirSync, readFileSync, writeFileSync } from \"node:fs\";"
+        },
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "// One item in the answers checklist: kakapo pre-fills everything except `answer`/`answeredAt`, which the"
+        },
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "// agent fills in by editing the file in place. `seq` is the review comment's own id (07-comments.js), the"
+        },
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "// only field stable across a comment's text being edited later."
+        },
+        {
+          "file": "src/answers-ipc.ts",
+          "text": "export type AnswersItem = {"
+        }
+      ],
+      "shown": {
+        "files": 11,
+        "added": 313,
+        "removed": 10,
+        "lines": 323,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr25",
+      "pr": 25,
+      "title": "fix(hub): give the collapsed usage ring a fixed footprint",
+      "date": "2026-08-12",
+      "fix": "2a742cec046a162c6acd790e1d0efcabc6a71e8e",
+      "intro": "dfbe858417a92abac96220d096e183e67d1a7487",
+      "introSubject": "feat(rail): group agent usage by provider, and give the collapsed rail an identity",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/shell-pages.ts"
+      ],
+      "needles": [
+        {
+          "file": "src/shell-pages.ts",
+          "text": ".usage-ring-wrap{position:relative;display:grid;place-items:center}"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 97,
+        "removed": 60,
+        "lines": 157,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr19",
+      "pr": 19,
+      "title": "feat(workspace): Orca-style rail redesign, custom context menu, shell-page refactor",
+      "date": "2026-07-29",
+      "fix": "5f658cef1c6dc3dd09134e39f4d38fbe9dba471b",
+      "intro": "5317dbf68e6fe4a10e03c166ad7ff3632d89412a",
+      "introSubject": "feat(workspace): single-instance hub — always-visible rail, native menu, activity, project dropdown (#18)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/hub-preload.cts",
+        "src/viewer/05-keymap.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, protocol, shell, WebContentsView } from \"electron\";"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "const HUB_WIDTH = 52;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "const HUB_EXPANDED = HUB_WIDTH + 264;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "const TITLEBAR_H = 38;"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "// The workspace tile context menu is a NATIVE menu, not an HTML one. The HTML menu lived on the shell page,"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "// which renders BEHIND the review views, so it had to hide every view to be seen — blanking the main panel."
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 1006,
+        "removed": 60,
+        "lines": 1066,
+        "newFiles": 1
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr18",
+      "pr": 18,
+      "title": "feat(workspace): single-instance hub — always-visible rail, native menu, activity, project dropdown",
+      "date": "2026-07-28",
+      "fix": "5317dbf68e6fe4a10e03c166ad7ff3632d89412a",
+      "intro": "f0fd8281c867a44c75c96fc3ad35ba8f3c9e9c84",
+      "introSubject": "feat(review): reveal-open-file (⌥F1), multi-select viewed, comment actions menu",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/04-source-tree.js",
+        "src/viewer/05-keymap.js"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "  var openPath = (document.getElementById('source-viewer') && document.getElementById('source-viewer').dataset.openPath) || '';"
+        },
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "  if (!openPath && typeof diffActiveWrapper === 'function') {"
+        },
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "    var w = diffActiveWrapper();"
+        },
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "    var n = w && w.querySelector('.d2h-file-name');"
+        },
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "    if (n && n.textContent) openPath = n.textContent.trim();"
+        },
+        {
+          "file": "src/viewer/04-source-tree.js",
+          "text": "  if (!openPath) return;"
+        }
+      ],
+      "shown": {
+        "files": 4,
+        "added": 176,
+        "removed": 23,
+        "lines": 199,
+        "newFiles": 0
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr11",
+      "pr": 11,
+      "title": "feat(review): patch-set compare — base selector + Cmd+9 commit-range diff (#11)",
+      "date": "2026-07-26",
+      "fix": "c9c8b794a2d87ce543a93584078f4206c6fedd14",
+      "intro": "426618e6f7af1116150d3576184f592f8e553b24",
+      "introSubject": "feat: release Kakapo 0.2.0",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-review-ipc.ts",
+        "src/render-tree.ts",
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/08-dock.js",
+        "src/viewer/09-views-update.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-review-ipc.ts",
+          "text": "  options: { root: string; base?: string; staged: boolean };"
+        },
+        {
+          "file": "src/app-review-ipc.ts",
+          "text": "    const materialized = materializeDeferredSourceFile(state.options.root, record);"
+        },
+        {
+          "file": "src/render-tree.ts",
+          "text": "    return '<div class=\"empty-nav\">No changed files</div>';"
+        },
+        {
+          "file": "src/render.ts",
+          "text": "    `<div class=\"sidebar-footer\"><span class=\"app-version\" aria-label=\"Kakapo${packageVersion ? \" v\" + escapeAttr(packageVersion) : \"\"}\">${brandMark}${packageVersion ? '<span class=\"app-version-text\">v' + escapeHtml(packageVersion) + \"</span>\" : \"\"}</span>${input.app ? `<span id=\"analysis-status\" class=\"analysis-status is-idle\" data-phase=\"idle\" data-generation=\"0\" title=\"Code analysis has not started\"><span class=\"analysis-status-dot\" aria-hidden=\"true\"></span><span class=\"analysis-status-loader\" aria-hidden=\"true\">${brandMark}</span><span class=\"analysis-status-label\">Analysis idle</span></span>` : \"\"}<span id=\"app-update-flag\" class=\"app-update-flag hidden\" data-i18n=\"sidebar.updateAvailable\" data-i18n-title=\"settings.updateAvailable\" title=\"Update available\">update available</span></div>`,"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": ".analysis-status-loader { display: none; flex: none; width: 24px; height: 24px; }"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": ".analysis-status-loader .kakapo-mark { width: 24px; height: 24px; }"
+        }
+      ],
+      "shown": {
+        "files": 6,
+        "added": 637,
+        "removed": 363,
+        "lines": 1000,
+        "newFiles": 2
+      },
+      "band": "huge",
+      "reproduces": true
+    },
+    {
+      "id": "pr15",
+      "pr": 15,
+      "title": "feat(explain): AI-authored content-spec explain view (⌘7)",
+      "date": "2026-07-25",
+      "fix": "08400583d26ef94045ea59f19a55312d02e7c4a3",
+      "intro": "ea38eeaedd3ec119e03a7324b4d110e42c216f3b",
+      "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/i18n.ts",
+        "src/render.ts",
+        "src/viewer.css",
+        "src/viewer/08-dock.js",
+        "src/viewer/19-terminal.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "      { label: \"Focus Previous Pane\", accelerator: \"CommandOrControl+Alt+[\", click: () => sendToFocused(\"kakapo:terminal-pane-focus\", -1) },"
+        },
+        {
+          "file": "src/app-main.ts",
+          "text": "      { label: \"Focus Next Pane\", accelerator: \"CommandOrControl+Alt+]\", click: () => sendToFocused(\"kakapo:terminal-pane-focus\", 1) },"
+        },
+        {
+          "file": "src/render.ts",
+          "text": "        '<kbd>⌘⌥[ / ]</kbd><span data-i18n=\"kbd.focusPane\">Focus prev / next pane</span>' +"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": ".terminal-backdrop { position: fixed; inset: 0; z-index: 59; background: color-mix(in srgb, #000 40%, transparent); }"
+        },
+        {
+          "file": "src/viewer.css",
+          "text": "body.terminal-send-mode .sidebar-resizer { opacity: 0.25; pointer-events: none; }"
+        },
+        {
+          "file": "src/viewer/19-terminal.js",
+          "text": "  var sendModeText = null, sendModeIdx = 0;"
+        }
+      ],
+      "shown": {
+        "files": 6,
+        "added": 599,
+        "removed": 15,
+        "lines": 614,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr14",
+      "pr": 14,
+      "title": "feat(review): agent answers to comments + Cmd+F7 comment navigation",
+      "date": "2026-07-25",
+      "fix": "1f8e2320c9e49bee51a39a4a86a95a368ed1b321",
+      "intro": "ea38eeaedd3ec119e03a7324b4d110e42c216f3b",
+      "introSubject": "feat(terminal): restore the integrated xterm terminal and its shortcuts (#5)",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-terminal-ipc.ts",
+        "src/viewer/08-dock.js",
+        "src/viewer/19-terminal.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-terminal-ipc.ts",
+          "text": "      env: ensureUtf8Locale({ ...sanitizeTerminalEnv(process.env), TERM: \"xterm-256color\", COLORTERM: \"truecolor\" }),"
+        },
+        {
+          "file": "src/viewer/19-terminal.js",
+          "text": "      // F7 / Shift+F7 are diff prev/next-change nav. Don't let the terminal eat them (it would send an"
+        },
+        {
+          "file": "src/viewer/19-terminal.js",
+          "text": "      // escape sequence to the shell); return false so xterm ignores the key and it bubbles to the document"
+        },
+        {
+          "file": "src/viewer/19-terminal.js",
+          "text": "      // handler. We DON'T blur — the diff caret is a JS cursor, so nav runs while the terminal keeps focus."
+        },
+        {
+          "file": "src/viewer/19-terminal.js",
+          "text": "      if (e.type === 'keydown' && e.key === 'F7' && !e.metaKey && !e.ctrlKey && !e.altKey) return false;"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 526,
+        "removed": 13,
+        "lines": 539,
+        "newFiles": 2
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr13",
+      "pr": 13,
+      "title": "fix(review): merged-panel Cmd+A/Cmd+C select-all-and-copy-all",
+      "date": "2026-07-25",
+      "fix": "e74e2f4ff2c2acd8912a2590c687453061cf03e9",
+      "intro": "0290a902cb098df8c24e1b20e409f01277c7da65",
+      "introSubject": "feat(review): unify questions/change requests into one merged panel",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/viewer.css"
+      ],
+      "needles": [
+        {
+          "file": "src/viewer.css",
+          "text": ".mc-merged-select-all .mc-merged-preview { background: color-mix(in srgb, var(--active) 20%, transparent); }"
+        }
+      ],
+      "shown": {
+        "files": 1,
+        "added": 34,
+        "removed": 21,
+        "lines": 55,
+        "newFiles": 0
+      },
+      "band": "small",
+      "reproduces": true
+    },
+    {
+      "id": "pr5",
+      "pr": 5,
+      "title": "feat(terminal): restore the integrated xterm terminal and its shortcuts",
+      "date": "2026-07-24",
+      "fix": "ea38eeaedd3ec119e03a7324b4d110e42c216f3b",
+      "intro": "7a3d27b07e7e424e35079eead9d50fcad51de3b5",
+      "introSubject": "feat: add semantic code review workspace",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/app-main.ts",
+        "src/render.ts",
+        "src/viewer/08-dock.js"
+      ],
+      "needles": [
+        {
+          "file": "src/app-main.ts",
+          "text": "  // Window teardown: clear this window's watch timer and drop its state."
+        },
+        {
+          "file": "src/render.ts",
+          "text": "import { diff2HtmlCss, diffCss, diffScript } from \"./assets.js\";"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "  return document.getElementById('mc-merged-panel') || document.getElementById('mc-memo-panel');"
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "  // Maximize only the merged/memo panel that currently owns focus."
+        },
+        {
+          "file": "src/viewer/08-dock.js",
+          "text": "  if (!(ae && ae.closest && ae.closest('.dock-panel'))) return;"
+        }
+      ],
+      "shown": {
+        "files": 3,
+        "added": 613,
+        "removed": 158,
+        "lines": 771,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    },
+    {
+      "id": "pr4",
+      "pr": 4,
+      "title": "fix: stop showing directory path in the changed-files sidebar",
+      "date": "2026-07-23",
+      "fix": "b45c11781abc93dc0f2b514b17bd32f0eed24a4b",
+      "intro": "426618e6f7af1116150d3576184f592f8e553b24",
+      "introSubject": "feat: release Kakapo 0.2.0",
+      "construction": "replay",
+      "defect": "wrong",
+      "paths": [
+        "src/render-tree.ts",
+        "src/viewer.css"
+      ],
+      "needles": [
+        {
+          "file": "src/render-tree.ts",
+          "text": "    const dir = slash > 0 ? file.displayPath.slice(0, slash) : \"\";"
+        },
+        {
+          "file": "src/render-tree.ts",
+          "text": "      `<span class=\"change-name\"><span class=\"path\">${escapeHtml(name)}</span>${dir ? `<span class=\"change-dir\">${escapeHtml(dir)}</span>` : \"\"}</span>`,"
+        }
+      ],
+      "shown": {
+        "files": 2,
+        "added": 434,
+        "removed": 118,
+        "lines": 552,
+        "newFiles": 1
+      },
+      "band": "agent",
+      "reproduces": true
+    }
+  ],
+  "rejected": [
+    {
+      "pr": 194,
+      "fix": "d1c0e05506d92a1f284a51c6a9a78ad73e3f9fc6",
+      "why": "the fix changed no code file, only .claude/skills/verify-kakapo-idea/SKILL.md, .claude/skills/verify-kakapo-idea/clicking-the-card.mjs, .claude/skills/verify-kakapo-idea/drive.mjs, AGENTS.md"
+    },
+    {
+      "pr": 193,
+      "fix": "43dae5688bac172df70fd0e635e458bc2b577e19",
+      "why": "the fix changed no code file, only .claude/skills/verify-kakapo-idea/SKILL.md, .claude/skills/verify-kakapo-idea/archive-and-history.mjs, .claude/skills/verify-kakapo-idea/comment-box-and-history.mjs, .claude/skills/verify-kakapo-idea/drive.mjs"
+    },
+    {
+      "pr": 192,
+      "fix": "7608762c28d9d04ccffd60fcbd4e7ac1751a67b9",
+      "why": "the fix only created code files (scripts/idea-review.mjs), so the defect has neither text nor a place in existing code"
+    },
+    {
+      "pr": 191,
+      "fix": "2630d418fb9b7aff110148e41b4b1a635384169e",
+      "why": "the fix only created code files (scripts/intellij-keymap.mjs), so the defect has neither text nor a place in existing code"
+    },
+    {
+      "pr": 190,
+      "fix": "aa87665d17648fe5973c6b1bb57d7bcdb8196d39",
+      "why": "the fix only created code files (scripts/gradle-with-bundled-jdk.mjs), so the defect has neither text nor a place in existing code"
+    },
+    {
+      "pr": 181,
+      "fix": "fa58021c0533b7794636722f676a4c762654921e",
+      "why": "the fix changed no code file, only .gitignore, .unlazy/bounty-2026-10-26-GATES.md, .unlazy/bounty-round-2-GATES.md, .unlazy/bounty-round-3-GATES.md"
+    },
+    {
+      "pr": 179,
+      "fix": "d091c3c062d59024bd20276e71bad27bf08a5bfa",
+      "why": "the fix changed no code file, only AGENTS.md, README.md, README_KR.md"
+    },
+    {
+      "pr": 170,
+      "fix": "1babdb1e3d4557e5e885eae5a8be0802fa47e3c5",
+      "why": "the fix changed no code file, only .github/workflows/test.yml, AGENTS.md"
+    },
+    {
+      "pr": 162,
+      "fix": "6b9b34dd22dcd2019be54ee357c2a725ca048021",
+      "why": "the fix changed no code file, only package-lock.json, package.json"
+    },
+    {
+      "pr": 150,
+      "fix": "6cf95675b76f979fabcf74bb8a232f73aaa2baf7",
+      "why": "the fix changed no code file, only test/no-server-flag.test.mjs"
+    },
+    {
+      "pr": 41,
+      "fix": "1101466f63e778fa26d467c40767b0c1182a231d",
+      "why": "the fix only created code files (src/computer-use.ts), so the defect has neither text nor a place in existing code"
+    },
+    {
+      "pr": 41,
+      "fix": "84f3b70af5d76ae7aa58d02d78c863ca3ef6fe00",
+      "why": "the fix only created code files (src/computer-use.ts), so the defect has neither text nor a place in existing code"
+    },
+    {
+      "pr": 23,
+      "fix": "7a9ec14fad7249ec3142cfd88de7d4b8c776b542",
+      "why": "the fix changed no code file, only package-lock.json, package.json, test/views.test.mjs"
+    },
+    {
+      "pr": 21,
+      "fix": "def562822deec8560de7e2ae0268c3db3658e2ca",
+      "why": "the fix changed no code file, only package-lock.json, package.json, test/electron-runtime.test.mjs"
+    },
+    {
+      "pr": 22,
+      "fix": "f34c57ed18604ae6bb1a7909ab291fe2d70ca7be",
+      "why": "the fix changed no code file, only package-lock.json, package.json"
+    },
+    {
+      "pr": 20,
+      "fix": "e113fbedb01208187800da6a953b0858a94cd4db",
+      "why": "the fix changed no code file, only package-lock.json"
+    },
+    {
+      "pr": 8,
+      "fix": "ee9e560ba35d8ef06fdc0b0b474d27f48fd7beb3",
+      "why": "the fix changed no code file, only .github/workflows/macos.yml, package.json, test/packaging.test.mjs"
+    },
+    {
+      "pr": 6,
+      "fix": "cf8bece0a05a9b12af2f7decaf2a1c12e9c9cbb6",
+      "why": "the fix changed no code file, only .github/workflows/auto-release.yml, .github/workflows/macos.yml, .github/workflows/publish.yml, .github/workflows/release.yml"
+    },
+    {
+      "pr": 3,
+      "fix": "0f70534ee337da873e9d8db73d24153ff92c446b",
+      "why": "the fix changed no code file, only .github/ISSUE_TEMPLATE/bug_report.md, .github/ISSUE_TEMPLATE/config.yml, .github/ISSUE_TEMPLATE/feature_request.md, .github/PULL_REQUEST_TEMPLATE.md"
+    }
+  ]
+}
