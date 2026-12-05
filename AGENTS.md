@@ -84,6 +84,11 @@ it was being written.
 
 ## Measured against IntelliJ, not against itself
 
+`npm run review:smoke` asks whether a reading feature still works and `npm run review:bench` asks what it
+costs the reader: how much of a change a half-hour budget reaches under each reading order, and whether a
+defect this repository actually shipped was inside it. The first can be green while the second says the
+order is no better than the alphabet, which is the whole reason the second exists.
+
 `npm run nav:smoke` asks whether a key still works; `npm run nav:matrix` asks whether it still does what
 IntelliJ does, and prints the two answers side by side. The second exists because the first cannot see the
 defect this repo paid for: ⌘B worked for a year and showed the usages popup on a reference, which IntelliJ
@@ -153,15 +158,20 @@ Nothing below needs to be remembered. Each row fails by name when it is broken, 
 | Every state a comment can be in is a list somebody can open, so none is written and then unfindable | `npm run idea:review` |
 | A comment's gutter mark is the way back to it, and the card has one opener for writing and re-reading | `test/idea-plugin-store.test.mjs` |
 | A control the card draws is clicked rather than described, so Edit, Delete and the gutter mark are answered by the plugin and not only by the store underneath | `.claude/skills/verify-kakapo-idea` |
+| A seeded defect is one a fix really took away, and no case is dropped by a bug in the deriver | `test/seeded-corpus.test.mjs`, `npm run seed:corpus` |
+| What a reader looked at is counted in row space, and a hunk scrolled past is told from one never reached | `test/attention-telemetry.test.mjs` |
+| A reading order is measured against a reader's half-hour budget and a known defect, not against itself | `npm run review:bench` |
 
 `.claude/skills/verify-kakapo-idea` answers for the plugin what `verify-kakapo` answers for the app, and it
 installs `intellij-plugin/build/distributions/*.zip` rather than Gradle's `idea-sandbox`: the sandbox carries
 jars the distribution does not, so a run against it can pass while the zip a user downloads cannot load.
 
-Four of those are not part of `npm test` and have to be run deliberately: `npm run ui:text`, because jsdom
-lays nothing out and every width is zero; the two benches, because they open real repositories; the two
-skills, because they drive the real app and a model checker; and `npm run idea:review`, because the plugin's
-Kotlin needs a JDK and Gradle that CI does not have. That last one is why the round trip is a command and not
+Several of those are not part of `npm test` and have to be run deliberately: `npm run ui:text`, because jsdom
+lays nothing out and every width is zero; the three benches, because they open real repositories, and
+`npm run review:bench` also drives the real app against the seeded-defect corpus; `npm run seed:corpus`,
+because it builds 55 throwaway repositories out of this history; the two skills, because they drive the real
+app and a model checker; and `npm run idea:review`, because the plugin's Kotlin needs a JDK and Gradle that
+CI does not have. That last one is why the round trip is a command and not
 a test file: put in `test/`, it fails on CI, and the only way to make it pass there is a skip, which is a gate
 that is green for the wrong reason. A Korean string is routinely half again as long as its English twin, so
 a toolbar measured only in English was not measured.

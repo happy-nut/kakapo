@@ -51,6 +51,7 @@
     "ui:text": "node scripts/ui-text-audit.mjs",
     "seed:derive": "node scripts/seed-corpus.mjs derive --write",
     "seed:corpus": "node scripts/seed-corpus.mjs check",
+    "review:bench": "npm run build && node scripts/review-bench.mjs",
     "review:smoke": "npm run build && node scripts/review-smoke.mjs",
     "smoke": "npm run build && node dist/cli.js --help",
     "pretest": "npm run build",
