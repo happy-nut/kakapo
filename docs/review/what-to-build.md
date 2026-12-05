@@ -9,23 +9,30 @@ The costs are written the way the reader pays them: screen space, keystrokes, an
 
 ## Build
 
-**1. Spend the budget across the ranking, not down it.** ⌘5 already ranks well enough; what loses the
-reader is that opening rank one and reading it costs the whole half hour. Reading forty lines of each
-ranked file in turn takes the miss rate from 32% to 14% over 37 cases, and finds the defect where today's
-behaviour does not nine times against two (one-sided p = 0.033). It is the same ranking, so none of the
-alphabetical confound applies to it.
+**1. Spend the budget across the ranking, not down it — and let the change decide how far across.**
+⌘5 ranks well enough; what loses the reader is that opening rank one and reading it costs the whole half
+hour. How wide to spread depends on how many files there are, and the two corpora say so plainly. On a
+change narrowed to production code, forty lines of each ranked file in turn takes the miss rate from 32%
+to 14% and beats today's behaviour nine times to two (one-sided p = 0.033). On the same changes shown
+whole — 34 files on average — forty lines each is already nine times the budget, that policy falls to 70%,
+and one hunk per file wins at 54%. The recommendation is the shape, not the forty.
 
-*Costs the reader:* no screen space and no new concept — it changes what Enter does in a panel that already
-exists, or adds one chord beside it. The thing it takes away is "I finished this file", which is a real
-loss and the reason this is a recommendation rather than a change.
+*Costs the reader:* no screen space and no new concept — it changes what Enter does in a panel that
+already exists, or adds one chord beside it. The thing it takes away is "I finished this file", which is a
+real loss and the reason this is a recommendation rather than a change.
 
-**2. Stop refusing to list a changed test or a changed document.** On three of 37 cases the panel renders
-empty, and at a 3,200-line budget every other order is at 0% while ⌘5 stays at 8%. No budget fixes it. The
-refusal saves a measured 28% of changed files and 28% of changed lines, so the thing to build is a row
-that says what it costs, not an unconditional listing: rank them last, with their own sentence, and let
-the reader see that they are there.
+**2. Keep refusing, and say so.** This started the round as "stop refusing" and the wide corpus reversed
+it. On a change as an agent actually hands it over, dropping every changed test and document is the
+largest single thing the panel does for the reader: ⌘5 62% against the alphabet's 70% driving the window,
+and 41% against 70% counting lines to the needle, where every competitor is significantly worse. The price
+is exact and it is paid on three of 37 cases, where the defect is inside a refused file and the panel
+renders empty — a miss no budget fixes, flat at 8% from 600 lines to 3,200.
 
-*Costs the reader:* rows in a list that is today shorter, and nothing else.
+So the thing to build is the sentence, not the listing: say how many files were left out and let the
+reader ask for them. A reader who cannot see that a third of the change was filtered cannot tell a short
+list from a complete one.
+
+*Costs the reader:* one line in a panel that already has a summary line.
 
 **3. Give the panel a terminator.** It says how many rows it ranked and never says how many are left. A
 reader has no way to tell "I have read what matters" from "I ran out of time", and the one state the window
@@ -58,12 +65,13 @@ scored *higher* than readers given all of it, 66.7% against 60.4%. On the four c
 truncated the two conditions scored identically, which also says the reading order moved nothing there. The
 constraint is what sits around the change, not how much change is on screen.
 
-**A different ranking function.** Eight orders were scored against ⌘5 over the corpus, including one
-designed from a radiology search pattern. At 400 lines nothing separates, not even putting the defect's
-file first. At 150 the only clean winners are the ones that reach more files per line, and they carry no
-signal at all. Reach itself is real — the defect's file sits at 0.30 of the reach ranking where 0.50 would
-be no information — but the ranking has no term for what a row costs to read, and that is recommendation 1,
-not a new weight.
+**A different ranking function.** Eight orders were scored against ⌘5, including one designed from a
+radiology search pattern. On narrowed changes nothing separates at 400 lines, not even putting the
+defect's file first, and at 150 the only clean winners are the ones that reach more files per line and
+carry no signal at all. On whole changes ⌘5 is ahead of all of them. Reach itself is real — the defect's
+file sits at 0.30 of the reach ranking where 0.50 would be no information — but the weight has no term for
+what a row costs to read, and dividing it by that cost was the best policy in the wide table. That is
+recommendation 1 arriving from the other side, not a new weight.
 
 ## What this still cannot decide
 

@@ -22,6 +22,11 @@ test("package, launcher, documentation, and source use the Kakapo identity exclu
   const offenders = [];
   for (const relative of tracked) {
     const file = join(root, relative);
+    // `perf/` is measurement output, and some of it quotes this repository's own history: a blind reader's
+    // copy of a diff from before the rename holds the old name because the commit did. The rule is that
+    // the product does not use it, and `perf/` is not the product — `pack:mac` leaves it out of the bundle
+    // for the same reason.
+    if (relative.startsWith("perf/")) continue;
     if (!existsSync(file) || !textExtensions.has(extname(relative))) continue;
     if (readFileSync(file, "utf8").toLowerCase().includes(legacyBrand)) offenders.push(relative);
   }

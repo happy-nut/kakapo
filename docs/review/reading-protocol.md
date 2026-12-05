@@ -109,6 +109,25 @@ review page for it with `dist/build.js`, loads that page in jsdom with the real 
 presses ⌘5, and reads the row order out of `visibleReadingRows('')` — the function that sorts by the real
 `readingRowWeight`. Nothing about the ranking is restated.
 
+Three things bit this harness hard enough to be worth writing down, because each one produced a number that
+looked like a finding:
+
+- **A rebuild under a run.** Another session rebuilt `dist/` nineteen seconds before a fifty-minute run
+  finished, so its first cases and its last were measured against different code. Every run now records the
+  `dist/` it ran against and says `INVALID` if that moves.
+- **A crash that was not what it said.** Eighteen of thirty-four wide cases died with a V8 footer, which
+  reads like a heap limit and was not: `01-core.js:498` calls `setupLazyDiff()` at top level, the chain
+  reaches `paintDiffSemanticTokens`, and that reads `sourceByPath` — a `let` declared 289 lines further
+  down the same slice. A temporal dead zone, so the page throws at load and every slice after `01-core`
+  never runs. It needs `lazy` on and `lazyLoad` off, which `buildDiffReview` accepts and the shipped app
+  never passes (`src/review-workspace.ts:41` passes `lazyLoad: true`, which materializes bodies in a
+  promise after the bundle has finished). `test/viewer-slices.test.mjs:69` cannot see it: `declaration.index
+  <= index` skips same-slice reads by construction. The harness forces `lazy: false`, which leaves the
+  reading order untouched because ⌘5 is built from the change-set island rather than from what is painted.
+- **The failures were not a random half.** Every crash was over `shouldLazyRender`'s threshold (60 files or
+  4,000 hunk lines) and every success under it, so the sixteen that survived were the small ones. A sample
+  selected by size is not a sample, and the first wide numbers were withheld until the other eighteen ran.
+
 Every run records the `dist/` it ran against as a hash of the six files it loads, and says `INVALID` if that
 moved while it was running. It exists because it happened: another session rebuilt `dist/` nineteen seconds
 before a fifty-minute run finished, so its first cases and its last were measured against different code.
@@ -149,134 +168,134 @@ re-run of `report`, not new code.
 
 ## What was measured
 
-54 of the corpus's 55 cases, 34 of them in the agent band (80–900 shown lines, median 370). `pr133` — 4,775
-lines across 14 files — exhausted a 4 GB heap in jsdom and is the one case missing.
+37 agent-band cases, every one of them, against `dist/` `2fab7f20b122aa8c`, with the build guard confirming
+that hash did not move under the run. **Scored against the app's own ⌘5 rows**, not against this script's
+offline ranking: `perf/reading-order-<case>.json` exists for all 37, `report` substitutes each one and
+prints every case where the two differ.
 
-### The policy table, at the goal's own operating point
+### Has the offline reader drifted from the window's?
 
-Budget 400 shown lines, 34 agent-band cases, 23 of them with more than one changed file.
+**34 of 37 orders are identical.** Of the 25 cases with more than one file — the only ones that can
+disagree — 22 agree exactly. The three that differ are near-ties on the heuristic caller count, where the
+name index counts textual matches and the count depends on exactly which files the index holds:
 
-| policy | miss | 95% CI | missed | miss (multi-file) | needle miss | median lines to the finding |
-| --- | --- | --- | --- | --- | --- | --- |
-| kakapo5 (lsp) | 9% | 3–23% | 3/34 | 9% (2/23) | 20% | 64 |
-| kakapo5 (index) | 6% | 2–19% | 2/34 | 4% (1/23) | 17% | 80 |
-| git | 3% | 1–15% | 1/34 | 0% (0/23) | 8% | 62 |
-| alphabetical | 3% | 1–15% | 1/34 | 0% (0/23) | 7% | 38 |
-| alphabetical (reversed) | 9% | 3–23% | 3/34 | 9% (2/23) | 18% | 99 |
-| kakapo5 / lines (lsp) | 9% | 3–23% | 3/34 | 9% (2/23) | 19% | 81 |
-| largest-hunk-first | 6% | 2–19% | 2/34 | 4% (1/23) | 12% | 64 |
-| smallest-file-first | 6% | 2–19% | 2/34 | 4% (1/23) | 11% | 57 |
-| protocol | 6% | 2–19% | 2/34 | 4% (1/23) | 12% | 57 |
-| protocol (largest first) | 6% | 2–19% | 2/34 | 4% (1/23) | 17% | 80 |
-| **random order (200 shuffles)** | **6%** | 2–19% | 1.9/34 | 4% (0.9/23) | – | 82 |
-| floor (needle file first) | 3% | 1–15% | 1/34 | 0% (0/23) | 6% | 24 |
-| ceiling (needle file last) | 12% | 5–27% | 4/34 | 13% (3/23) | 19% | 99 |
+| case | the app | this script | effect on the score at 150 |
+| --- | --- | --- | --- |
+| `pr196` | `src/analysis.ts` out=405, `src/diff.ts` 132, `16-semantic-peek.js` 125 | 418, 125, 131 | cost 19 → 19, hit either way |
+| `pr171` | `src/server-cache.ts` out=22 first | out=0, so `src/app-main.ts` first | cost 3 → 2, hit either way |
+| `pr160` | `src/app-main.ts` out=199, second | out=228, first | cost 27 → 1, hit either way |
 
-Against budget, agent band:
+**No disagreement changes a hit or a miss.** The ranking this script computes is the ranking the window
+shows, and where it is not, it is by a handful of textual matches on a tie.
 
-| policy | 50 | 100 | 200 | 300 | 400 | 600 |
-| --- | --- | --- | --- | --- | --- | --- |
-| kakapo5 (lsp) | 56% | 41% | 21% | 15% | 9% | 0% |
-| kakapo5 (index) | 62% | 44% | 21% | 15% | 6% | 0% |
-| git | 53% | 35% | 15% | 6% | 3% | 0% |
-| alphabetical | 44% | 24% | 9% | 3% | 3% | 0% |
-| alphabetical (reversed) | 62% | 47% | 26% | 24% | 9% | 0% |
-| kakapo5 / lines (lsp) | 62% | 41% | 21% | 12% | 9% | 0% |
-| largest-hunk-first | 56% | 38% | 18% | 15% | 6% | 0% |
-| smallest-file-first | 50% | 29% | 9% | 9% | 6% | 0% |
-| protocol | 50% | 29% | 12% | 9% | 6% | 0% |
-| **random order** | 55% | 36% | 15% | 12% | 6% | 0% |
-| floor | 32% | 15% | 3% | 3% | 3% | 0% |
-| ceiling | 68% | 47% | 24% | 21% | 12% | 0% |
+### The policy table
+
+Budget 150 shown lines, which is where published review rates put half an hour. 37 agent-band cases, 25 of
+them with more than one changed file.
+
+| policy | miss | 95% CI | missed | miss (multi-file) | needle miss | median lines to the finding | never listed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| kakapo5 (lsp) | 41% | 26–57% | 15/37 | 48% (12/25) | 53% | 64 | **3** |
+| kakapo5 (index) | 35% | 22–51% | 13/37 | 40% (10/25) | 52% | 80 | **3** |
+| git | 22% | 11–37% | 8/37 | 24% (6/25) | 32% | 57 | 0 |
+| alphabetical | 16% | 8–31% | 6/37 | 16% (4/25) | 27% | 37 | 0 |
+| alphabetical (reversed) | 35% | 22–51% | 13/37 | 44% (11/25) | 48% | 87 | 0 |
+| kakapo5 / lines (lsp) | 38% | 24–54% | 14/37 | 44% (11/25) | 55% | 65 | 3 |
+| largest-hunk-first | 30% | 17–46% | 11/37 | 36% (9/25) | 42% | 62 | 0 |
+| smallest-file-first | 16% | 8–31% | 6/37 | 16% (4/25) | 33% | 48 | 0 |
+| **protocol** | 22% | 11–37% | 8/37 | 24% (6/25) | 39% | 43 | 0 |
+| protocol (largest first) | 30% | 17–46% | 11/37 | 36% (9/25) | 43% | 66 | 0 |
+| **random order (200 shuffles)** | 24% | 13–40% | 9.0/37 | 28% (7.0/25) | – | 81 | 0 |
+| floor (needle file first) | 11% | 4–25% | 4/37 | 8% (2/25) | 25% | 24 | 0 |
+| ceiling (needle file last) | 32% | 20–49% | 12/37 | 40% (10/25) | 53% | 83 | 0 |
+
+Against budget — and this is the shape that matters:
+
+| policy | 50 | 100 | 200 | 400 | 600 | 1600 | 3200 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| kakapo5 (lsp) | 59% | 46% | 27% | 16% | **8%** | **8%** | **8%** |
+| kakapo5 (index) | 65% | 49% | 27% | 14% | 8% | 8% | 8% |
+| git | 51% | 32% | 14% | 3% | 0% | 0% | 0% |
+| alphabetical | 43% | 22% | 8% | 3% | 0% | 0% | 0% |
+| alphabetical (reversed) | 59% | 43% | 24% | 8% | 0% | 0% | 0% |
+| smallest-file-first | 49% | 27% | 8% | 5% | 0% | 0% | 0% |
+| protocol | 49% | 27% | 11% | 5% | 0% | 0% | 0% |
+| random order | 53% | 33% | 14% | 5% | 0% | 0% | 0% |
+| floor | 32% | 14% | 3% | 3% | 0% | 0% | 0% |
+| ceiling | 65% | 43% | 22% | 11% | 0% | 0% | 0% |
+
+**Every policy reaches 0% by 600 lines except ⌘5, which flatlines at 8% forever.** That floor is three
+cases, and the next section is what they are.
 
 ### What that says
 
-**⌘5's order is indistinguishable from shuffling the files.** At every budget it sits on the random row or
-just above it: 56/55, 41/36, 21/15, 15/12, 9/6.
+**⌘5's order is otherwise indistinguishable from shuffling the files.** At 50, 100 and 200 lines it sits on
+or just above the random row: 59/53, 46/33, 27/14. Dividing its weight by what a row costs to read does not
+help — that policy is 1 case cheaper and 6 dearer (p = 0.13).
 
-**At which budget, if any, do the orders separate?** Two tests, and only one of them can answer that. The
-sign test on *cost* — which order got the reader to the finding for fewer lines — does not move with the
-budget at all, because a cost is a property of an order alone: alphabetical is 11 cheaper to 4 dearer
-(p = 0.12), smallest-file-first 9 to 9 (p = 1.00), the protocol 7 to 8 (p = 1.00), at every budget. What
-moves is the *hit* test, over the cases where the budget fell between the two orders:
+**⌘5's signal is real; its ranking cannot spend it.** The file holding the defect sits at 0.30 in a ranking
+by reach, where 0.50 is no information; ranked by size it sits at 0.51, so size knows nothing. Reach does
+know something. It loses anyway, because rank is not what costs a reader anything — lines are, and
+`readingRowWeight` has no term for them.
 
-| against ⌘5 (lsp) | hits ⌘5 missed / the reverse, at 150 | p | at 400 | p |
-| --- | --- | --- | --- | --- |
-| alphabetical | 6 / 0 | **0.031** | 2 / 0 | 0.50 |
-| smallest-file-first | 7 / 1 | 0.070 | 1 / 0 | 1.00 |
-| protocol | 5 / 1 | 0.22 | 1 / 0 | 1.00 |
-| git | 5 / 1 | 0.22 | 2 / 0 | 0.50 |
-| alphabetical (reversed) | 2 / 3 | 1.00 | 0 / 0 | 1.00 |
-| floor (needle file first) | 8 / 0 | **0.008** | 2 / 0 | 0.50 |
+**One of its three terms was dead on the narrow corpus.** `outside * 100 + (guard ? 0 : 10) + min(9,
+removed)`: the guard term asks whether a changed test names this file, and the narrowing removed the changed
+tests before the panel could see them. On 92 narrow agent rows it was set **0 times**, so it added a
+constant 10 to every row and ordered nothing. With `outside * 100` dominating a `removed` capped at 9, what
+was actually measured is "sort by escaping callers, then by path".
 
-So: **at a 150-line budget the orders separate, and at 400 nothing does — not even the floor.** At 400 over
-half the cases are read to the end whatever the order, so there is almost nothing left for an order to
-decide; the whole evidence is two discordant pairs.
+**The protocol's nine regions buy nothing as a ranking.** `protocol` and `smallest-file-first` are the same
+order in 14 of 23 multi-file cases and score within one case of each other. A nine-region search pattern
+that scores like "read the smallest changed file first" has to earn its place on something else, and it
+does: it is the only policy here that can say when a read is finished and what was not read.
 
-**And the one result that clears p < 0.05 at 150 is the one my control says not to believe.** Alphabetical
-beats ⌘5 6 to 0. If that were an ordering effect it would be antisymmetric: reversing the comparison should
-lose by a comparable margin. Reverse-alphabetical against ⌘5 is 2 to 3, p = 1.00 — indistinguishable. A
-one-sided gain that does not reverse is the signature of "the files that hold defects happen to sort early",
-not of "reading in this order finds more". In this repository the file that holds the most defects is
-`src/app-main.ts`. The policy that is not confounded and still trends is smallest-file-first, at p = 0.070.
+### The three cases ⌘5 cannot rank at all
 
-The same test does separate the floor from ⌘5 on cost, 14 to 0, p < 0.001, so it has the power to see a
-real difference and did not see one between any two real orders.
+`scripts/seed-corpus.mjs` derives cases whose defect is in a file ⌘5 refuses to list. Three are in the
+agent band: `pr192`, `pr23`, `pr6` — changes of 103 to 132 lines whose findings sit in `test/*.test.mjs`.
 
-**Alphabetical's apparent win is a naming artifact.** The file this repository puts defects in most often is
-`src/app-main.ts`, which sorts near the top of `src/`. Reverse-alphabetical, the same policy with the
-comparison flipped, is *worse* than random by almost exactly the margin alphabetical is better: 47% against
-36% at 100 lines. Any claim built on "sort by name beats ⌘5" is a claim about this repository's filenames.
+**⌘5 renders an empty panel on all three.** Not "ranks the defect's file last": `readingProductionPaths()`
+filters every file out, 0 rows, and the panel says there is nothing to read. Alphabetical reaches the
+finding in 4, 4 and 84 lines; the protocol in 11, 4 and 92. ⌘5 reaches it at no budget, ever.
 
-**⌘5's signal is real; its ranking still cannot spend it.** Across the 32 multi-file cases, the file holding
-the defect sits at 0.30 in a ranking by reach, where 0.50 is no information. Ranked by size it sits at 0.51 —
-size says nothing about which file holds the defect. So reach *does* know something. It loses anyway, because
-rank is not what costs a reader anything: lines are. `readingRowWeight` is `outside * 100 + (guard ? 0 : 10)
-+ min(9, removed)` and has no term for what a row costs to read, so the three rows it puts above the right
-one are worth the same to it whether they are 40 lines or 400.
+And those three are the whole of ⌘5's measurable disadvantage. Paired at 150 lines, each policy gains
+**exactly three** discordant pairs when they are added, and none in the reverse direction:
 
-Dividing the weight by the row's line count does not fix it, which was the obvious first guess: that policy
-is 1 case cheaper and 6 dearer than ⌘5 (p = 0.13), trending *worse*. Reach-per-line over-rewards a one-line
-change to a widely-called declaration, and this corpus is full of those.
+| against ⌘5 (lsp), hits it missed / the reverse | 34 cases | 37 cases | p at 37 |
+| --- | --- | --- | --- |
+| alphabetical | 6 / 0 | 9 / 0 | **0.004** |
+| smallest-file-first | 7 / 1 | 10 / 1 | **0.012** |
+| protocol | 5 / 1 | 8 / 1 | **0.039** |
+| git | 5 / 1 | 8 / 1 | **0.039** |
+| alphabetical (reversed) | 2 / 3 | 5 / 3 | 0.727 |
+| floor (needle file first) | 8 / 0 | 11 / 0 | **0.001** |
 
-**The protocol's nine regions buy nothing the budget can see.** `protocol` and `smallest-file-first` score
-within one case of each other at every budget, and the reason is that they *are* the same order in 14 of the
-23 multi-file agent cases: the region grouping rarely overrides the size tie-break. A nine-region
-search pattern that scores like "read the smallest changed file first" has to earn its place on something
-other than the miss rate, and it does: it is the only policy here that can say when a read is finished and
-what was not read.
+6→9, 7→10, 5→8, 2→5. **Everything that separates ⌘5 from any other order on this corpus is its refusal to
+list a changed test, not its ranking.** Remove those three and nothing reaches p < 0.05 again. Keep them and
+four policies do, two of which — smallest-file-first and the protocol — are not open to the naming confound
+that still sits on alphabetical, whose reverse is still indistinguishable from ⌘5 at 5 to 3, p = 0.727.
 
-**The honest size of the whole question, and why.** At 400 lines the entire range between the best possible
-order and the worst is 3% to 12%. At 100 lines it is 15% to 47%. The reason is in the corpus, not in the
-policies: **18 of the 34 agent-band cases are 400 shown lines or fewer**, so at the budget this round named,
-over half of them are read to the end whatever order they are read in, and no order can change a case it
-does not have to truncate. At 200 lines, 15 of 34 still fit. Ordering is worth at most nine points at the
-operating point this round named and about thirty at a third of it, and every number in the table carries a
-95% interval several times wider than the gaps being compared. A corpus able to settle a difference of the
-size being argued about would need roughly 35 discordant pairs. At a 200-line budget, ⌘5 against the protocol
-produced seven: five the protocol caught and ⌘5 did not, two the other way. Seven is the whole of the
-evidence, which is about a fifth of what would settle it, so the corpus needs roughly five times the
-agent-band cases before an ordering claim is worth making.
+At a 400-line budget even this does not reach significance (best 5 / 0, p = 0.063): over half the cases are
+read to the end whatever happens, and three structural misses cannot show through that. **The budget has to
+be smaller than the change before any of this is visible.**
 
 ### Where the findings are, by region
 
 | region | files in it | of those, files holding a finding | share |
 | --- | --- | --- | --- |
-| escaping-declaration | 106 | 55 | 52% |
-| removal-without-replacement | 31 | 16 | 52% |
-| changed-default | 22 | 10 | 45% |
-| interior-hunk | 115 | 47 | 41% |
-| new-file | 32 | 24 | 75% |
+| escaping-declaration | 64 | 37 | 58% |
+| removal-without-replacement | 21 | 13 | 62% |
+| changed-default | 18 | 8 | 44% |
+| interior-hunk | 70 | 27 | 39% |
+| new-file | 26 | 22 | 85% |
+| changed-test | 6 | 4 | **67%** |
+| changed-prose | 2 | 0 | 0% |
 | renamed-file | 0 | 0 | – |
-| changed-test | 0 | 0 | – |
-| changed-prose | 0 | 0 | – |
 | unclassified | 1 | 0 | 0% |
 
-The a-priori order is not contradicted by the densities, but it is not confirmed either: `new-file` is the
-densest region at 75% and sits fifth, and the four regions above it sit within eleven points of each other.
-Three regions have no instance in this corpus at all, which is the next section. Reordering the protocol to
-match these densities would be fitting it to the same 34 cases it is scored on, so the order stays as it was
-reasoned and the densities stay as what the next corpus has to confirm or refute.
+`changed-test` now has instances, and two thirds of them hold a finding — a higher share than three of the
+four regions ranked above it. It is region 7 of 9 in the protocol, which the evidence does not support and
+which I am not refitting on the same 37 cases it is scored on. The next corpus decides it.
 
 ### Satisfaction of search
 
@@ -333,6 +352,12 @@ band with `node scripts/reading-protocol.mjs measure --wide true --band agent`, 
 `perf/reading-protocol-wide.json`.
 
 It closes half the gap and the other half stays open, so both halves are worth naming.
+
+**Does the wide corpus change the ordering verdict, or only the explanation of it? Only the explanation.**
+It brings the dead `(guard ? 0 : 10)` term back to life, which says *why* the narrow ranking reduced to
+`outside * 100 + min(9, removed)`, and it measures the saving refusal buys. Neither moves which order finds
+more. What moved the verdict came from the other end of the corpus — the cases whose defect is inside a
+refused file — and those need no wide build at all, because their whole diff is already refused.
 
 **What it now answers: what ⌘5 saves by refusing.** In the narrow corpus `droppedByReadingOrder` was empty
 in all 54 cases — the panel never had a chance to refuse anything. Wide, it refuses roughly a third of the
