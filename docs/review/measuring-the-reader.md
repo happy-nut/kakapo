@@ -118,18 +118,27 @@ the defect was never in front of the reader before the budget ran out.
 
 Four things to read out of it, in the order they matter.
 
-**On a whole commit the order of that table reverses.** Driving the same window over the same 37 cases
-built wide, the miss rates are ⌘5 62%, the window's own order 68%, the alphabet 70%, reversed alphabet 78%
-— and one hunk per file in ⌘5's order best at 54%, because at 34 files a reader cannot read any file
-deeply. The reading-protocol study, which scores by lines to the needle rather than by driving the window,
-finds the same direction much more sharply: ⌘5 41% against the alphabet's 70%, with every competitor
-significantly worse (alphabetical 2 wins to 13, p = 0.007).
+**On a whole commit the table's top half changes places, and nothing in it separates.** Driving the same
+window over the same 37 cases built wide, the miss rates are ⌘5 62%, the window's own order 68%, the
+alphabet 70%, reversed alphabet 78% — and one hunk per file in ⌘5's order best at 54%, because at 34 files
+a reader cannot read any file deeply.
 
-**The two instruments agree on the direction and not on the size.** Paired on my own runs, ⌘5 beats the
-alphabet 6 to 3 on wide — one-sided p = 0.25, which is not a separation. So what survives both is the sign:
-the narrow result was an artifact of the narrowing, and ⌘5's refusal is worth something rather than
-nothing. What does not survive is any claim about how much. A corpus of 37 cases cannot carry it, and the
-honest next step is more cases rather than a louder adjective.
+**The second instrument lands on the same two numbers.** The reading-protocol study scores by lines to the
+needle rather than by driving the window, and on the wide corpus it puts ⌘5 at 62% and the alphabet at 70%
+— the same pair, measured a different way, which is the strongest thing either of them says.
+
+**And paired case by case, ⌘5 and the alphabet are indistinguishable.** 17 cases where the alphabet reaches
+the defect for fewer lines, 17 where ⌘5 does, 3 ties: p = 1.000. Against git's order 15 to 19, against the
+nine-region protocol 15 to 19, against smallest-file-first 16 to 20 — none of them separates either. The
+only orders ⌘5 beats on the wide corpus are reversed alphabetical (5 to 30, p = 0.000) and its own weight
+divided by what a row costs to read (4 to 24, p = 0.000), and the only thing that beats everything is the
+oracle that puts the defect's file first (32 to 0). So the honest sentence is not "⌘5 wins when the change
+is whole", it is **"on a whole change, which order you read the files in buys nothing measurable, and the
+narrow corpus's apparent win for the alphabet was the narrowing"**.
+
+What does separate is not an order at all: one hunk per file, driven in the real window, finds the defect
+where ⌘5 does not seven times against one (one-sided p = 0.035). That is how the budget is spent, not how
+the files are sorted, and it is recommendation 1 of `docs/review/what-to-build.md`.
 
 **The alphabet's win is withdrawn by its own control.** Reversing it should cost about what random costs if
 the order were a principle. It costs more than ⌘5 does — 40% against 36% on the cases where an order can
@@ -139,12 +148,14 @@ does not. The reading-protocol study reached the same place from the other side:
 nothing separates at all, not even putting the defect's file first, because over half the agent-band cases
 are read to the end regardless.
 
-**What separates ⌘5 from every other order is its refusal, not its ranking.** `readingProductionPaths()`
-drops every changed test and every changed document before ranking anything, and on the three corpus cases
-whose defect lives in one of those, the panel renders empty — not "ranks it last", nothing to read at all.
-Adding those three cases gives every competing policy exactly three more wins and not one reversal, and at a
-3,200-line budget — more than any agent-band case contains — every policy is at 0% except ⌘5, which stays at
-8%. That is a miss no budget can fix.
+**⌘5's refusal is a priced decision, and the price is the part the corpus can measure.**
+`readingProductionPaths()` drops every changed test and every changed document before ranking anything, and
+on the three corpus cases whose defect lives in one of those, the panel renders empty — not "ranks it last",
+nothing to read at all. At a 3,200-line budget — more than any agent-band case contains — every narrow-corpus
+policy is at 0% except ⌘5, which stays at 8%. That is a miss no budget can fix. What the refusal buys on the
+other side is 8 points of miss rate on the wide corpus (62% against the alphabet's 70%), which 37 cases
+cannot tell from nothing. Both halves are now measured, and they are closer to each other than the first
+reading of this round claimed.
 
 Scored a second way — by the reading-protocol study, which counts lines to the needle inside the file
 rather than driving the window's scrolling — the same shape appears against budget, and this is the single
@@ -160,8 +171,9 @@ number the round turns on:
 
 Every order reaches nothing-missed by 600 lines except ⌘5, which flatlines at 8% and stays there however
 much time the reader is given. Those are the three cases whose defect is in a file the panel refuses to
-list — and on the wide corpus that same refusal is the largest thing the panel does for the reader. It is
-one decision with a price and a payment, and the corpus can now show both.
+list. That is the price. The payment — 8 points on the wide corpus, inside the noise of 37 cases — is in the
+paragraph above, and the two together are why recommendation 2 is a sentence in the panel rather than a
+change of behaviour.
 
 The two instruments disagree on ⌘5's absolute miss rate at 150 — 32% driving the window, 41% counting
 lines to the needle — and agree on every ordering between policies. The offline reader was checked against
@@ -180,6 +192,33 @@ of 92. The miss rate did not move with it — 24% to 26% on the same 34 cases, i
 with the window's own order unchanged at 18% as the control. The fix made the panel stop claiming an
 absence it had not established. It did not make the reader find more, and saying so is the point of having
 an oracle at all.
+
+## The number this round printed twice and had to take back
+
+The wide verdict above is the third one this round produced, and the first two were the device's fault
+rather than the tool's. Worth writing down, because the shape repeats.
+
+The reading-protocol study scores the offline ranking and then folds the real window's ⌘5 rows in over it,
+so the table is the app's order and not an approximation of it. Those rows are written per case by
+`npm run review:bench`, and the wide run writes its own file. The reader took which corpus it was in as an
+argument, and the one caller that mattered did not pass it: every wide case was scored against the rows the
+window had shown for the **narrowed** change. ⌘5 was therefore handed something close to the narrowing
+itself while every competing policy walked all 34 files, and came out at 41% against the alphabet's 70%,
+which is the reversal this document asserted before the correction.
+
+The tell was an identity, not a disagreement: ⌘5's row was byte-identical across the two tables — 41%,
+15/37, median 64 lines to the needle — on corpora with 25 and 36 multi-file cases. Two different case sets
+do not produce the same four numbers.
+
+The fix is structural rather than careful: `foldInAppOrders` now reads which corpus it is from the numbers
+file itself, which already records it, so there is no argument left to forget.
+`test/reading-protocol.test.mjs` holds that both files declare their corpus and that the wide build really
+does show more files, and `npm run review:bench` — a second instrument that drives the window for every
+policy and never reads those files at all — independently produces the same 62% and 70%.
+
+Counted over the whole round, the devices were wrong more often than the thing they were measuring: three
+defects found in `src/`, against nine in the instruments. That ratio is the argument for the controls this
+directory insists on, not an aside about them.
 
 ## What this does not measure
 

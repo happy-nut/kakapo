@@ -15,13 +15,13 @@ drifting here on its own.
 
 **What bears on it.** This is not a framing question, it is the question that decides which measurement is
 real. The same 37 cases, scored by the same device, answer differently depending on it. Narrowed to the
-files a later fix came back to — a human's "show me the production code" — no order separates from any
-other at a 400-line budget, and the alphabet beats the reading order at 150. Shown as the introducing
-commit actually was, which is what an agent hands over and averages 34 files, the reading order is ahead of
-every one of seven policies: 62% against the alphabet's 70% driving the real window
-(`perf/review-bench-baseline-wide.json`), and 41% against 70% counting lines to the needle
-(`docs/review/measuring-the-reader.md`). The narrowing was handing every competing policy exactly the filtering
-⌘5 performs for itself, and then reporting that the filtering bought nothing.
+files a later fix came back to — a human's "show me the production code" — the alphabet beats the reading
+order at a 150-line budget, 16% against 41%. Shown as the introducing commit actually was, which is what an
+agent hands over and averages 34 files, that ordering flips and then collapses into noise: ⌘5 62% against
+the alphabet's 70%, from both instruments independently, and paired case by case the two tie exactly at 17
+and 17. The narrowing was handing every competing policy the filtering ⌘5 performs for itself, and then
+reporting that the filtering bought nothing; shown whole, what the filtering buys is 8 points that 37 cases
+cannot tell from zero. Which frame is real decides whether that is a finding or a non-finding.
 
 The second thing that bears on it is material. `scripts/review-bench.mjs --with-why` seeds the introducing
 commit's own message as the note the window renders, because an agent's change arrives with the agent's

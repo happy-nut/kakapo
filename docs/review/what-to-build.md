@@ -21,12 +21,16 @@ and one hunk per file wins at 54%. The recommendation is the shape, not the fort
 already exists, or adds one chord beside it. The thing it takes away is "I finished this file", which is a
 real loss and the reason this is a recommendation rather than a change.
 
-**2. Keep refusing, and say so.** This started the round as "stop refusing" and the wide corpus reversed
-it. On a change as an agent actually hands it over, dropping every changed test and document is the
-largest single thing the panel does for the reader: ⌘5 62% against the alphabet's 70% driving the window,
-and 41% against 70% counting lines to the needle, where every competitor is significantly worse. The price
-is exact and it is paid on three of 37 cases, where the defect is inside a refused file and the panel
-renders empty — a miss no budget fixes, flat at 8% from 600 lines to 3,200.
+**2. Keep refusing, and say so.** This started the round as "stop refusing", and what the wide corpus
+actually shows is a decision whose two sides are closer than either of the first two readings claimed. On a
+change as an agent hands it over, dropping every changed test and document is worth 8 points of miss rate —
+⌘5 62% against the alphabet's 70%, the same pair from both instruments, and paired case by case the two
+orders tie exactly, 17 against 17. Over 37 cases that is not a result. The price, on the other hand, is
+exact: three of 37 cases put the defect inside a refused file, the panel renders empty, and the miss is
+flat at 8% from 600 lines to 3,200 — no budget fixes it.
+
+Which is the argument for the sentence rather than for either behaviour. Keeping the refusal is defensible
+and removing it is defensible; shipping it invisibly is not.
 
 So the thing to build is the sentence, not the listing: say how many files were left out and let the
 reader ask for them. A reader who cannot see that a third of the change was filtered cannot tell a short
@@ -66,12 +70,14 @@ truncated the two conditions scored identically, which also says the reading ord
 constraint is what sits around the change, not how much change is on screen.
 
 **A different ranking function.** Eight orders were scored against ⌘5, including one designed from a
-radiology search pattern. On narrowed changes nothing separates at 400 lines, not even putting the
-defect's file first, and at 150 the only clean winners are the ones that reach more files per line and
-carry no signal at all. On whole changes ⌘5 is ahead of all of them. Reach itself is real — the defect's
-file sits at 0.30 of the reach ranking where 0.50 would be no information — but the weight has no term for
-what a row costs to read, and dividing it by that cost was the best policy in the wide table. That is
-recommendation 1 arriving from the other side, not a new weight.
+radiology search pattern. On narrowed changes nothing separates at 400 lines, not even putting the defect's
+file first, and at 150 the only clean winners are the ones that reach more files per line and carry no
+signal at all. On whole changes ⌘5 leads the table by 8 points and separates from none of them: 17 against
+17 with the alphabet, 15 against 19 with git's order, 15 against 19 with the nine-region protocol. Reach
+itself is real — the defect's file sits at 0.27 of the reach ranking where 0.50 would be no information —
+but no reweighting measured here helps, and dividing the weight by what a row costs to read is the one
+change that is reliably *worse* on whole changes, 4 cases cheaper against 24 dearer. Recommendation 1 is
+not a weight. It is how far down one row the reader goes before moving to the next.
 
 ## What this still cannot decide
 

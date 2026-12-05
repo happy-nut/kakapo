@@ -188,10 +188,15 @@ name index counts textual matches and the count depends on exactly which files t
 **No disagreement changes a hit or a miss.** The ranking this script computes is the ranking the window
 shows, and where it is not, it is by a handful of textual matches on a tie.
 
-### The policy table
+### The policy table, on the narrowed corpus
 
 Budget 150 shown lines, which is where published review rates put half an hour. 37 agent-band cases, 25 of
 them with more than one changed file.
+
+**Read this one second.** Every case here has already been narrowed to `src`, `scripts` and `bin`, which is
+the filtering ⌘5 does for itself, handed to every competing policy for free. "The wide corpus, and what the
+narrow one was doing to the table" below is the same 37 changes shown as they were introduced, and it is
+the frame an agent's change actually arrives in.
 
 | policy | miss | 95% CI | missed | miss (multi-file) | needle miss | median lines to the finding | never listed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -344,43 +349,87 @@ every one of those 400 first, so **a reviewer with a 400-line budget reads 400 l
 file at all** — `src/analysis.ts` starts at line 401. That is the sharpest argument for ranking anything,
 and it is an argument the corpus cannot make, because its cases are narrowed to `src|scripts|bin`.
 
-## The wide corpus, and what is still out of reach
+## The wide corpus, and what the narrow one was doing to the table
 
 `scripts/seed-corpus.mjs --wide` shows the introducing commit's whole diff instead of narrowing it to the
 files the fix came back to, which puts the tests and documents back on the screen. Measured on the agent
 band with `node scripts/reading-protocol.mjs measure --wide true --band agent`, into
-`perf/reading-protocol-wide.json`.
+`perf/reading-protocol-wide.json`, and reported with `report --wide true`, which folds in the window's own
+⌘5 rows from that run.
 
-It closes half the gap and the other half stays open, so both halves are worth naming.
+**The narrow table is the pre-filtered condition, and it was flattering every competitor.** Narrowing a
+case to `^(src|scripts|bin)/` is `readingProductionPaths()` performed by the corpus builder and handed to
+every policy for free. The table above measures orders after the thing being measured has already been
+applied to all of them.
 
-**Does the wide corpus change the ordering verdict, or only the explanation of it? Only the explanation.**
-It brings the dead `(guard ? 0 : 10)` term back to life, which says *why* the narrow ranking reduced to
-`outside * 100 + min(9, removed)`, and it measures the saving refusal buys. Neither moves which order finds
-more. What moved the verdict came from the other end of the corpus — the cases whose defect is inside a
-refused file — and those need no wide build at all, because their whole diff is already refused.
+Same 37 cases, built whole, 150 lines of budget:
 
-**What it now answers: what ⌘5 saves by refusing.** In the narrow corpus `droppedByReadingOrder` was empty
-in all 54 cases — the panel never had a chance to refuse anything. Wide, it refuses roughly a third of the
-changed files, and those files are lines every other policy in the table has to spend.
+| policy | miss | 95% CI | needle miss | median lines to needle | never listed |
+| --- | --- | --- | --- | --- | --- |
+| kakapo5 (lsp) | **62%** | 46–76% | 72% | 250 | **3** |
+| kakapo5 (index) | 68% | 51–80% | 80% | 447 | 3 |
+| alphabetical | 70% | 54–83% | 80% | 385 | 0 |
+| kakapo5 / lines (lsp) | 70% | 54–83% | 79% | 360 | 3 |
+| protocol (largest first) | 70% | 54–83% | 76% | 420 | 0 |
+| git | 73% | 57–85% | 80% | 403 | 0 |
+| **protocol** | 73% | 57–85% | 78% | 412 | 0 |
+| smallest-file-first | 76% | 60–87% | 82% | 538 | 0 |
+| random order (200 shuffles) | 77% | 60–87% | – | 1049 | 0 |
+| largest-hunk-first | 78% | 63–89% | 85% | 712 | 0 |
+| alphabetical (reversed) | 84% | 69–92% | 92% | 1158 | 0 |
+| floor (needle file first) | 11% | 4–25% | 25% | 24 | 0 |
+| ceiling (needle file last) | 92% | 79–97% | 97% | 2263 | 0 |
 
-**What it still cannot answer: what ⌘5 risks by refusing.** The needles are unchanged. They are derived from
-the fix's own deleted lines, filtered by `^(src|scripts|bin)/.*\.(ts|js|cts|mjs|css)$`, so **no case in
-either corpus can have its finding inside a file ⌘5 refuses to list.** Widening the diff widened the
-denominator, not the numerator. Regions 7 and 8 therefore still sit in the protocol on reasoning rather than
-on measured density, and so does `renamed-file`.
+The ordering between ⌘5 and the alphabet flips — and then the pairing says neither of them is ahead:
 
-What would close it is a change to which fixes the corpus accepts, not to how wide it builds them: let a fix
-that repairs a `test/` file or a `.md` claim derive a case the same way. This repository's own history has
-them — AGENTS.md's "the READMEs are where it gets forgotten" is exactly a defect that lived in prose and was
-signed off — and until one is in the case set, "⌘5 hides the file your defect is in" is a sentence nobody
-here has measured.
+| against kakapo5 (lsp), 37 cases | cheaper | dearer | tie | p |
+| --- | --- | --- | --- | --- |
+| alphabetical | 17 | 17 | 3 | 1.000 |
+| git | 15 | 19 | 3 | 0.608 |
+| protocol | 15 | 19 | 3 | 0.608 |
+| smallest-file-first | 16 | 20 | 1 | 0.618 |
+| largest-hunk-first | 14 | 21 | 2 | 0.311 |
+| kakapo5 / lines (lsp) | 4 | 24 | 9 | **0.000** |
+| alphabetical (reversed) | 5 | 30 | 2 | **0.000** |
+| floor (needle file first) | 32 | 0 | 5 | **0.000** |
+
+**So the verdict is not "⌘5 wins on whole changes". It is "on a whole change no order separates from any
+other".** The narrow table's clean win for the alphabet is an artifact of the narrowing; the wide table's
+8-point lead for ⌘5 is inside the noise of 37 cases. The only orders that separate are the two that are
+deliberately worse and the oracle that is deliberately better. What a reader spends the budget *on* still
+separates — `npm run review:bench` finds one hunk per file beating the alphabet 7 to 1, one-sided p = 0.035
+— and that is not an order.
+
+**What the wide build did answer: what ⌘5 saves by refusing.** In the narrow corpus `droppedByReadingOrder`
+was empty in all 54 cases — the panel never had a chance to refuse anything. Wide, 34 of 37 cases have at
+least one refused file, 471 in all, and those are lines every other policy has to spend. That saving is the
+8 points above, and 8 points over 37 cases is not a result.
+
+**What it costs is sharper than what it buys.** Three agent-band cases — `pr192`, `pr23`, `pr6` — hide
+their finding inside a file ⌘5 refuses to list, so the panel renders empty and no budget reaches it. The
+narrow corpus shows the same three, because a case whose whole diff is refused needs no wide build.
+
+**What is still out of reach.** The needles come from the fix's own deleted lines, and the `REFUSED` scope
+in `scripts/seed-corpus.mjs` admits a fix that repairs a `test/` or `.md` file only where the `CODE` scope
+finds nothing, so three such cases exist and no more. Regions 7 and 8 and `renamed-file` therefore still sit
+in the protocol on reasoning rather than on measured density. Widening that scope, not widening the diff, is
+what would close it.
+
+**How this table was nearly wrong.** The first wide run put ⌘5 at 41% and every competitor significantly
+behind it. `foldInAppOrders` took the corpus as an argument and `report` did not pass it, so each wide case
+was scored against the window's rows for the **narrow** build of the same case: ⌘5 read something close to
+the narrowing while everyone else walked 34 files. The tell was that ⌘5's row came out byte-identical in
+both tables — 41%, 15/37, median 64 — across case sets of 25 and 36 multi-file cases. It now reads the
+corpus off the numbers file, which records it, and `test/reading-protocol.test.mjs` holds that.
 
 ## What to build, and what it is worth
 
-Not a better ranking. The corpus says ordering is worth at most nine points at the budget this round named,
-that ⌘5 already sits on the random row, that no policy measured here separates from it at p < 0.05, and that
-the one policy that does better carries no signal at all — it just reads cheap files first. A ranking
-rebuild is a change whose effect this corpus could not confirm even if it worked.
+Not a better ranking, and both corpora say so from opposite directions. Narrowed, ⌘5 sits on the random row
+and the policies that beat it carry no signal at all — they read cheap files first. Whole, ⌘5 is the best
+non-oracle row by 8 points and is still indistinguishable from the alphabet, from git's order and from the
+nine-region protocol, paired case by case. A ranking rebuild is a change whose effect neither corpus could
+confirm even if it worked. What does separate, measured by driving the real window rather than counting
+lines, is spending the budget across the ranked files instead of down it.
 
 The thing to build is the terminator, because it is the half of the goal nothing in the window answers today
 and the one place the measurement found a 100% effect. ⌘5 has no notion of a row being dealt with. Marking a
