@@ -85,7 +85,7 @@
     "jsdom": "^29.1.1",
     "markdown-it": "14.3.3",
     "mermaid": "^12.2.0",
-    "terser": "^5.48.0"
+    "terser": "^5.51.3"
   },
   "engines": {
     "node": ">=22.14.0"
